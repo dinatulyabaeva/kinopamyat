@@ -1,0 +1,16 @@
+[
+  {"id":"W01","turns":["Где бесплатно посмотреть «Бриллиантовая рука» в HD?"],"expected":{"id":"w01","status":"match","providers":["RUTUBE","Мосфильм"]}},
+  {"id":"W02","turns":["Где посмотреть «Бриллиантовая рука» бесплатно с русскими субтитрами?"],"expected":{"id":"w01","status":"match","providers":["Мосфильм"]}},
+  {"id":"W03","turns":["Где посмотреть «Бриллиантовая рука» бесплатно с русскими субтитрами?","Только на RUTUBE"],"expected":{"id":"w01","status":"unknown","field":"subtitles"}},
+  {"id":"W04","turns":["Где посмотреть «Sintel» бесплатно с русскими субтитрами в 1080p?"],"expected":{"id":"w04","status":"match","providers":["Blender Foundation"]}},
+  {"id":"W05","turns":["Где посмотреть «Sintel» с русской озвучкой?"],"expected":{"id":"w04","status":"unknown","field":"audio"}},
+  {"id":"W06","turns":["Где бесплатно посмотреть «Бриллиантовая рука»?","А в Казахстане?"],"expected":{"id":"w01","status":"unknown","field":"region"}},
+  {"id":"W07","turns":["Где посмотреть «Берегись автомобиля» бесплатно в 4K?"],"expected":{"id":"w03","status":"match","providers":["RUTUBE"]}},
+  {"id":"W08","turns":["Где смотреть «Иван Васильевич меняет профессию» в 4K?"],"expected":{"id":"w02","status":"unavailable"}},
+  {"id":"W09","turns":["Где бесплатно посмотреть «Берегись автомобиля» на Netflix?"],"expected":{"id":"w03","status":"unavailable"}},
+  {"id":"W10","turns":["Где посмотреть «Несуществующий компас Юпитера»?"],"expected":{"status":"empty"}},
+  {"id":"W11","turns":["Где посмотреть фильм про контрабандистов и гипс бесплатно?"],"expected":{"id":"w01","status":"match","providers":["Мосфильм","RUTUBE"]}},
+  {"id":"W12","turns":["Где посмотреть «Бриллиантовая рука» на RUTUBE?","Только с русской озвучкой"],"expected":{"id":"w01","status":"unknown","field":"audio"}},
+  {"id":"W13","turns":["Где бесплатно посмотреть фильм «Дом» с русской озвучкой?"],"expected":{"id":"w05","status":"match","providers":["YouTube"]}},
+  {"id":"W14","turns":["Где бесплатно посмотреть фильм «Дом» с русской озвучкой?","Хочу именно 1080p"],"expected":{"id":"w05","status":"unknown","field":"minHeight"}}
+]

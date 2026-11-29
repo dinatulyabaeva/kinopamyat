@@ -26,7 +26,7 @@ for src in files:
         continue
     if rel[:3]==('evaluation','v2','results') and (len(rel)<5 or rel[3] not in {'qwen','development','qwen-v21'} or rel[4] not in {'manifest.json','summary.json','responses.jsonl.gz'}):
         continue
-    if 'data'==src.relative_to(root).parts[0] and src.name not in ['catalog.json','README.md']:
+    if 'data'==src.relative_to(root).parts[0] and src.name not in ['catalog.json','README.md','watch-catalog.json','watch-offers.json','watch-sources.md']:
         continue
     if src.relative_to(root).parts[0]=='coursekit' and src.suffix not in {'.py','.md','.mjs'} and src.name not in {'synthetic-smoke.json','public-40-summary.json'}:
         continue
@@ -37,7 +37,7 @@ with zipfile.ZipFile(out/'source.zip','w',compression=zipfile.ZIP_DEFLATED,compr
     for file in sorted(staging.rglob('*')):
         if file.is_file():
             archive.write(file,'kinopamyat/'+file.relative_to(staging).as_posix())
-readable=sorted(p.relative_to(staging).as_posix() for p in staging.rglob('*') if p.is_file() and p.suffix not in ['.webp','.png','.svg','.gz'] and '/responses/' not in p.as_posix() and p.name!='package-lock.json')
+readable=sorted(p.relative_to(staging).as_posix() for p in staging.rglob('*') if p.is_file() and p.suffix not in ['.webp','.png','.svg','.gz','.pdf'] and '/responses/' not in p.as_posix() and p.name!='package-lock.json')
 (out/'tree.json').write_text(json.dumps(readable,ensure_ascii=False))
 def run(args,work=None,**kwargs):
     subprocess.run(args,cwd=work,check=True,stdout=subprocess.DEVNULL,**kwargs)

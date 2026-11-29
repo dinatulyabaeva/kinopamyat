@@ -1,0 +1,75 @@
+[
+  {
+    "cardId": "w01",
+    "provider": "RUTUBE",
+    "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/",
+    "source": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/",
+    "checkedAt": "2026-11-29",
+    "free": true,
+    "audio": null,
+    "subtitles": null,
+    "maxHeight": 720,
+    "regions": null
+  },
+  {
+    "cardId": "w01",
+    "provider": "Мосфильм",
+    "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/",
+    "source": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/",
+    "checkedAt": "2026-11-29",
+    "free": true,
+    "audio": null,
+    "subtitles": ["ru", "en", "tr", "bg", "fr"],
+    "maxHeight": 2160,
+    "regions": null
+  },
+  {
+    "cardId": "w02",
+    "provider": "RUTUBE",
+    "url": "https://rutube.ru/video/de108b940b59e5e9d361077328ca9201/",
+    "source": "https://rutube.ru/video/de108b940b59e5e9d361077328ca9201/",
+    "checkedAt": "2026-11-29",
+    "free": true,
+    "audio": null,
+    "subtitles": null,
+    "maxHeight": 720,
+    "regions": null
+  },
+  {
+    "cardId": "w03",
+    "provider": "RUTUBE",
+    "url": "https://rutube.ru/video/e6bb01652353356ca0333f34a957353c/",
+    "source": "https://rutube.ru/video/e6bb01652353356ca0333f34a957353c/",
+    "checkedAt": "2026-11-29",
+    "free": true,
+    "audio": null,
+    "subtitles": null,
+    "maxHeight": 2160,
+    "regions": null
+  },
+  {
+    "cardId": "w04",
+    "provider": "Blender Foundation",
+    "instructions": "На странице проекта выберите версию MKV 1080p с субтитрами. Русский SRT также доступен отдельным файлом.",
+    "url": "https://durian.blender.org/download/",
+    "source": "https://durian.blender.org/download/",
+    "checkedAt": "2026-11-29",
+    "free": true,
+    "audio": null,
+    "subtitles": ["ru", "en", "fr", "de", "es", "it", "pt", "he"],
+    "maxHeight": 1080,
+    "regions": null
+  },
+  {
+    "cardId": "w05",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=7hFivbgIEqk",
+    "source": "https://www.youtube.com/watch?v=7hFivbgIEqk",
+    "checkedAt": "2026-11-29",
+    "free": true,
+    "audio": ["ru"],
+    "subtitles": null,
+    "maxHeight": null,
+    "regions": null
+  }
+]

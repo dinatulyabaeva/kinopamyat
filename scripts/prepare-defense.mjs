@@ -9,6 +9,7 @@ const report=readJSON('evaluation/report.json');
 const v2=readJSON('evaluation/v2/report.json');
 const revised=readJSON('evaluation/v2/report-v21.json');
 const course=readJSON('coursekit/public-40-summary.json');
+const watch=readJSON('evaluation/watch/report.json');
 const file=toPath('site/defense.html');
 const source=readFileSync(file,'utf8');
 const marker=/<script type="application\/json" id="measurements">([^<]*)<\/script>/;
@@ -45,6 +46,16 @@ function insert(name,html){
   if(i<0||j<i)throw Error('Нет секции презентации '+name);
   result=result.slice(0,i+start.length)+html+result.slice(j);
 }
+const watchModes=[
+  ['title_and_links','BM25 со всеми ссылками первой карточки'],
+  ['rules','правила с проверкой условий'],
+  ['agent', watch.revision ? 'агент с Qwen' : 'агент с '+(watch.model || 'LLM')]
+];
+insert('watch-comparison','Задачи поиска показа. ' + watchModes.map(([key,label])=>{
+  const row=watch.summary[key];
+  if(!Number.isInteger(row?.solved)||!Number.isInteger(row?.total)||row.total<1)throw Error('Нет замеров для режима '+key);
+  return label+' — '+row.solved+' из '+row.total;
+}).join(', ')+'.');
 const names={baseline:'Простой поиск',agent:'Агент с Qwen',rules:'Агент по правилам'};
 const number=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1});
 insert('v2-rows',compared.map(key=>{

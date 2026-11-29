@@ -1,4 +1,5 @@
 import {practiceRecord,practiceText} from './practice.mjs';
+import {describeConditions,describeOffer,watchExplanation} from './watch.mjs';
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const el = (tag, className, content) => {
@@ -259,6 +260,9 @@ async function detectModel() {
     if (info.browserAllowed === false) {
       $('.catalog-note').textContent = 'Каталог с ограниченным доступом';
       $('.examples').hidden = true;
+      for (const section of all('[data-public-watch]')) section.hidden = true;
+      $('.hero-intro').textContent = 'Опишите сцену, вспомните деталь сюжета или задайте условия для поиска.';
+      $('#start-input').placeholder = 'Что вы помните о фильме?';
       $('#about .dialog-body p').textContent = '«Кинопамять» ищет по подключённому закрытому каталогу. Доступ к карточкам проверяет сервер. Можно ввести описание, часть названия, жанр или год, а затем уточнить запрос.';
     }
   } catch { /* Other modes work independently of the optional LLM integration. */ }
@@ -280,7 +284,46 @@ function humanTime(ms) {
   return ms < 1000 ? Math.round(ms) + ' мс' : (ms / 1000).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' с';
 }
 
-function makeCard(card) {
+function externalLink(address, label, className) {
+  const link = el('a', className, label);
+  link.href = address;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function watchPanel(watch) {
+  const section = el('section', 'watch-panel');
+  section.append(el('h4', '', 'Где посмотреть'));
+  if (watch.status !== 'match' || !watch.offers?.length) {
+    section.append(el('p', 'watch-status', watchExplanation(watch)));
+    return section;
+  }
+  for (const offer of watch.offers) {
+    const {labels, link, source, checked} = describeOffer(offer);
+    const row = el('div', 'watch-offer');
+    row.append(el('strong', '', offer.provider));
+    const facts = el('dl', 'watch-conditions');
+    for (const [label, value] of labels) facts.append(el('dt', '', label), el('dd', '', value));
+    row.append(facts);
+    if (offer.instructions) row.append(el('p', 'watch-source', offer.instructions));
+    const credit = el('p', 'watch-source', checked ? 'Сведения проверены ' + checked : 'Дата проверки не указана');
+    if (source && source !== link) {
+      credit.append(' · ', externalLink(source, 'Источник', 'text-link'));
+    }
+    row.append(credit);
+    if (link) {
+      const go = externalLink(link, 'Открыть публикацию', 'watch-open');
+      go.setAttribute('aria-label', 'Открыть публикацию · ' + offer.provider);
+      go.append(icon('corner'));
+      row.append(go);
+    }
+    section.append(row);
+  }
+  return section;
+}
+
+function makeCard(card, offerLookup) {
   const article = el('article', 'film-card');
   const meta = el('div', 'film-meta');
   const values = [card.kind === 'series' ? 'Сериал' : 'Фильм', card.year, ...(card.genres || [])];
@@ -293,6 +336,13 @@ function makeCard(card) {
     const details = el('details');
     details.append(el('summary', '', 'Почему подходит'), el('p', 'reason', card.reason));
     article.append(details);
+  }
+  if (card.watch) article.append(watchPanel(card.watch));
+  else if (offerLookup) {
+    const lookup = el('button', 'border-btn watch-lookup', 'Где посмотреть?');
+    lookup.type = 'button';
+    lookup.addEventListener('click', () => send('Где посмотреть фильм «'+card.title+'»?'));
+    article.append(lookup);
   }
   return article;
 }
@@ -324,7 +374,7 @@ function showTrace(result, label) {
 
 function setBusy(value) {
   busy = value;
-  for (const node of all('.searchbox button,.sample,.mode-trigger,.mode-actions [type=submit]')) node.disabled = value;
+  for (const node of all('.searchbox button,.sample,.watch-lookup,.mode-trigger,.mode-actions [type=submit]')) node.disabled = value;
   $('#next-input').disabled = value;
   $('#history').setAttribute('aria-busy', String(value));
 }
@@ -333,7 +383,17 @@ function renderAnswer(container, result, message, mode) {
   container.replaceChildren();
   const reply = el('div', 'reply');
   const headings = { results: 'Результаты поиска', clarify: 'Уточняющий вопрос', empty: 'Совпадений нет', error: 'Поиск прерван' };
-  reply.append(el('h2', '', headings[result.status] || 'Ответ'));
+  let heading = headings[result.status] || 'Ответ';
+  if (result.watch && ['results', 'empty'].includes(result.status)) {
+    if (result.watch.matched) heading = 'Где посмотреть';
+    else if (result.cards?.length) heading = 'Условия просмотра не подтверждены';
+    else heading = 'В подборке нет совпадений';
+  }
+  reply.append(el('h2', '', heading));
+  if (result.watch) {
+    const constraints = describeConditions(result.watch.filters);
+    if (constraints) reply.append(el('p', 'watch-query', 'Условия просмотра · ' + constraints));
+  }
   if (result.status === 'error') {
     reply.classList.add('is-warning');
     reply.append(el('p', '', friendlyError(result.message)));
@@ -355,7 +415,7 @@ function renderAnswer(container, result, message, mode) {
   if (result.cards?.length && result.status !== 'error') {
     if (result.status === 'clarify') reply.append(el('p', 'concise-note', 'Варианты для уточнения'));
     const list = el('div', 'card-list');
-    for (const card of result.cards) list.append(makeCard(card));
+    for (const card of result.cards) list.append(makeCard(card, result.state?.catalogScope === 'watch' && mode !== 'baseline'));
     reply.append(list);
   }
   const meta = el('div', 'turn-meta');
@@ -369,7 +429,7 @@ function renderAnswer(container, result, message, mode) {
   meta.append(open, el('span', '', [modelName, time].filter(Boolean).join(' · ')));
   reply.append(meta);
   container.append(reply);
-  announce([headings[result.status], result.question || result.message].filter(Boolean).join('. '));
+  announce([heading, result.question || result.message].filter(Boolean).join('. '));
 }
 
 function appendRequest(text, loading) {
@@ -422,7 +482,10 @@ async function send(raw) {
       planner, signal:controller.signal
     });
     if (epoch !== transcriptEpoch) return;
-    if (result.status !== 'error') turnState = result.state;
+    if (result.status !== 'error') {
+      turnState = result.state;
+      $('#session-scope').textContent = result.watch ? 'Официальные страницы просмотра' : 'Поиск по каталогу';
+    }
   } catch (err) {
     result = {status:'error', message:friendlyError(err), trace:[], metrics:{}};
   } finally {
@@ -444,6 +507,7 @@ function resetSearch() {
   activeRequest?.abort();
   activeRequest = null;
   turnState = null;
+  $('#session-scope').textContent = 'Поиск по каталогу';
   practiceTurns.length=0;
   $('#practice-note').value='';
   $('#practice-open').hidden=true;

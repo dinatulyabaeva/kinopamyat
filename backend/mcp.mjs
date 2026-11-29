@@ -1,4 +1,5 @@
 import {createCatalog} from './catalog.mjs';
+import {checkOffers, titleInQuery, watchSchema} from './watch.mjs';
 const LEGACY=['2025-11-25','2025-06-18','2025-03-26'];
 const MODERN='2026-07-28';
 const info={name:'kinopoisk-synthetic-catalog',version:'1.0.0'};
@@ -6,17 +7,27 @@ const filtersSchema={type:'object',additionalProperties:false,properties:{
   kind:{enum:['film','series',null]},genres:{type:'array',items:{type:'string'},maxItems:12},excludeGenres:{type:'array',items:{type:'string'},maxItems:12},
   yearMin:{type:['integer','null'],minimum:1800,maximum:2199},yearMax:{type:['integer','null'],minimum:1800,maximum:2199}
 }};
-const toolList=[
-  {name:'search_catalog',description:'Поиск BM25 и строгие фильтры по вымышленному каталогу. Возвращает ранжированные ID и оценки.',inputSchema:{type:'object',additionalProperties:false,required:['query'],properties:{query:{type:'string',maxLength:1500},filters:filtersSchema,limit:{type:'integer',minimum:1,maximum:20}}}},
-  {name:'get_cards',description:'Загрузить подтвержденные поля карточек по ID из выдачи.',inputSchema:{type:'object',additionalProperties:false,required:['ids'],properties:{ids:{type:'array',items:{type:'string',maxLength:100},minItems:1,maxItems:20}}}}
+const scopeSchema={enum:['catalog','watch']};
+const idsSchema={type:'array',items:{type:'string',maxLength:100},minItems:1,maxItems:20};
+const catalogTools=[
+  {name:'search_catalog',description:'Поиск карточек по тексту и фильтрам. scope=watch выбирает каталог с источниками просмотра.',inputSchema:{type:'object',additionalProperties:false,required:['query'],properties:{scope:scopeSchema,query:{type:'string',maxLength:1500},filters:filtersSchema,limit:{type:'integer',minimum:1,maximum:20}}}},
+  {name:'get_cards',description:'Загрузить подтвержденные поля карточек по ID из выдачи.',inputSchema:{type:'object',additionalProperties:false,required:['ids'],properties:{scope:scopeSchema,ids:idsSchema}}}
 ];
+const offersTool={name:'get_watch_offers',description:'Проверить варианты просмотра по ID карточек, условиям и датированным сведениям официальных страниц.',inputSchema:{type:'object',additionalProperties:false,required:['ids'],properties:{ids:idsSchema,filters:watchSchema}}};
 function json(body,status=200){return Response.json(body,{status,headers:{'cache-control':'no-store'}});}
 function error(id,code,message,status=200){return json({jsonrpc:'2.0',id,error:{code,message}},status);}
 function assertArgs(args,keys){
   if(!args||typeof args!=='object'||Array.isArray(args)||Object.keys(args).some(k=>!keys.includes(k)))throw Error('Некорректные параметры инструмента');
 }
-export function createMcpHandler(cards){
+export function createMcpHandler(cards,{watchCatalog=[],watchOffers=[]}={}){
   const catalog=createCatalog(cards);
+  const watch=watchCatalog.length?createCatalog(watchCatalog):null;
+  const toolList=watch?[...catalogTools,offersTool]:catalogTools;
+  function select(scope){
+    if(scope===undefined || scope==='catalog')return catalog;
+    if(scope==='watch' && watch)return watch;
+    throw Error('Каталог источников просмотра недоступен в этом режиме.');
+  }
   return async function handle(request){
     if(request.method!=='POST')return new Response(null,{status:405,headers:{allow:'POST'}});
     const origin=request.headers.get('origin');
@@ -45,15 +56,30 @@ export function createMcpHandler(cards){
       try{
         let value;
         if(tool==='search_catalog'){
-          assertArgs(args,['query','filters','limit']);
+          assertArgs(args,['query','filters','limit','scope']);
           if(typeof args.query!=='string'||args.query.length>1500)throw Error('Некорректный текст запроса');
           const limit=args.limit??10;
           if(!Number.isInteger(limit)||limit<1||limit>20)throw Error('limit должен быть от 1 до 20');
-          value=catalog.search(args.query,args.filters,limit);
+          const index=select(args.scope);
+          const named=watch && !args.scope && watchCatalog.find(c=>titleInQuery(c.title,args.query) || (c.aliases??[]).some(title=>titleInQuery(title,args.query)));
+          if(named){
+            const hit=watch.search(named.title,args.filters,limit);
+            value={...hit,candidates:hit.candidates.filter(c=>c.id===named.id),scope:'watch'};
+            value.total=value.candidates.length;
+          }else value=index.search(args.query,args.filters,limit);
         }else{
-          assertArgs(args,['ids']);
+          assertArgs(args,tool==='get_cards'?['ids','scope']:['ids','filters']);
           if(!Array.isArray(args.ids)||args.ids.length<1||args.ids.length>20||args.ids.some(i=>typeof i!=='string'||!i||i.length>100))throw Error('Нужен список до 20 идентификаторов');
-          value=catalog.get([...new Set(args.ids)]);
+          const ids=[...new Set(args.ids)];
+          if(tool==='get_watch_offers')value=checkOffers(ids,watchOffers,args.filters);
+          else {
+            value=select(args.scope).get(ids);
+            if(watch && !args.scope && value.missing.length){
+              const extra=watch.get(value.missing);
+              const byId=new Map([...value.cards,...extra.cards].map(c=>[c.id,c]));
+              value={cards:ids.filter(id=>byId.has(id)).map(id=>byId.get(id)),missing:extra.missing};
+            }
+          }
         }
         result={content:[{type:'text',text:JSON.stringify(value)}],structuredContent:value,isError:false};
       }catch(e){result={isError:true,content:[{type:'text',text:e.message}]};}
@@ -62,7 +88,7 @@ export function createMcpHandler(cards){
   };
 }
 export function createMcpClient(url,{fetchImpl=fetch,trace=[],signal}={}){
-  let next=0,ready=false,protocol=LEGACY[0],sessionId;
+  let next=0,ready=false,protocol=LEGACY[0],sessionId,available=new Set();
   async function rpc(method,params={},notify=false){
     const id=notify?undefined:++next;
     const body={jsonrpc:'2.0',method,params,...(notify?{}:{id})};
@@ -93,7 +119,8 @@ export function createMcpClient(url,{fetchImpl=fetch,trace=[],signal}={}){
     protocol=hello.protocolVersion;
     await rpc('notifications/initialized',{},true);
     const {tools}=await rpc('tools/list');
-    if(!toolList.every(t=>tools?.some(x=>x.name===t.name)))throw Error('Инструменты каталога недоступны');
+    available=new Set((tools??[]).map(x=>x.name));
+    if(!catalogTools.every(t=>available.has(t.name)))throw Error('Инструменты каталога недоступны');
     ready=true;
   }
   async function call(name,args){
@@ -101,5 +128,5 @@ export function createMcpClient(url,{fetchImpl=fetch,trace=[],signal}={}){
     const r=await rpc('tools/call',{name,arguments:args});
     return r.structuredContent??JSON.parse(r.content.find(x=>x.type==='text').text);
   }
-  return {call,connect};
+  return {call,connect,async supports(name){await connect();return available.has(name);}};
 }

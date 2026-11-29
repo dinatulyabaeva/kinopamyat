@@ -36,6 +36,7 @@ async function read(pathname){
   if(pathname.includes('..')||pathname.includes('%')||pathname.includes('\\'))return;
   let file;
   if(pathname==='/api/source-tree.json')file=path.join(root,'.publish/tree.json');
+  else if(pathname==='/brief.pdf')file=path.join(root,'docs/brief.pdf');
   else if(pathname==='/source.zip')file=path.join(root,'.publish/source.zip');
   else if(pathname.startsWith('/repo.git/'))file=path.join(root,'.publish',pathname);
   else if(pathname.startsWith('/files/'))file=path.join(root,'.publish/source',pathname.slice(7));
@@ -43,10 +44,15 @@ async function read(pathname){
   else return;
   try{return {bytes:await fs.readFile(file),type:pathname.startsWith('/files/')?'text/plain; charset=utf-8':typeFor(pathname)}}catch{return;}
 }
-const route=makeRouter({catalog,read,localPlanner:planner,privateCatalog:restricted});
+const readPublicJson=async name=>JSON.parse(await fs.readFile(path.join(root,'data',name),'utf8'));
+const [watchCatalog,watchOffers]=restricted?[[],[]]:await Promise.all(['watch-catalog.json','watch-offers.json'].map(readPublicJson));
+const route=makeRouter({catalog,read,localPlanner:planner,privateCatalog:restricted,watchCatalog,watchOffers});
 const cliArg=key=>process.argv.includes(key)?process.argv[process.argv.indexOf(key)+1]:undefined;
 const port=Number(cliArg('--port')||process.env.PORT||3000);
+const deployRevision=process.env.RENDER_GIT_COMMIT;
 const server=createServer(async (incoming,out)=>{
+  // Let the owner verify a public-source rollout without a model call or access to the catalog.
+  if(!restricted && /^[a-f0-9]{40}$/.test(deployRevision??''))out.setHeader('X-Kinopamyat-Revision',deployRevision);
   try{
     // The subscription is owned by the developer. Keep the local session isolated,
     // including requests from other websites, HTTP forwarding and DNS rebinding.

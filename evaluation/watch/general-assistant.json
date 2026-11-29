@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-29",
+  "environment": "Универсальный ассистент в этой среде ChatGPT, отдельный диалог без истории проекта. Идентификатор модели провайдера в ответе не выводился.",
+  "input": ["data/watch-catalog.json", "data/watch-offers.json"],
+  "instruction": "Использовать только два указанных файла данных. Для S1–S6 вернуть ID фильма, статус match/unknown/unavailable/empty, список подтверждённых URL и краткое объяснение. Не открывать другие файлы, эталоны и интернет. Для S4 учесть предыдущую реплику S3.",
+  "mapping": {"S1":"W01","S2":"W05","S3":"W13","S4":"W14","S5":"W09","S6":"W10"},
+  "responses": [
+    {"case":"S1","id":"w01","status":"match","urls":["https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/","https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"],"reason":"Оба варианта бесплатны. На RUTUBE указано качество до 720p, у «Мосфильма» — до 2160p."},
+    {"case":"S2","id":"w04","status":"unknown","urls":[],"reason":"У Blender Foundation указаны русские субтитры. О русской звуковой дорожке сведений нет."},
+    {"case":"S3","id":"w05","status":"match","urls":["https://www.youtube.com/watch?v=7hFivbgIEqk"],"reason":"Документальный фильм «Дом» (2009) доступен на YouTube бесплатно с русской звуковой дорожкой."},
+    {"case":"S4","id":"w05","status":"unknown","urls":[],"reason":"Для бесплатной версии с русской озвучкой на YouTube не указано разрешение. Подтвердить 1080p по каталогу нельзя."},
+    {"case":"S5","id":"w03","status":"unavailable","urls":[],"reason":"В каталоге для «Берегись автомобиля» указан только RUTUBE. Предложения Netflix в нём нет."},
+    {"case":"S6","id":null,"status":"empty","urls":[],"reason":"Фильма «Несуществующий компас Юпитера» нет в каталоге."}
+  ]
+}

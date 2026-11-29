@@ -13,7 +13,8 @@ const assets={};
 const set=(url,disk,mime=typeFor(url))=>assets[url]={type:mime,b64:fs.readFileSync(disk).toString('base64')};
 function walk(dir,add){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())walk(f,add);else add(f)}}
 walk('ui',f=>set('/'+f,f));
-for(const f of ['backend/agent.mjs','backend/catalog.mjs','backend/mcp.mjs','model/planner.mjs','model/browser-worker.mjs','model/common.mjs','site/defense.html','site/source.html','evaluation/report.json','evaluation/v2/report.json','evaluation/v2/report-v21.json'])if(fs.existsSync(f))set('/'+f,f);
+for(const f of ['backend/agent.mjs','backend/catalog.mjs','backend/mcp.mjs','backend/watch.mjs','model/planner.mjs','model/browser-worker.mjs','model/common.mjs','site/defense.html','site/source.html','evaluation/report.json','evaluation/v2/report.json','evaluation/v2/report-v21.json'])if(fs.existsSync(f))set('/'+f,f);
+set('/brief.pdf','docs/brief.pdf');
 set('/source.zip','.publish/source.zip');
 set('/api/source-tree.json','.publish/tree.json','application/json');
 for(const f of JSON.parse(fs.readFileSync('.publish/tree.json','utf8')))set('/files/'+f,'.publish/source/'+f,'text/plain; charset=utf-8');
@@ -23,9 +24,11 @@ fs.writeFileSync('.publish/assets.json',JSON.stringify(assets));
 const contents=`
 import {makeRouter} from '../site/router.mjs';
 import catalog from '../data/catalog.json';
+import watchCatalog from '../data/watch-catalog.json';
+import watchOffers from '../data/watch-offers.json';
 import assets from './assets.json';
 const read=async key=>{const a=assets[key];if(!a)return;const binary=atob(a.b64);const bytes=new Uint8Array(binary.length);for(let j=0;j<binary.length;j++)bytes[j]=binary.charCodeAt(j);return {bytes,type:a.type}};
-const route=makeRouter({catalog,read,hostedIdentity:true});
+const route=makeRouter({catalog,watchCatalog,watchOffers,read,hostedIdentity:true});
 export default {fetch(request,env){return route(request,env)}};
 `;
 fs.writeFileSync('.publish/worker.mjs',contents);

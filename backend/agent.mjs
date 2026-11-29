@@ -1,5 +1,6 @@
 import {blankFilters, matches, normalize, validateFilters, words, tokens} from './catalog.mjs';
 import {createMcpClient} from './mcp.mjs';
+import {parseWatchRequest,titleInQuery,validateWatchFilters} from './watch.mjs';
 
 const GENRE_PATTERNS=[
   ['детектив','детектив'],['драма','драм'],['комедия','комеди'],['фантастика','фантаст'],['приключения','приключен'],
@@ -13,7 +14,12 @@ const EMPTY_STATE=()=>({query:'',filters:blankFilters(),asked:false,turn:0});
 function safeState(s){
   if(!s)return EMPTY_STATE();
   if(typeof s!=='object'||typeof s.query!=='string'||s.query.length>1500||!Number.isSafeInteger(s.turn)||s.turn<0||s.turn>100)throw Error('Сессия устарела. Начните новый поиск.');
-  return {query:s.query,filters:validateFilters(s.filters),asked:s.asked===true,turn:s.turn};
+  const current={query:s.query,filters:validateFilters(s.filters),asked:s.asked===true,turn:s.turn};
+  if(s.watch)current.watch=validateWatchFilters(s.watch);
+  if(Array.isArray(s.lastIds) && s.lastIds.length<=3 && s.lastIds.every(id=>typeof id==='string' && id.length<=100))current.lastIds=s.lastIds;
+  if(s.catalogScope==='watch')current.catalogScope='watch';
+  if(typeof s.watchTarget==='string' && current.lastIds?.includes(s.watchTarget))current.watchTarget=s.watchTarget;
+  return current;
 }
 function extractFilters(message,previous){
   // Treat words inside quotes as title text, including years and genre names.
@@ -173,7 +179,7 @@ function rankSupported(cards, query, message, focus) {
 }
 function numericToken(v){return Number.isSafeInteger(v)&&v>=0?v:null;}
 const MODES=new Set(['baseline','agent','no_questions','rules','rules_no_questions']);
-export async function runTurn({message,state=null,mode='agent',mcpUrl,fetchImpl=fetch,planner=null,signal}){
+export async function runTurn({message,state=null,mode='agent',mcpUrl,fetchImpl=fetch,planner=null,signal,watch=false}){
   const started=performance.now(),trace=[];
   const useModel=['agent','no_questions'].includes(mode);
   const metrics={latency_ms:0,model_calls:0,input_tokens:0,output_tokens:0,model:null,model_mode:useModel?'llm':mode==='baseline'?'baseline':'rules'};
@@ -185,8 +191,15 @@ export async function runTurn({message,state=null,mode='agent',mcpUrl,fetchImpl=
     if(typeof message!=='string'||!message.trim()||message.length>1500)throw Error('Введите запрос длиной от 1 до 1500 символов.');
     if(!mcpUrl)throw Error('Адрес MCP не задан.');
     if(before.turn>=100)throw Error('Достигнут предел диалога. Начните новый поиск.');
-    const parsed=extractFilters(message,before);
+    const watchRequest=parseWatchRequest(message,mode==='baseline'?null:before.watch,watch);
+    const input=watchRequest?watchRequest.text:message;
+    const parsed=extractFilters(input,before);
     const next={...before,turn:before.turn+1,filters:parsed.filters,query:updateQuery(before.query,parsed.query)};
+    if(watchRequest){
+      next.watch=watchRequest.filters;
+      // A user can name another film while keeping previously requested viewing conditions.
+      if(watchRequest.quoted){next.query=watchRequest.title;delete next.watchTarget;}
+    }
     let preferred=null,focus=null;
     if(useModel){
       if(typeof planner!=='function')throw Error('Модель не подключена. Подключите её или выберите режим по правилам.');
@@ -203,21 +216,68 @@ export async function runTurn({message,state=null,mode='agent',mcpUrl,fetchImpl=
       metrics.model_decision=typeof plan.decision==='string'?plan.decision.slice(0,80):null;
       trace.push({method:'model/plan',name:metrics.model,params:{message},result:{filters:plan.filters??{},query:plan.query??null,decision:metrics.model_decision,evidence:plan.evidence??null,appliedFilters:next.filters,rankingFocus:focus},ms:Math.round((performance.now()-planStarted)*100)/100});
     }
+    if(watchRequest?.quoted)next.query=watchRequest.title;
     // The baseline receives only the currently typed text and filters. It has no conversation memory.
     if(mode==='baseline'){
-      const standalone=extractFilters(message,EMPTY_STATE());
+      const standalone=extractFilters(input,EMPTY_STATE());
       next.query=standalone.query;
       next.filters=standalone.filters;
     }
     const mcp=createMcpClient(mcpUrl,{fetchImpl,trace,signal});
-    const {candidates}=await mcp.call('search_catalog',{query:next.query,filters:next.filters,limit:10});
-    const cards=candidates.length?(await mcp.call('get_cards',{ids:candidates.map(c=>c.id)})).cards:[];
+    if(watchRequest && !(await mcp.supports('get_watch_offers'))){
+      return response('empty',{state:next,message:'Для этого каталога не подключён реестр официальных источников просмотра.'});
+    }
+    if(watchRequest?.question && mode!=='baseline'){
+      return response('clarify',{state:next,watch:{filters:next.watch,matched:0},message:watchRequest.question,question:watchRequest.question});
+    }
+    const referent=/(?<![а-я])(?:перв(?:ый|ого|ую|ая)|втор(?:ой|ого|ую|ая)|трет(?:ий|ьего|ью|ья))(?![а-я])/u.exec(normalize(message))?.[0];
+    const referentIndex=referent ? (referent.startsWith('перв')?0:referent.startsWith('втор')?1:2) : null;
+    const reuse=watchRequest && mode!=='baseline' && before.lastIds?.length && !watchRequest.quoted &&
+      (referentIndex!==null || (!parsed.query && (!before.watch || before.watchTarget)));
+    // For a selected previous card, its ID and catalog are authoritative, even when a
+    // synthetic or private film has no entry in the public viewing registry.
+    let scope=watchRequest?'watch':undefined;
+    let candidates;
+    if(reuse){
+      const ids=referentIndex!==null?before.lastIds.slice(referentIndex,referentIndex+1):
+        before.watchTarget?[before.watchTarget]:before.lastIds;
+      if(ids.length===1)next.watchTarget=ids[0];
+      candidates=ids.map(id=>({id,score:0}));
+      scope=before.catalogScope;
+      next.query=before.query;
+    }else{
+      delete next.watchTarget;
+      const result=await mcp.call('search_catalog',{query:next.query,filters:next.filters,limit:watchRequest?20:10,...(scope?{scope}:{})});
+      candidates=result.candidates;
+      scope=result.scope??scope;
+    }
+    if(scope)next.catalogScope=scope;else delete next.catalogScope;
+    const cards=candidates.length?(await mcp.call('get_cards',{ids:candidates.map(c=>c.id),...(scope?{scope}:{})})).cards:[];
     const verified=cards.filter(c=>matches(c,next.filters));
-    const ranked=mode==='baseline'?null:rankSupported(verified,next.query,message,focus);
+    const ranked=mode==='baseline'?null:rankSupported(verified,next.query,watchRequest?input:message,focus);
     const valid=ranked?ranked.map(row=>row.card):verified;
-    if(!valid.length)return response('empty',{state:next,message:'По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.'});
+    if(watchRequest && mode!=='baseline'){
+      const exactTitle=valid.filter(c=>[c.title,...(c.aliases??[])].some(t=>titleInQuery(t,next.query)));
+      let eligible=valid;
+      if(reuse)eligible=verified;
+      else if(exactTitle.length || watchRequest.quoted)eligible=exactTitle;
+      if(!eligible.length){
+        next.lastIds=[];
+        return response('empty',{state:next,watch:{filters:next.watch,matched:0},message:'В реестре официальных источников не найдена карточка по этому описанию. Попробуйте точное название или измените условия.'});
+      }
+      const {items}=await mcp.call('get_watch_offers',{ids:eligible.map(c=>c.id),filters:next.watch});
+      const byId=new Map(items.map(row=>[row.id,row]));
+      const checked=eligible.map(c=>({...c,reason:reason(c,next.filters,next.query),watch:byId.get(c.id)}));
+      const matched=checked.filter(c=>c.watch?.status==='match');
+      const shown=(matched.length?matched:checked).slice(0,3);
+      next.lastIds=shown.map(c=>c.id);
+      const text=matched.length?'Найдены источники с подтверждёнными условиями просмотра.':'В проверенных источниках нет ссылки, подтверждающей все заданные условия.';
+      return response('results',{state:next,cards:shown,message:text,watch:{filters:next.watch,matched:matched.length}});
+    }
+    if(!valid.length){next.lastIds=[];return response('empty',{state:next,message:'По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.'});}
     const exact=ranked?.[0]?.exact??false;
     const shown=(exact?ranked.filter(r=>r.exact).map(r=>r.card):valid).slice(0,3).map(c=>({...c,reason:reason(c,next.filters,next.query)}));
+    next.lastIds=shown.map(c=>c.id);
     // Ask at most once, only if the displayed evidence supports different interpretations.
 
     const likelyUnique=valid[0]?.id===candidates[0]?.id&&candidates.length>1&&candidates[0].score>0&&candidates[0].score>=candidates[1].score*1.8;

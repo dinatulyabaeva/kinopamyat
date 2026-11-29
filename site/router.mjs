@@ -3,8 +3,8 @@ import {createYandexUsagePlannerFromEnv} from '../model/yandex.mjs';
 import {openRouterRoutes,getOpenRouterPlanner} from '../model/openrouter.mjs';
 import {modelRoutes} from '../model/server.mjs';
 
-export function makeRouter({catalog,read,localPlanner=null,hostedIdentity=false,privateCatalog=false}){
-  const mcp=createMcpHandler(catalog);
+export function makeRouter({catalog,read,localPlanner=null,hostedIdentity=false,privateCatalog=false,watchCatalog=[],watchOffers=[]}){
+  const mcp=createMcpHandler(catalog,privateCatalog?{}:{watchCatalog,watchOffers});
   const hostedPlanners=new WeakMap();
   return async (req,env={})=>{
     const url=new URL(req.url);const path=url.pathname;
