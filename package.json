@@ -1,9 +1,9 @@
 {
   "name": "kinopamyat-search",
   "private": true,
-  "version": "2.3.0",
+  "version": "3.0.0",
   "type": "module",
-  "description": "Учебный поисковый ассистент на вымышленных данных",
+  "description": "Поисковый ассистент по фильмам, сериалам и официальным публикациям",
   "engines": {
     "node": ">=22"
   },

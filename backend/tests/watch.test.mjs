@@ -75,3 +75,87 @@ test('private or standalone catalogs do not expose public viewing data',async()=
   assert.equal(result.cards.length,0);
   assert.match(result.message,/не подключён/);
 });
+
+test('audio OR subtitles uses evidence on one publication and preserves unknown values',()=>{
+  const filters={languageMatch:'any',audio:'en',subtitles:'ru',free:true};
+  const result=(extra,conditions=filters)=>checkOffers(['w01'],[{...fixture,...extra}],conditions).items[0];
+  assert.equal(result({audio:null,subtitles:['ru']}).status,'match');
+  assert.equal(result({audio:['en'],subtitles:[]}).status,'match');
+  assert.equal(result({audio:['en'],subtitles:[],free:false}).status,'unavailable');
+  assert.deepEqual(result({audio:null,subtitles:[]}).unknownFields,['audio']);
+  assert.equal(result({audio:[],subtitles:[]}).status,'unavailable');
+  assert.equal(result({audio:[],subtitles:['ru']},{...filters,languageMatch:'all'}).status,'unavailable');
+  assert.throws(()=>result({},{languageMatch:'any',audio:'ru'}));
+  assert.throws(()=>result({},{excludeProviders:'RUTUBE'}));
+  assert.throws(()=>result({},{excludeProviders:['RUTUBE','rutube']}));
+});
+
+test('dialog distinguishes alternative languages from a replacement or an additional requirement',async()=>{
+  const first=await run('Где посмотреть «Медный мост» с английской озвучкой или русскими субтитрами в HD?');
+  assert.deepEqual(first.cards[0].watch.offers.map(o=>o.provider),['Мосфильм']);
+  assert.deepEqual(first.watch.filters,{audio:'en',subtitles:'ru',languageMatch:'any',minHeight:720});
+  const both=await run('С английской озвучкой и русскими субтитрами',first.state);
+  assert.equal(both.cards[0].watch.status,'unavailable');
+  const replaced=await run('Тогда вместо озвучки с русскими субтитрами',both.state);
+  assert.deepEqual(replaced.watch.filters,{subtitles:'ru',minHeight:720});
+  assert.deepEqual(replaced.cards[0].watch.offers.map(o=>o.provider),['Мосфильм']);
+  assert.deepEqual(parseWatchRequest('Русские субтитры или озвучка',{}).filters,{subtitles:'ru',audio:'ru',languageMatch:'any'});
+  assert.deepEqual(parseWatchRequest('С русской озвучкой либо с субтитрами на английском',{}).filters,{audio:'ru',subtitles:'en',languageMatch:'any'});
+  assert.deepEqual(parseWatchRequest('Только с русской озвучкой',first.watch.filters).filters,{audio:'ru',minHeight:720});
+});
+
+test('provider exclusions survive follow-up, region changes, price relaxation, and an explicit reset',async()=>{
+  const first=await run('Где смотреть «Медный мост» бесплатно, но не на RUTUBE?');
+  assert.deepEqual(first.cards[0].watch.offers.map(o=>o.provider),['Мосфильм']);
+  assert.deepEqual(first.watch.filters,{free:true,excludeProviders:['RUTUBE']});
+  const relaxed=await run('Можно и платно',first.state);
+  assert.deepEqual(relaxed.watch.filters,{excludeProviders:['RUTUBE']});
+  assert.equal(relaxed.cards[0].id,'w01');
+  const region=await run('А в Казахстане?',relaxed.state);
+  assert.deepEqual(region.cards[0].watch.unknownFields,['region']);
+  assert.deepEqual(region.watch.filters,{excludeProviders:['RUTUBE'],region:'KZ'});
+  const all=await run('На любой площадке в любом регионе',region.state);
+  assert.deepEqual(all.watch.filters,{});
+  assert.equal(all.cards[0].watch.offers.length,2);
+  const both=await run('Кроме RUTUBE и Мосфильма',all.state);
+  assert.deepEqual(both.watch.filters.excludeProviders,['RUTUBE','Мосфильм']);
+  assert.equal(both.cards[0].watch.status,'unavailable');
+  const back=await run('Теперь на RUTUBE',both.state);
+  assert.deepEqual(back.cards[0].watch.offers.map(o=>o.provider),['RUTUBE']);
+  assert.deepEqual(back.watch.filters,{provider:'RUTUBE',excludeProviders:['Мосфильм']});
+  assert.deepEqual(parseWatchRequest('Где смотреть «Медный мост» не на Example?',null).filters,{excludeProviders:['Example']});
+});
+
+test('marking a viewed film selects a single confirmed result and keeps search filters',async()=>{
+  const items=Array.from({length:25},(_,i)=>film('f'+String(i).padStart(2,'0'),'Картина '+i));
+  const endpoint=createMcpHandler(items);
+  const search=(message,state)=>runTurn({...args,message,state,fetchImpl:(url,opt)=>endpoint(new Request(url,opt))});
+  const first=await search('Хочу комедию');
+  assert.equal(first.cards.length,3);
+  const ask=await search('Я уже смотрела этот фильм',first.state);
+  assert.equal(ask.status,'clarify');
+  assert.equal(ask.state.seenIds,undefined);
+  const next=await search('Второй',ask.state);
+  assert.deepEqual(next.state.seenIds,[first.cards[1].id]);
+  assert.ok(!next.cards.some(c=>c.id===first.cards[1].id));
+  assert.deepEqual(next.state.filters.genres,['комедия']);
+  const call=next.trace.find(entry=>entry.name==='search_catalog');
+  assert.deepEqual(call.params.arguments.excludeIds,[first.cards[1].id]);
+  assert.equal(next.metrics.model_calls,0);
+  const named=await run('Северный журнал');
+  const marked=await run('Я уже смотрела этот фильм',named.state);
+  assert.equal(marked.status,'empty');
+  assert.deepEqual(marked.state.seenIds,['f01']);
+  const fresh=await run('Северный журнал');
+  assert.equal(fresh.cards[0].id,'f01');
+});
+
+test('nested title quotes preserve the full title and keep genre words out of filters',async()=>{
+  const title='Операция «Ы» и другие приключения Шурика';
+  const mcp=createMcpHandler(training,{watchCatalog:[film('w07',title)],watchOffers:[{...fixture,provider:'VK Видео',cardId:'w07'}]});
+  const reply=await runTurn({...args,message:'Где посмотреть «'+title+'» на VK Видео?',fetchImpl:(url,init)=>mcp(new Request(url,init))});
+  assert.equal(reply.state.query,title.toLowerCase());
+  assert.deepEqual(reply.state.filters.genres,[]);
+  assert.deepEqual(reply.cards.map(c=>[c.id,c.watch.status]),[['w07','match']]);
+  assert.deepEqual(reply.watch.filters,{provider:'VK Видео'});
+});

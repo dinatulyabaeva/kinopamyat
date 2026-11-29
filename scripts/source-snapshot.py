@@ -22,6 +22,16 @@ for name in dirs:
 # Never include operator-provided datasets, model weights, logs or credentials.
 for src in files:
     rel=src.relative_to(root).parts
+    if rel[:2] == ('evaluation','fresh') and (len(rel) != 3 or src.name not in {
+        'README.md','cases.json','blind.json','fixture.sha256','ratings.json','review.py','run.mjs',
+        'run.json','course.json','report.json','ratings-second.json','report-second.json'
+    }):
+        continue
+    if rel[:2] == ('evaluation','watch') and (len(rel) != 3 or src.name not in {
+        'README.md','cases.json','logic.json','run.mjs','general-assistant.json','report.json',
+        'before-logic.json','report-logic.json','report-current.json'
+    }):
+        continue
     if rel[:2]==('evaluation','results') and (len(rel)<3 or rel[2] not in {'llm','control','controls'} or 'responses' in rel):
         continue
     if rel[:3]==('evaluation','v2','results') and (len(rel)<5 or rel[3] not in {'qwen','development','qwen-v21'} or rel[4] not in {'manifest.json','summary.json','responses.jsonl.gz'}):

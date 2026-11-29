@@ -58,9 +58,12 @@ export function describeConditions(filters = {}) {
   if (filters.free === true) values.push('бесплатно');
   if (filters.free === false) values.push('платно');
   if (filters.minHeight) values.push('от ' + filters.minHeight + 'p');
-  if (filters.audio) values.push('звук — ' + listLabel([filters.audio], locales));
-  if (filters.subtitles) values.push('субтитры — ' + listLabel([filters.subtitles], locales));
+  const media = [];
+  if (filters.audio) media.push('звук — ' + listLabel([filters.audio], locales));
+  if (filters.subtitles) media.push('субтитры — ' + listLabel([filters.subtitles], locales));
+  if (media.length) values.push(media.join(filters.languageMatch === 'any' ? ' или ' : ' и '));
   if (filters.provider) values.push(filters.provider);
+  if (filters.excludeProviders?.length) values.push('кроме ' + filters.excludeProviders.join(', '));
   if (filters.region) values.push(listLabel([filters.region], countries));
   return values.join(' · ');
 }

@@ -36,7 +36,7 @@ export function makeRouter({catalog,read,localPlanner=null,hostedIdentity=false,
     if(model)return model;
     if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405});
     if(path==='/health')return Response.json({status:'ok',catalog:privateCatalog?'private':'synthetic-v1',cards:catalog.length});
-    const aliases={'/':'/ui/index.html','/alice':'/ui/alice.html','/alice/':'/ui/alice.html','/source':'/site/source.html','/source/':'/site/source.html','/defense':'/site/defense.html','/defense/':'/site/defense.html','/repo.git':'/site/source.html','/repo.git/':'/site/source.html'};
+    const aliases={'/review':'/ui/review.html','/review/':'/ui/review.html','/':'/ui/index.html','/alice':'/ui/alice.html','/alice/':'/ui/alice.html','/source':'/site/source.html','/source/':'/site/source.html','/defense':'/site/defense.html','/defense/':'/site/defense.html','/repo.git':'/site/source.html','/repo.git/':'/site/source.html'};
     const file=await read(aliases[path]||path);
     if(!file)return new Response('Страница не найдена',{status:404,headers:{'content-type':'text/plain; charset=utf-8'}});
     const headers={'content-type':file.type,'cache-control':'no-cache','x-content-type-options':'nosniff','referrer-policy':'same-origin'};

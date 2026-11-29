@@ -10,7 +10,7 @@ const filtersSchema={type:'object',additionalProperties:false,properties:{
 const scopeSchema={enum:['catalog','watch']};
 const idsSchema={type:'array',items:{type:'string',maxLength:100},minItems:1,maxItems:20};
 const catalogTools=[
-  {name:'search_catalog',description:'Поиск карточек по тексту и фильтрам. scope=watch выбирает каталог с источниками просмотра.',inputSchema:{type:'object',additionalProperties:false,required:['query'],properties:{scope:scopeSchema,query:{type:'string',maxLength:1500},filters:filtersSchema,limit:{type:'integer',minimum:1,maximum:20}}}},
+  {name:'search_catalog',description:'Поиск карточек по тексту и фильтрам. scope=watch выбирает каталог с источниками просмотра.',inputSchema:{type:'object',additionalProperties:false,required:['query'],properties:{scope:scopeSchema,excludeIds:{type:'array',items:{type:'string',minLength:1,maxLength:100},maxItems:100},query:{type:'string',maxLength:1500},filters:filtersSchema,limit:{type:'integer',minimum:1,maximum:20}}}},
   {name:'get_cards',description:'Загрузить подтвержденные поля карточек по ID из выдачи.',inputSchema:{type:'object',additionalProperties:false,required:['ids'],properties:{scope:scopeSchema,ids:idsSchema}}}
 ];
 const offersTool={name:'get_watch_offers',description:'Проверить варианты просмотра по ID карточек, условиям и датированным сведениям официальных страниц.',inputSchema:{type:'object',additionalProperties:false,required:['ids'],properties:{ids:idsSchema,filters:watchSchema}}};
@@ -56,17 +56,19 @@ export function createMcpHandler(cards,{watchCatalog=[],watchOffers=[]}={}){
       try{
         let value;
         if(tool==='search_catalog'){
-          assertArgs(args,['query','filters','limit','scope']);
+          assertArgs(args,['query','filters','limit','scope','excludeIds']);
           if(typeof args.query!=='string'||args.query.length>1500)throw Error('Некорректный текст запроса');
           const limit=args.limit??10;
           if(!Number.isInteger(limit)||limit<1||limit>20)throw Error('limit должен быть от 1 до 20');
+          const excludeIds=args.excludeIds??[];
+          if(!Array.isArray(excludeIds) || excludeIds.length>100 || excludeIds.some(id=>typeof id!=='string'||!id||id.length>100))throw Error('Некорректный список исключённых карточек');
           const index=select(args.scope);
           const named=watch && !args.scope && watchCatalog.find(c=>titleInQuery(c.title,args.query) || (c.aliases??[]).some(title=>titleInQuery(title,args.query)));
           if(named){
-            const hit=watch.search(named.title,args.filters,limit);
+            const hit=watch.search(named.title,args.filters,limit,excludeIds);
             value={...hit,candidates:hit.candidates.filter(c=>c.id===named.id),scope:'watch'};
             value.total=value.candidates.length;
-          }else value=index.search(args.query,args.filters,limit);
+          }else value=index.search(args.query,args.filters,limit,excludeIds);
         }else{
           assertArgs(args,tool==='get_cards'?['ids','scope']:['ids','filters']);
           if(!Array.isArray(args.ids)||args.ids.length<1||args.ids.length>20||args.ids.some(i=>typeof i!=='string'||!i||i.length>100))throw Error('Нужен список до 20 идентификаторов');

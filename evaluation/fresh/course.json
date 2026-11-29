@@ -1,0 +1,338 @@
+{
+  "tool_sha256": "1bd1fa6f7e1585328f0f08242bdb0c64a5b59f3d37921ec0bddc27942c4a6bb6",
+  "rows": [
+    {
+      "task": "F01",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "На вечер хочу музыкальную драму.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0336,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "На вечер хочу музыкальную драму. Только полнометражный фильм, не сериал.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0109,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F02",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Посоветуй детективный сериал после 2019 года.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0055,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F03",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "В семье любят приключения. Ищу полнометражный семейный фильм про приключения до 2015 года.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0057,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F04",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Нравится фантастика.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0041,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Нравится фантастика. Лучше сериал, после 2018 года, но без триллера.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0033,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F05",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Ищу исторический детектив.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0028,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Ищу исторический детектив. А можно всё-таки фильм, а не сериал?",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.003,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F06",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Сериал о том, как люди тренируются и участвуют в спортивном состязании.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0049,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F07",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Подскажите кино о том, как люди ищут воду в засушливом месте; жанр и год не принципиальны.",
+          "ids": [
+            "s14"
+          ],
+          "status": "results",
+          "elapsed_ms": 0.0167,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F08",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Посоветуй историю про исчезновение или расследование на полярной станции.",
+          "ids": [
+            "s01",
+            "f01",
+            "s11"
+          ],
+          "status": "results",
+          "elapsed_ms": 0.0225,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Посоветуй историю про исчезновение или расследование на полярной станции. Давайте только сериал.",
+          "ids": [
+            "s01",
+            "s11",
+            "s10"
+          ],
+          "status": "results",
+          "elapsed_ms": 0.0362,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F09",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Хочется комедию для всей семьи, только сериал.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0074,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F10",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Хочу что-нибудь про зашифрованное послание: герои должны разгадывать текст или код. Любой формат.",
+          "ids": [
+            "s24",
+            "s05"
+          ],
+          "status": "results",
+          "elapsed_ms": 0.0401,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F11",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Нужен полнометражный фильм о спорте.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.004,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Нужен полнометражный фильм о спорте. Только комедию.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0029,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F12",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Покажи сериал, снятый до 1990 года, можно любого жанра.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.003,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F13",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Хочу фантастический фильм после 2030 года.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.003,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F14",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Ищу фильм про расследование, только без фантастики.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0039,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Ищу фильм про расследование, только без фантастики. И ещё до 2015 года.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0036,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F15",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Ищу историю, где проблемы у героев вызывает разлив реки или наводнение. Любой формат.",
+          "ids": [
+            "s24",
+            "s10",
+            "f11"
+          ],
+          "status": "results",
+          "elapsed_ms": 0.0122,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F16",
+      "mode": "course_bm25",
+      "turns": [
+        {
+          "message": "Посоветуй отдельный фильм: драма о спорте, выпущенная с 2018 по 2021 год.",
+          "ids": [],
+          "status": "empty",
+          "elapsed_ms": 0.0047,
+          "question": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    }
+  ]
+}

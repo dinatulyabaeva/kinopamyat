@@ -1,3 +1,4 @@
+import {aliceRunReceipt} from './model-receipt.mjs';
 import {practiceRecord,practiceText} from './practice.mjs';
 import {describeConditions,describeOffer,watchExplanation} from './watch.mjs';
 const $ = (selector) => document.querySelector(selector);
@@ -360,13 +361,30 @@ function showTrace(result, label) {
   if (Number.isFinite(metrics.model_calls)) summary.push('Вызовов LLM: ' + metrics.model_calls);
   body.append(el('p', '', summary.join(' · ')));
   if (metrics.model) body.append(el('p', '', 'Модель: ' + metrics.model));
-  const tokenInfo = metrics.model_calls > 0 && (metrics.input_tokens || metrics.output_tokens);
-  if (tokenInfo) body.append(el('p', '', 'Токены: вход ' + (metrics.input_tokens || 0) + ', выход ' + (metrics.output_tokens || 0)));
+  if (metrics.model && metrics.model_calls > 0) {
+    body.append(el('p', '', 'Токены: вход ' + (metrics.input_tokens ?? 'нет данных') +
+      ', выход ' + (metrics.output_tokens ?? 'нет данных')));
+  }
   for (const step of result.trace || []) {
     const details = el('details', 'trace-details');
     const text = [step.method, step.name !== step.method ? step.name : '', humanTime(step.ms)].filter(Boolean).join(' · ');
     details.append(el('summary', '', text), el('h3', '', 'Параметры'), el('pre', '', asJson(step.params)), el('h3', '', 'Ответ'), el('pre', '', asJson(step.result)));
     body.append(details);
+  }
+  const receipt = aliceRunReceipt(result);
+  if (receipt) {
+    const download = el('button', 'border-btn', 'Скачать подтверждение вызова Алисы');
+    download.type = 'button';
+    download.addEventListener('click', () => {
+      const blob = new Blob([asJson(receipt)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const link = el('a');
+      link.href = url;
+      link.download = 'kinopamyat-alice-run.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    body.append(download);
   }
   if (!result.trace?.length) body.append(el('p', '', 'До обращения к инструментам выполнение не дошло.'));
   showDialog($('#trace'));

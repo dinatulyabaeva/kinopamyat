@@ -1,0 +1,994 @@
+{
+  "suite": "watch-logic-regression",
+  "date": "2026-11-29T18:53:38.565Z",
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+  "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+  "externalModelApiCost": 0,
+  "hashes": {
+    "evaluation/watch/logic.json": "2cdd264510b0bc665ee67a56288ed83cbcc872bdac2bf862799e0da06354c1c0",
+    "data/watch-catalog.json": "c58868f0af282391541ede56faeb0b1efb0cfdf9c0b349c0534fa34d7e8054f4",
+    "data/watch-offers.json": "272df0f0353b23af9f4156abd27b952e5442e859490bf3a3f1a9429293990f64",
+    "backend/watch.mjs": "bb860af27e4018af3074a8e5ecde44ed1149a38abc50f2fb0f2dda8c25ca9f7c",
+    "backend/agent.mjs": "12c8ddee5cd054e4f2e8f18625718f2ad5845393139edb93d762d2b9ff9f8635",
+    "backend/catalog.mjs": "635ec92953ce2849fe5b37e4d06b4f8ce3a6c77f8e5a171e45f1f6d65cc85c8a",
+    "backend/mcp.mjs": "fcb3b93e14309daeb2565f7a8f2eb0daf157e572099413e1463863d8eabc489d"
+  },
+  "summary": {
+    "title_and_links": {
+      "solved": 1,
+      "total": 7,
+      "failed": [
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07"
+      ],
+      "questions": 0,
+      "evaluatedTurns": 11,
+      "correctTurns": 3,
+      "p95SessionMs": 44.41,
+      "modelCalls": 0,
+      "medianSessionMs": 13.47,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "rules": {
+      "solved": 2,
+      "total": 7,
+      "failed": [
+        "L01",
+        "L03",
+        "L04",
+        "L05",
+        "L07"
+      ],
+      "questions": 3,
+      "evaluatedTurns": 11,
+      "correctTurns": 6,
+      "p95SessionMs": 23.53,
+      "modelCalls": 0,
+      "medianSessionMs": 16.44,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "agent": {
+      "solved": 2,
+      "total": 7,
+      "failed": [
+        "L01",
+        "L03",
+        "L04",
+        "L05",
+        "L07"
+      ],
+      "questions": 3,
+      "evaluatedTurns": 11,
+      "correctTurns": 6,
+      "p95SessionMs": 2755.75,
+      "modelCalls": 11,
+      "medianSessionMs": 1247.2,
+      "inputTokens": 2113,
+      "outputTokens": 11
+    }
+  },
+  "rows": [
+    {
+      "id": "L01",
+      "mode": "title_and_links",
+      "pass": true,
+      "ms": 44.41,
+      "turns": [
+        {
+          "pass": true,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "Blender Foundation",
+                  "url": "https://durian.blender.org/download/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "mode": "rules",
+      "pass": false,
+      "ms": 23.53,
+      "turns": [
+        {
+          "pass": false,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "unknown",
+              "unknownFields": [
+                "audio"
+              ],
+              "offers": []
+            }
+          ],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "mode": "agent",
+      "pass": false,
+      "ms": 2755.75,
+      "turns": [
+        {
+          "pass": false,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "unknown",
+              "unknownFields": [
+                "audio"
+              ],
+              "offers": []
+            }
+          ],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 201,
+          "output": 1,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "mode": "title_and_links",
+      "pass": false,
+      "ms": 8.82,
+      "turns": [
+        {
+          "pass": false,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "Blender Foundation",
+                  "url": "https://durian.blender.org/download/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "mode": "rules",
+      "pass": true,
+      "ms": 18.79,
+      "turns": [
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "unknown",
+              "unknownFields": [
+                "audio"
+              ],
+              "offers": []
+            }
+          ],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "mode": "agent",
+      "pass": true,
+      "ms": 708.03,
+      "turns": [
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "unknown",
+              "unknownFields": [
+                "audio"
+              ],
+              "offers": []
+            }
+          ],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 201,
+          "output": 1,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "mode": "title_and_links",
+      "pass": false,
+      "ms": 9.77,
+      "turns": [
+        {
+          "pass": false,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "RUTUBE",
+                  "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/"
+                },
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "mode": "rules",
+      "pass": false,
+      "ms": 6.27,
+      "turns": [
+        {
+          "pass": false,
+          "status": "clarify",
+          "cards": [],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "mode": "agent",
+      "pass": false,
+      "ms": 641.88,
+      "turns": [
+        {
+          "pass": false,
+          "status": "clarify",
+          "cards": [],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 198,
+          "output": 1,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "mode": "title_and_links",
+      "pass": false,
+      "ms": 14.38,
+      "turns": [
+        {
+          "pass": false,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "Blender Foundation",
+                  "url": "https://durian.blender.org/download/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": true,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "Blender Foundation",
+                  "url": "https://durian.blender.org/download/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "mode": "rules",
+      "pass": false,
+      "ms": 12.9,
+      "turns": [
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "unknown",
+              "unknownFields": [
+                "audio"
+              ],
+              "offers": []
+            }
+          ],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": false,
+          "status": "clarify",
+          "cards": [],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "mode": "agent",
+      "pass": false,
+      "ms": 1247.2,
+      "turns": [
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w04",
+              "title": "Sintel",
+              "status": "unknown",
+              "unknownFields": [
+                "audio"
+              ],
+              "offers": []
+            }
+          ],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 190,
+          "output": 1,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": false,
+          "status": "clarify",
+          "cards": [],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 192,
+          "output": 1,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "mode": "title_and_links",
+      "pass": false,
+      "ms": 19.32,
+      "turns": [
+        {
+          "pass": true,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "RUTUBE",
+                  "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/"
+                },
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": false,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "RUTUBE",
+                  "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/"
+                },
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": false,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "RUTUBE",
+                  "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/"
+                },
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "mode": "rules",
+      "pass": false,
+      "ms": 16.44,
+      "turns": [
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "match",
+              "unknownFields": [],
+              "offers": [
+                {
+                  "provider": "RUTUBE",
+                  "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/"
+                },
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": false,
+          "status": "clarify",
+          "cards": [],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": []
+        },
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "unknown",
+              "unknownFields": [
+                "region"
+              ],
+              "offers": []
+            }
+          ],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "mode": "agent",
+      "pass": false,
+      "ms": 2158.93,
+      "turns": [
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "match",
+              "unknownFields": [],
+              "offers": [
+                {
+                  "provider": "RUTUBE",
+                  "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/"
+                },
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 192,
+          "output": 1,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": false,
+          "status": "clarify",
+          "cards": [],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 181,
+          "output": 1,
+          "tools": []
+        },
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "unknown",
+              "unknownFields": [
+                "region"
+              ],
+              "offers": []
+            }
+          ],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 182,
+          "output": 1,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "mode": "title_and_links",
+      "pass": false,
+      "ms": 13.47,
+      "turns": [
+        {
+          "pass": false,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "RUTUBE",
+                  "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/"
+                },
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": false,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "RUTUBE",
+                  "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/"
+                },
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "mode": "rules",
+      "pass": true,
+      "ms": 16.56,
+      "turns": [
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "match",
+              "unknownFields": [],
+              "offers": [
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "match",
+              "unknownFields": [],
+              "offers": [
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "mode": "agent",
+      "pass": true,
+      "ms": 1312.44,
+      "turns": [
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "match",
+              "unknownFields": [],
+              "offers": [
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 197,
+          "output": 1,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        },
+        {
+          "pass": true,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "match",
+              "unknownFields": [],
+              "offers": [
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 179,
+          "output": 1,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "mode": "title_and_links",
+      "pass": false,
+      "ms": 4.82,
+      "turns": [
+        {
+          "pass": false,
+          "status": "listed",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "listed",
+              "offers": [
+                {
+                  "provider": "RUTUBE",
+                  "url": "https://rutube.ru/video/1a7baf7b3eb80925774b0174b1e2c0f9/"
+                },
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "mode": "rules",
+      "pass": false,
+      "ms": 5.2,
+      "turns": [
+        {
+          "pass": false,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "match",
+              "unknownFields": [],
+              "offers": [
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "model": null,
+          "modelCalls": 0,
+          "input": 0,
+          "output": 0,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "mode": "agent",
+      "pass": false,
+      "ms": 653.24,
+      "turns": [
+        {
+          "pass": false,
+          "status": "results",
+          "cards": [
+            {
+              "id": "w01",
+              "title": "Бриллиантовая рука",
+              "status": "match",
+              "unknownFields": [],
+              "offers": [
+                {
+                  "provider": "Мосфильм",
+                  "url": "https://www.mosfilm.ru/cinema/films/brilliantovaya-ruka/"
+                }
+              ]
+            }
+          ],
+          "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+          "modelCalls": 1,
+          "input": 200,
+          "output": 1,
+          "tools": [
+            "search_catalog",
+            "get_cards",
+            "get_watch_offers"
+          ]
+        }
+      ]
+    }
+  ]
+}

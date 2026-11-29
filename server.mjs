@@ -40,7 +40,7 @@ async function read(pathname){
   else if(pathname==='/source.zip')file=path.join(root,'.publish/source.zip');
   else if(pathname.startsWith('/repo.git/'))file=path.join(root,'.publish',pathname);
   else if(pathname.startsWith('/files/'))file=path.join(root,'.publish/source',pathname.slice(7));
-  else if(/^\/(ui|model|backend|site)\/[a-zA-Z0-9_./-]+$/.test(pathname)||['/evaluation/report.json','/evaluation/v2/report.json','/evaluation/v2/report-v21.json'].includes(pathname))file=path.join(root,pathname);
+  else if(/^\/(ui|model|backend|site)\/[a-zA-Z0-9_./-]+$/.test(pathname)||['/evaluation/fresh/blind.json','/evaluation/report.json','/evaluation/v2/report.json','/evaluation/v2/report-v21.json'].includes(pathname))file=path.join(root,pathname);
   else return;
   try{return {bytes:await fs.readFile(file),type:pathname.startsWith('/files/')?'text/plain; charset=utf-8':typeFor(pathname)}}catch{return;}
 }

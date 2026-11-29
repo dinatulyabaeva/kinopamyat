@@ -1,0 +1,646 @@
+{
+  "rater_type": "llm",
+  "labels_sha256": "6e6a80b4728cf573890bdcff4fb938d797ae76989127de55c386caf647862953",
+  "cases_sha256": "27a199a64d0831bfb7e67bbdc1faef36684e5f041e5b2d1886929944758ee088",
+  "run_sha256": "b6870662a095c9a6ca13593c44f5bd2b12bbff0a438162975cc6184cf2525270",
+  "course_output_sha256": "11a6a54a07b3a0dce97293d434ba2a309bf66fe649b4a85d265a3673cfbd954c",
+  "pairs": 18,
+  "methods": {
+    "baseline": {
+      "tasks": 16,
+      "solved": 5,
+      "questions": 0,
+      "card_tasks": 14,
+      "hit_tasks": 3,
+      "hit_at_3": 0.2143,
+      "mrr_at_3": 0.2143,
+      "precision_at_3": 0.119,
+      "shown_cards": 16,
+      "relevant_shown": 5,
+      "questions_per_task": 0.0,
+      "p50_task_ms": 4.48,
+      "p95_task_ms": 39.33,
+      "timing_scope": "all turns over loopback",
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "external_api_rub": 0
+    },
+    "course_bm25": {
+      "tasks": 16,
+      "solved": 4,
+      "questions": 0,
+      "card_tasks": 14,
+      "hit_tasks": 2,
+      "hit_at_3": 0.1429,
+      "mrr_at_3": 0.1429,
+      "precision_at_3": 0.0476,
+      "shown_cards": 9,
+      "relevant_shown": 2,
+      "questions_per_task": 0.0,
+      "p50_task_ms": 0.01,
+      "p95_task_ms": 0.06,
+      "timing_scope": "ranker only",
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "external_api_rub": 0
+    },
+    "rules": {
+      "tasks": 16,
+      "solved": 5,
+      "questions": 1,
+      "card_tasks": 14,
+      "hit_tasks": 3,
+      "hit_at_3": 0.2143,
+      "mrr_at_3": 0.2143,
+      "precision_at_3": 0.119,
+      "shown_cards": 7,
+      "relevant_shown": 5,
+      "questions_per_task": 0.062,
+      "p50_task_ms": 4.57,
+      "p95_task_ms": 13.44,
+      "timing_scope": "all turns over loopback",
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "external_api_rub": 0
+    },
+    "agent": {
+      "tasks": 16,
+      "solved": 5,
+      "questions": 1,
+      "card_tasks": 14,
+      "hit_tasks": 3,
+      "hit_at_3": 0.2143,
+      "mrr_at_3": 0.2143,
+      "precision_at_3": 0.119,
+      "shown_cards": 7,
+      "relevant_shown": 5,
+      "questions_per_task": 0.062,
+      "p50_task_ms": 711.96,
+      "p95_task_ms": 1333.9,
+      "timing_scope": "all turns over loopback",
+      "model_calls": 22,
+      "input_tokens": 4232,
+      "output_tokens": 22,
+      "external_api_rub": 0
+    }
+  },
+  "sensitivity_without_ambiguous_F10": {
+    "baseline": {
+      "solved": 5,
+      "tasks": 15
+    },
+    "course_bm25": {
+      "solved": 4,
+      "tasks": 15
+    },
+    "rules": {
+      "solved": 5,
+      "tasks": 15
+    },
+    "agent": {
+      "solved": 5,
+      "tasks": 15
+    }
+  },
+  "per_task": {
+    "F01": {
+      "baseline": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      }
+    },
+    "F02": {
+      "baseline": {
+        "status": "results",
+        "top3": [
+          "s01",
+          "s07",
+          "s21"
+        ],
+        "relevant": [
+          true,
+          true,
+          true
+        ],
+        "solved": true
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "results",
+        "top3": [
+          "s01",
+          "s07",
+          "s21"
+        ],
+        "relevant": [
+          true,
+          true,
+          true
+        ],
+        "solved": true
+      },
+      "agent": {
+        "status": "results",
+        "top3": [
+          "s01",
+          "s07",
+          "s21"
+        ],
+        "relevant": [
+          true,
+          true,
+          true
+        ],
+        "solved": true
+      }
+    },
+    "F03": {
+      "baseline": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      }
+    },
+    "F04": {
+      "baseline": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      }
+    },
+    "F05": {
+      "baseline": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      }
+    },
+    "F06": {
+      "baseline": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      }
+    },
+    "F07": {
+      "baseline": {
+        "status": "results",
+        "top3": [
+          "s14",
+          "f20",
+          "f05"
+        ],
+        "relevant": [
+          true,
+          false,
+          false
+        ],
+        "solved": true
+      },
+      "course_bm25": {
+        "status": "results",
+        "top3": [
+          "s14"
+        ],
+        "relevant": [
+          true
+        ],
+        "solved": true
+      },
+      "rules": {
+        "status": "results",
+        "top3": [
+          "s14"
+        ],
+        "relevant": [
+          true
+        ],
+        "solved": true
+      },
+      "agent": {
+        "status": "results",
+        "top3": [
+          "s14"
+        ],
+        "relevant": [
+          true
+        ],
+        "solved": true
+      }
+    },
+    "F08": {
+      "baseline": {
+        "status": "results",
+        "top3": [
+          "s01",
+          "s10",
+          "s11"
+        ],
+        "relevant": [
+          true,
+          false,
+          false
+        ],
+        "solved": true
+      },
+      "course_bm25": {
+        "status": "results",
+        "top3": [
+          "s01",
+          "s11",
+          "s10"
+        ],
+        "relevant": [
+          true,
+          false,
+          false
+        ],
+        "solved": true
+      },
+      "rules": {
+        "status": "results",
+        "top3": [
+          "s01"
+        ],
+        "relevant": [
+          true
+        ],
+        "solved": true
+      },
+      "agent": {
+        "status": "results",
+        "top3": [
+          "s01"
+        ],
+        "relevant": [
+          true
+        ],
+        "solved": true
+      }
+    },
+    "F09": {
+      "baseline": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      }
+    },
+    "F10": {
+      "baseline": {
+        "status": "results",
+        "top3": [
+          "s05",
+          "s24"
+        ],
+        "relevant": [
+          false,
+          false
+        ],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "results",
+        "top3": [
+          "s24",
+          "s05"
+        ],
+        "relevant": [
+          false,
+          false
+        ],
+        "solved": false
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      }
+    },
+    "F11": {
+      "baseline": {
+        "status": "results",
+        "top3": [
+          "f15"
+        ],
+        "relevant": [
+          false
+        ],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "results",
+        "top3": [
+          "f15"
+        ],
+        "relevant": [
+          false
+        ],
+        "solved": false
+      },
+      "agent": {
+        "status": "results",
+        "top3": [
+          "f15"
+        ],
+        "relevant": [
+          false
+        ],
+        "solved": false
+      }
+    },
+    "F12": {
+      "baseline": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": true
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": true
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": true
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": true
+      }
+    },
+    "F13": {
+      "baseline": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": true
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": true
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": true
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": true
+      }
+    },
+    "F14": {
+      "baseline": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      }
+    },
+    "F15": {
+      "baseline": {
+        "status": "results",
+        "top3": [
+          "s24",
+          "f20",
+          "s05"
+        ],
+        "relevant": [
+          false,
+          false,
+          false
+        ],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "results",
+        "top3": [
+          "s24",
+          "s10",
+          "f11"
+        ],
+        "relevant": [
+          false,
+          false,
+          false
+        ],
+        "solved": false
+      },
+      "rules": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "agent": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      }
+    },
+    "F16": {
+      "baseline": {
+        "status": "results",
+        "top3": [
+          "f18"
+        ],
+        "relevant": [
+          false
+        ],
+        "solved": false
+      },
+      "course_bm25": {
+        "status": "empty",
+        "top3": [],
+        "relevant": [],
+        "solved": false
+      },
+      "rules": {
+        "status": "results",
+        "top3": [
+          "f18"
+        ],
+        "relevant": [
+          false
+        ],
+        "solved": false
+      },
+      "agent": {
+        "status": "results",
+        "top3": [
+          "f18"
+        ],
+        "relevant": [
+          false
+        ],
+        "solved": false
+      }
+    }
+  }
+}

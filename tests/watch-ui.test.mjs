@@ -30,3 +30,9 @@ test('personal review keeps the observed viewing decision and dated platform lin
   assert.match(note,/бесплатно/);
   assert.match(note,/RUTUBE · https:\/\/rutube.ru\/video\/example\/ · 29 ноября 2026/);
 });
+
+test('the viewer sees alternative languages and excluded providers',()=>{
+  assert.equal(describeConditions({audio:'en',subtitles:'ru',languageMatch:'any',excludeProviders:['RUTUBE','YouTube']}),
+    'звук — английский или субтитры — русский · кроме RUTUBE, YouTube');
+  assert.equal(describeConditions({audio:'en',subtitles:'ru'}),'звук — английский и субтитры — русский');
+});

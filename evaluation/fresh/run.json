@@ -1,0 +1,2179 @@
+{
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+  "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "QWEN_THREADS": "3",
+  "started": "2026-11-29T18:55:57.301Z",
+  "hashes": {
+    "evaluation/fresh/cases.json": "27a199a64d0831bfb7e67bbdc1faef36684e5f041e5b2d1886929944758ee088",
+    "data/catalog.json": "79ea9600062f9681ca2e6d8f7bf17c19e4ebc9473cdfc75bfbcdfca0a7bb16a3",
+    "backend/agent.mjs": "19d00eb5facc9cfb40e8b70543e24c946f925435d48acf60935d3c48539ebb8f",
+    "backend/catalog.mjs": "615ab5765e9017526bac1a04ab04443d65d5dada6d7f7788d1c537797edcd5e9",
+    "backend/mcp.mjs": "f70a3e97ebab42bac96c277fe88d27812c866ab0a5232808badfae365a2f3f8c",
+    "backend/watch.mjs": "b2499c02f2922ae3058444789956c404ee7d6dce4816d5a3c49d2294e4331e86",
+    "model/common.mjs": "fd3ac7d1aec7a353b48cb8d026317001e9f93d0ac3877247d96ba7564e8a8f8a",
+    "model/node.mjs": "46be6cdcb005798dea2922506a1c3a15bc4ec19c78b252ac8a0726b183bb3405",
+    "evaluation/fresh/run.mjs": "6668e08cc9e928f7703b44ea2c9664eed263feb63f82be500b423f7e2419c82b"
+  },
+  "rows": [
+    {
+      "task": "F01",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "На вечер хочу музыкальную драму.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "вечер",
+            "filters": {
+              "kind": null,
+              "genres": [
+                "драма",
+                "музыка"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 32.067,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "На вечер хочу музыкальную драму. Только полнометражный фильм, не сериал.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "вечер",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "драма",
+                "музыка"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 7.26,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F01",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "На вечер хочу музыкальную драму.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "вечер",
+            "filters": {
+              "kind": null,
+              "genres": [
+                "драма",
+                "музыка"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 7.023,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Только полнометражный фильм, не сериал.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "вечер",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "драма",
+                "музыка"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 5.14,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F01",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "На вечер хочу музыкальную драму.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "вечер",
+            "filters": {
+              "kind": null,
+              "genres": [
+                "драма",
+                "музыка"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 638.496,
+          "model_calls": 1,
+          "input_tokens": 186,
+          "output_tokens": 1
+        },
+        {
+          "message": "Только полнометражный фильм, не сериал.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "вечер",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "драма",
+                "музыка"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 525.935,
+          "model_calls": 1,
+          "input_tokens": 186,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F02",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Посоветуй детективный сериал после 2019 года.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s01",
+            "s07",
+            "s21"
+          ],
+          "search": {
+            "query": "",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "детектив"
+              ],
+              "excludeGenres": [],
+              "yearMin": 2020,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 13.436,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F02",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Посоветуй детективный сериал после 2019 года.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s01",
+            "s07",
+            "s21"
+          ],
+          "search": {
+            "query": "",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "детектив"
+              ],
+              "excludeGenres": [],
+              "yearMin": 2020,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 526.986,
+          "model_calls": 1,
+          "input_tokens": 191,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F02",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Посоветуй детективный сериал после 2019 года.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s01",
+            "s07",
+            "s21"
+          ],
+          "search": {
+            "query": "",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "детектив"
+              ],
+              "excludeGenres": [],
+              "yearMin": 2020,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.81,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F03",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "В семье любят приключения. Ищу полнометражный семейный фильм про приключения до 2015 года.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "семье любят",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "приключения",
+                "семейный"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": 2014
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 592.507,
+          "model_calls": 1,
+          "input_tokens": 203,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F03",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "В семье любят приключения. Ищу полнометражный семейный фильм про приключения до 2015 года.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "семье любят",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "приключения",
+                "семейный"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": 2014
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.451,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F03",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "В семье любят приключения. Ищу полнометражный семейный фильм про приключения до 2015 года.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "семье любят",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "приключения",
+                "семейный"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": 2014
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.224,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F04",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Нравится фантастика.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "нравится",
+            "filters": {
+              "kind": null,
+              "genres": [
+                "фантастика"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.484,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Нравится фантастика. Лучше сериал, после 2018 года, но без триллера.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "нравится",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "фантастика"
+              ],
+              "excludeGenres": [
+                "триллер"
+              ],
+              "yearMin": 2019,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.434,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F04",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Нравится фантастика.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "нравится",
+            "filters": {
+              "kind": null,
+              "genres": [
+                "фантастика"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.533,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Лучше сериал, после 2018 года, но без триллера.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "нравится",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "фантастика"
+              ],
+              "excludeGenres": [
+                "триллер"
+              ],
+              "yearMin": 2019,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.425,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F04",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Нравится фантастика.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "нравится",
+            "filters": {
+              "kind": null,
+              "genres": [
+                "фантастика"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 486.346,
+          "model_calls": 1,
+          "input_tokens": 183,
+          "output_tokens": 1
+        },
+        {
+          "message": "Лучше сериал, после 2018 года, но без триллера.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "нравится",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "фантастика"
+              ],
+              "excludeGenres": [
+                "триллер"
+              ],
+              "yearMin": 2019,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 538.576,
+          "model_calls": 1,
+          "input_tokens": 194,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F05",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Ищу исторический детектив.",
+          "status": "clarify",
+          "answer": "Вы ищете фильм или сериал?",
+          "question": "Вы ищете фильм или сериал?",
+          "ids": [
+            "f24",
+            "s10"
+          ],
+          "search": {
+            "query": "",
+            "filters": {
+              "kind": null,
+              "genres": [
+                "детектив",
+                "исторический"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.773,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "А можно всё-таки фильм, а не сериал?",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "таки",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "детектив",
+                "исторический"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.275,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F05",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Ищу исторический детектив.",
+          "status": "clarify",
+          "answer": "Вы ищете фильм или сериал?",
+          "question": "Вы ищете фильм или сериал?",
+          "ids": [
+            "f24",
+            "s10"
+          ],
+          "search": {
+            "query": "",
+            "filters": {
+              "kind": null,
+              "genres": [
+                "детектив",
+                "исторический"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 494.736,
+          "model_calls": 1,
+          "input_tokens": 181,
+          "output_tokens": 1
+        },
+        {
+          "message": "А можно всё-таки фильм, а не сериал?",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "таки",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "детектив",
+                "исторический"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 464.136,
+          "model_calls": 1,
+          "input_tokens": 187,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F05",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Ищу исторический детектив.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "f24",
+            "s10"
+          ],
+          "search": {
+            "query": "",
+            "filters": {
+              "kind": null,
+              "genres": [
+                "детектив",
+                "исторический"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.204,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Ищу исторический детектив. А можно всё-таки фильм, а не сериал?",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "таки",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "детектив",
+                "исторический"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.137,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F06",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Сериал о том, как люди тренируются и участвуют в спортивном состязании.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "люди тренируются участвуют состязании",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "спорт"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 642.028,
+          "model_calls": 1,
+          "input_tokens": 199,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F06",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Сериал о том, как люди тренируются и участвуют в спортивном состязании.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "люди тренируются участвуют состязании",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "спорт"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 4.158,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F06",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Сериал о том, как люди тренируются и участвуют в спортивном состязании.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "люди тренируются участвуют состязании",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "спорт"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.76,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F07",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Подскажите кино о том, как люди ищут воду в засушливом месте; жанр и год не принципиальны.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s14",
+            "f20",
+            "f05"
+          ],
+          "search": {
+            "query": "люди ищут воду засушливом месте принципиальны",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 5.345,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F07",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Подскажите кино о том, как люди ищут воду в засушливом месте; жанр и год не принципиальны.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "s14"
+          ],
+          "search": {
+            "query": "люди ищут воду засушливом месте принципиальны",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.822,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F07",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Подскажите кино о том, как люди ищут воду в засушливом месте; жанр и год не принципиальны.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "s14"
+          ],
+          "search": {
+            "query": "люди ищут воду засушливом месте принципиальны",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 753.39,
+          "model_calls": 1,
+          "input_tokens": 208,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F08",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Посоветуй историю про исчезновение или расследование на полярной станции.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s01",
+            "f01"
+          ],
+          "search": {
+            "query": "историю исчезновение расследование полярной станции",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.178,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Давайте только сериал.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "s01"
+          ],
+          "search": {
+            "query": "историю исчезновение расследование полярной станции давайте",
+            "filters": {
+              "kind": "series",
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.598,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F08",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Посоветуй историю про исчезновение или расследование на полярной станции.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s01",
+            "f01"
+          ],
+          "search": {
+            "query": "историю исчезновение расследование полярной станции",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 798.855,
+          "model_calls": 1,
+          "input_tokens": 199,
+          "output_tokens": 1
+        },
+        {
+          "message": "Давайте только сериал.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "s01"
+          ],
+          "search": {
+            "query": "историю исчезновение расследование полярной станции давайте",
+            "filters": {
+              "kind": "series",
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 535.046,
+          "model_calls": 1,
+          "input_tokens": 180,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F08",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Посоветуй историю про исчезновение или расследование на полярной станции.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s01",
+            "f01",
+            "f11"
+          ],
+          "search": {
+            "query": "историю исчезновение расследование полярной станции",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.116,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Посоветуй историю про исчезновение или расследование на полярной станции. Давайте только сериал.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s01",
+            "s10",
+            "s11"
+          ],
+          "search": {
+            "query": "историю исчезновение расследование полярной станции давайте",
+            "filters": {
+              "kind": "series",
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 3.995,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F09",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Хочется комедию для всей семьи, только сериал.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "хочется всей семьи",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "комедия"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 520.828,
+          "model_calls": 1,
+          "input_tokens": 188,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F09",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Хочется комедию для всей семьи, только сериал.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "хочется всей семьи",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "комедия"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.248,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F09",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Хочется комедию для всей семьи, только сериал.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "хочется всей семьи",
+            "filters": {
+              "kind": "series",
+              "genres": [
+                "комедия"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.554,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F10",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Хочу что-нибудь про зашифрованное послание: герои должны разгадывать текст или код. Любой формат.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s05",
+            "s24"
+          ],
+          "search": {
+            "query": "нибудь зашифрованное послание должны разгадывать текст код формат",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.098,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F10",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Хочу что-нибудь про зашифрованное послание: герои должны разгадывать текст или код. Любой формат.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "нибудь зашифрованное послание должны разгадывать текст код формат",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.15,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F10",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Хочу что-нибудь про зашифрованное послание: герои должны разгадывать текст или код. Любой формат.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "нибудь зашифрованное послание должны разгадывать текст код формат",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 674.77,
+          "model_calls": 1,
+          "input_tokens": 205,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F11",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Нужен полнометражный фильм о спорте.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "f21",
+            "f15",
+            "f18"
+          ],
+          "search": {
+            "query": "спорте",
+            "filters": {
+              "kind": "film",
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.632,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Только комедию.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "f15"
+          ],
+          "search": {
+            "query": "спорте",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "комедия"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 3.656,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F11",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Нужен полнометражный фильм о спорте.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "f21",
+            "f15",
+            "f18"
+          ],
+          "search": {
+            "query": "спорте",
+            "filters": {
+              "kind": "film",
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 723.444,
+          "model_calls": 1,
+          "input_tokens": 188,
+          "output_tokens": 1
+        },
+        {
+          "message": "Только комедию.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "f15"
+          ],
+          "search": {
+            "query": "спорте",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "комедия"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 482.012,
+          "model_calls": 1,
+          "input_tokens": 180,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F11",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Нужен полнометражный фильм о спорте.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "f21",
+            "f15",
+            "f18"
+          ],
+          "search": {
+            "query": "спорте",
+            "filters": {
+              "kind": "film",
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.884,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Нужен полнометражный фильм о спорте. Только комедию.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "f15"
+          ],
+          "search": {
+            "query": "спорте",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "комедия"
+              ],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.216,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F12",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Покажи сериал, снятый до 1990 года, можно любого жанра.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "любого",
+            "filters": {
+              "kind": "series",
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": 1989
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 654.958,
+          "model_calls": 1,
+          "input_tokens": 197,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F12",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Покажи сериал, снятый до 1990 года, можно любого жанра.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "любого",
+            "filters": {
+              "kind": "series",
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": 1989
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.077,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F12",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Покажи сериал, снятый до 1990 года, можно любого жанра.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "любого",
+            "filters": {
+              "kind": "series",
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": 1989
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.098,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F13",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Хочу фантастический фильм после 2030 года.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "фантастика"
+              ],
+              "excludeGenres": [],
+              "yearMin": 2031,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 4.063,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F13",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Хочу фантастический фильм после 2030 года.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "фантастика"
+              ],
+              "excludeGenres": [],
+              "yearMin": 2031,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 2.855,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F13",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Хочу фантастический фильм после 2030 года.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "фантастика"
+              ],
+              "excludeGenres": [],
+              "yearMin": 2031,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 556.424,
+          "model_calls": 1,
+          "input_tokens": 191,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F14",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Ищу фильм про расследование, только без фантастики.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "расследование",
+            "filters": {
+              "kind": "film",
+              "genres": [],
+              "excludeGenres": [
+                "фантастика"
+              ],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 2.809,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "И ещё до 2015 года.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "расследование",
+            "filters": {
+              "kind": "film",
+              "genres": [],
+              "excludeGenres": [
+                "фантастика"
+              ],
+              "yearMin": null,
+              "yearMax": 2014
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 2.902,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F14",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Ищу фильм про расследование, только без фантастики.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "расследование",
+            "filters": {
+              "kind": "film",
+              "genres": [],
+              "excludeGenres": [
+                "фантастика"
+              ],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 534.679,
+          "model_calls": 1,
+          "input_tokens": 191,
+          "output_tokens": 1
+        },
+        {
+          "message": "И ещё до 2015 года.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "расследование",
+            "filters": {
+              "kind": "film",
+              "genres": [],
+              "excludeGenres": [
+                "фантастика"
+              ],
+              "yearMin": null,
+              "yearMax": 2014
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 509.634,
+          "model_calls": 1,
+          "input_tokens": 184,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F14",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Ищу фильм про расследование, только без фантастики.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "расследование",
+            "filters": {
+              "kind": "film",
+              "genres": [],
+              "excludeGenres": [
+                "фантастика"
+              ],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 3.013,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "message": "Ищу фильм про расследование, только без фантастики. И ещё до 2015 года.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "расследование",
+            "filters": {
+              "kind": "film",
+              "genres": [],
+              "excludeGenres": [
+                "фантастика"
+              ],
+              "yearMin": null,
+              "yearMax": 2014
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog"
+          ],
+          "elapsed_ms": 2.695,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F15",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Ищу историю, где проблемы у героев вызывает разлив реки или наводнение. Любой формат.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "историю проблемы героев вызывает разлив реки наводнение формат",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 749.15,
+          "model_calls": 1,
+          "input_tokens": 202,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "task": "F15",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Ищу историю, где проблемы у героев вызывает разлив реки или наводнение. Любой формат.",
+          "status": "results",
+          "answer": "Подходящие варианты из каталога.",
+          "question": null,
+          "ids": [
+            "s24",
+            "f20",
+            "s05"
+          ],
+          "search": {
+            "query": "историю проблемы героев вызывает разлив реки наводнение формат",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 3.79,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F15",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Ищу историю, где проблемы у героев вызывает разлив реки или наводнение. Любой формат.",
+          "status": "empty",
+          "answer": "По указанным условиям в каталоге ничего не найдено. Вы можете изменить год, жанр или описание.",
+          "question": null,
+          "ids": [],
+          "search": {
+            "query": "историю проблемы героев вызывает разлив реки наводнение формат",
+            "filters": {
+              "kind": null,
+              "genres": [],
+              "excludeGenres": [],
+              "yearMin": null,
+              "yearMax": null
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 4.314,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F16",
+      "mode": "baseline",
+      "turns": [
+        {
+          "message": "Посоветуй отдельный фильм: драма о спорте, выпущенная с 2018 по 2021 год.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "f18"
+          ],
+          "search": {
+            "query": "отдельный спорте выпущенная",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "драма"
+              ],
+              "excludeGenres": [],
+              "yearMin": 2018,
+              "yearMax": 2021
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 3.844,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F16",
+      "mode": "rules",
+      "turns": [
+        {
+          "message": "Посоветуй отдельный фильм: драма о спорте, выпущенная с 2018 по 2021 год.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "f18"
+          ],
+          "search": {
+            "query": "отдельный спорте выпущенная",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "драма"
+              ],
+              "excludeGenres": [],
+              "yearMin": 2018,
+              "yearMax": 2021
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 3.816,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ]
+    },
+    {
+      "task": "F16",
+      "mode": "agent",
+      "turns": [
+        {
+          "message": "Посоветуй отдельный фильм: драма о спорте, выпущенная с 2018 по 2021 год.",
+          "status": "results",
+          "answer": "В каталоге нашёлся один подходящий вариант.",
+          "question": null,
+          "ids": [
+            "f18"
+          ],
+          "search": {
+            "query": "отдельный спорте выпущенная",
+            "filters": {
+              "kind": "film",
+              "genres": [
+                "драма"
+              ],
+              "excludeGenres": [],
+              "yearMin": 2018,
+              "yearMax": 2021
+            },
+            "limit": 10
+          },
+          "tools": [
+            "search_catalog",
+            "get_cards"
+          ],
+          "elapsed_ms": 553.565,
+          "model_calls": 1,
+          "input_tokens": 209,
+          "output_tokens": 1
+        }
+      ]
+    }
+  ],
+  "finished": "2026-11-29T18:56:10.472Z"
+}

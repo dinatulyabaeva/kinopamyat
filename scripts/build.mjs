@@ -13,7 +13,7 @@ const assets={};
 const set=(url,disk,mime=typeFor(url))=>assets[url]={type:mime,b64:fs.readFileSync(disk).toString('base64')};
 function walk(dir,add){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())walk(f,add);else add(f)}}
 walk('ui',f=>set('/'+f,f));
-for(const f of ['backend/agent.mjs','backend/catalog.mjs','backend/mcp.mjs','backend/watch.mjs','model/planner.mjs','model/browser-worker.mjs','model/common.mjs','site/defense.html','site/source.html','evaluation/report.json','evaluation/v2/report.json','evaluation/v2/report-v21.json'])if(fs.existsSync(f))set('/'+f,f);
+for(const f of ['backend/agent.mjs','backend/catalog.mjs','backend/mcp.mjs','backend/watch.mjs','model/planner.mjs','model/browser-worker.mjs','model/common.mjs','site/defense.html','site/source.html','evaluation/fresh/blind.json','evaluation/report.json','evaluation/v2/report.json','evaluation/v2/report-v21.json'])if(fs.existsSync(f))set('/'+f,f);
 set('/brief.pdf','docs/brief.pdf');
 set('/source.zip','.publish/source.zip');
 set('/api/source-tree.json','.publish/tree.json','application/json');

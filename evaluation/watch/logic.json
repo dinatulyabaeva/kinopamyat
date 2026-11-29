@@ -1,0 +1,9 @@
+[
+  {"id":"L01","turns":["Где посмотреть «Sintel» с русской озвучкой или русскими субтитрами?"],"expected":{"id":"w04","status":"match","providers":["Blender Foundation"]}},
+  {"id":"L02","turns":["Где посмотреть «Sintel» с русской озвучкой и русскими субтитрами?"],"expected":{"id":"w04","status":"unknown","field":"audio"}},
+  {"id":"L03","turns":["Где бесплатно посмотреть «Бриллиантовую руку», но не на RUTUBE?"],"expected":{"id":"w01","status":"match","providers":["Мосфильм"]}},
+  {"id":"L04","turns":["Где посмотреть «Sintel» с русской озвучкой?","Тогда вместо озвучки с русскими субтитрами"],"intermediate":[{"id":"w04","status":"unknown","field":"audio"}],"expected":{"id":"w04","status":"match","providers":["Blender Foundation"]}},
+  {"id":"L05","turns":["Где бесплатно посмотреть «Бриллиантовую руку»?","Только не на RUTUBE","А в Казахстане?"],"intermediate":[{"id":"w01","status":"match","providers":["Мосфильм","RUTUBE"]},{"id":"w01","status":"match","providers":["Мосфильм"]}],"expected":{"id":"w01","status":"unknown","field":"region"}},
+  {"id":"L06","turns":["Где бесплатно посмотреть «Бриллиантовую руку» на Мосфильме?","Можно и платно"],"intermediate":[{"id":"w01","status":"match","providers":["Мосфильм"]}],"expected":{"id":"w01","status":"match","providers":["Мосфильм"]}},
+  {"id":"L07","turns":["Где посмотреть «Бриллиантовую руку», кроме RUTUBE и Мосфильма?"],"expected":{"id":"w01","status":"unavailable"}}
+]

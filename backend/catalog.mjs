@@ -3,6 +3,30 @@ export const GENRES = ['детектив','драма','комедия','фан�
 const stop = new Set(('а без бы был была были было быть в вам вас весь во вот все всё где да даже для до его ее если есть еще же за зачем здесь и из или им их к как какая какие какой котором который который которую которых котором когда кто ли либо мне может мой мы на над надо найти наш не него нет ни но ну о об один он она они оно от по под пока помню после почему при про просто пусть раз с сам сама себе сейчас со снят снятая снятые снято снятый так также такой там то только том тут ты у уже что что-то чтобы эта эти это этот я хочу ищу найди найти покажи показь подбери подобрать нужен нужна нужны нужен можно пожалуйста смотреть посмотреть посмотри подскажите порекомендуй посоветуй фильм фильмы фильма фильмов фильмом кино кинофильм картину картина сериал сериала сериалы сериалов мини минисериал кинолента лента ленты мультфильм мультфильмы год годы лет году года годов годах жанр жанре жанра годов выпуск выпуска выпущен вышел вышла вышли экран экране экраны ранее позже начиная включительно новее старше раньше среди вариант варианты интересует остается оставь нужен сюжет сюжетом про рассказывает рассказывается речь идет главный главная героя героиня герой герои история также добавь теперь лучше давай вместо пожалуйста хочу хотелось напоминает кажется кажется называется названию название названием который которая которых этом эту эти такие себе какое любом любой все равно неточно похоже одном одной зрителю помощь вообще совсем еще никаких кроме исключи исключить безо помнишь скорее рекомендуй предпочитаю ограничение новые новый новая можно ли годы между примерно точнее до').split(/\s+/));
 const ends = /(иями|ями|ами|ого|ему|ому|ыми|ими|его|ее|ей|ие|ые|ое|ой|ий|ый|ая|яя|ую|юю|их|ых|ам|ям|ах|ях|ов|ев|ом|ем|ью|ия|ии|ию|ий|ей|ою|ею|ию|а|я|ы|и|о|у|ю|е|ь)$/u;
 export const normalize = s => String(s).toLocaleLowerCase('ru').replaceAll('ё','е');
+// A title can contain its own guillemets, e.g. «Операция «Ы» и другие приключения Шурика».
+export function splitQuotedTitles(input){
+  const titles=[];
+  let rest='',cursor=0;
+  for(let start=0;start<input.length;start++){
+    const open=input[start];
+    if(open!=='«' && open!=='"')continue;
+    let end=start+1,depth=1;
+    for(;end<input.length;end++){
+      const char=input[end];
+      if(open==='«' && char==='«')depth++;
+      if((open==='«' && char==='»') || (open==='"' && char==='"'))depth--;
+      if(depth===0)break;
+    }
+    if(depth!==0)break;
+    if(end>start+1){
+      titles.push(input.slice(start+1,end));
+      rest+=input.slice(cursor,start)+' ';
+      cursor=end+1;
+    }
+    start=end;
+  }
+  return {titles,rest:rest+input.slice(cursor)};
+}
 export function stem(word) {
   if (word.length < 4) return word;
   // Only strip endings in RV, i.e. after the first vowel.
@@ -43,13 +67,14 @@ export function createCatalog(cards) {
     return {c,tf,n:t.length};
   });
   const avg=lengths/(docs.length||1)||1;
-  function search(query,filters={},limit=10){
+  function search(query,filters={},limit=10,excludeIds=[]){
+    const excluded=new Set(excludeIds);
     const f=validateFilters(filters);
     const terms=[...new Set(tokens(query))];
     const clean=normalize(query).trim();
     const out=[];
     for(const {c,tf,n} of docs){
-      if(!matches(c,f))continue;
+      if(excluded.has(c.id) || !matches(c,f))continue;
       const exact = !!clean && normalize(c.title)===clean;
       let score=0, hits=0;
       for(const t of terms){

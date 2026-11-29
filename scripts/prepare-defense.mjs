@@ -9,7 +9,13 @@ const report=readJSON('evaluation/report.json');
 const v2=readJSON('evaluation/v2/report.json');
 const revised=readJSON('evaluation/v2/report-v21.json');
 const course=readJSON('coursekit/public-40-summary.json');
-const watch=readJSON('evaluation/watch/report.json');
+const watch=readJSON('evaluation/watch/report-current.json');
+const logicBefore=readJSON('evaluation/watch/before-logic.json');
+const logic=readJSON('evaluation/watch/report-logic.json');
+const fresh=readJSON('evaluation/fresh/report.json');
+const cards=readJSON('data/catalog.json');
+const watchCards=readJSON('data/watch-catalog.json');
+const watchOffers=readJSON('data/watch-offers.json');
 const file=toPath('site/defense.html');
 const source=readFileSync(file,'utf8');
 const marker=/<script type="application\/json" id="measurements">([^<]*)<\/script>/;
@@ -58,6 +64,24 @@ insert('watch-comparison','Задачи поиска показа. ' + watchMode
 }).join(', ')+'.');
 const names={baseline:'Простой поиск',agent:'Агент с Qwen',rules:'Агент по правилам'};
 const number=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1});
+if(logicBefore.hashes['evaluation/watch/logic.json']!==logic.hashes['evaluation/watch/logic.json'])throw Error('Разные задачи в контрольных диалогах до и после исправления');
+const ratio=(done,total)=>done+' / '+total;
+const tableRow=cells=>'<tr>'+cells.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>';
+const logicModes=[['title_and_links','Простой поиск и ссылки'],['rules','Правила'],['agent','Агент с Qwen']];
+insert('logic-rows',logicModes.map(([key,label])=>{
+  const before=logicBefore.summary[key],after=logic.summary[key];
+  return tableRow([label,ratio(before.solved,before.total),ratio(after.solved,after.total)]);
+}).join(''));
+const beforeAgent=logicBefore.summary.agent,afterAgent=logic.summary.agent;
+insert('logic-turns','У Qwen подтверждены '+ratio(beforeAgent.correctTurns,beforeAgent.evaluatedTurns)+' реплик до исправления и '+ratio(afterAgent.correctTurns,afterAgent.evaluatedTurns)+' после. Семь диалогов составлены по известным сбоям.');
+const freshModes=[['course_bm25','BM25 из учебного архива'],['baseline','BM25 проекта'],['rules','Правила'],['agent','Агент с Qwen']];
+if(fresh.rater_type!=='llm')throw Error('Проверьте описание автора свежей разметки');
+insert('fresh-pool','Четыре метода получили одни и те же '+fresh.methods.agent.tasks+' запросов. Из их выдачи собраны '+fresh.pairs+' уникальных пар «запрос и карточка». Модель оценила их в случайном порядке без названия метода и места в выдаче.');
+insert('fresh-rows',freshModes.map(([key,label])=>{
+  const r=fresh.methods[key];
+  return tableRow([label,ratio(r.solved,r.tasks),number.format(100*r.hit_at_3)+' %',number.format(100*r.precision_at_3)+' %']);
+}).join(''));
+insert('catalog-size','Учебных карточек для поиска по сюжету — '+cards.length+'. Реальных произведений с публикациями — '+watchCards.length+'. Официальных страниц просмотра — '+watchOffers.length+'.');
 insert('v2-rows',compared.map(key=>{
   const r=v2Rows[key];
   return '<tr><td>'+names[key]+'</td><td>'+r.solved+' / '+r.tasks+'</td><td>'+r.questions+'</td><td>'+number.format(r.median_session_ms)+' мс</td></tr>';
@@ -69,4 +93,4 @@ insert('course-rich',archive.with_words+' / '+archive.tasks);
 insert('course-plain',archive.without_words+' / '+archive.tasks);
 insert('course-reference','На тех же '+archive.tasks+' задачах простой поиск приложения решил '+archive.project_bm25_solved+', историческая версия агента с Qwen — '+archive.qwen_agent_solved+'.');
 if(result!==source)writeFileSync(file,result);
-console.log('Defense snapshot:',report.case_count,'v1 tasks,',v2.examples,'v2 tasks, original course baseline and offline cover.');
+console.log('Defense snapshot:',report.case_count,'historical tasks,',v2.examples,'v2 tasks,',fresh.methods.agent.tasks,'blind queries,',logic.summary.agent.total,'viewing regressions.');
