@@ -1,0 +1,46 @@
+import {createMcpHandler} from '../backend/mcp.mjs';
+import {createYandexUsagePlannerFromEnv} from '../model/yandex.mjs';
+import {openRouterRoutes,getOpenRouterPlanner} from '../model/openrouter.mjs';
+import {modelRoutes} from '../model/server.mjs';
+
+export function makeRouter({catalog,read,localPlanner=null,hostedIdentity=false,privateCatalog=false}){
+  const mcp=createMcpHandler(catalog);
+  const hostedPlanners=new WeakMap();
+  return async (req,env={})=>{
+    const url=new URL(req.url);const path=url.pathname;
+    if(path==='/api/mcp'||path==='/mcp')return mcp(req);
+    if(['/openrouter','/openrouter/'].includes(path) && !privateCatalog){
+      return Response.redirect(new URL('/?connect=openrouter',url),302);
+    }
+    const publicProviderAllowed=!privateCatalog && !localPlanner;
+    if(path.startsWith('/api/openrouter/')){
+      if(!publicProviderAllowed)return Response.json({error:'OpenRouter доступен для публичного учебного каталога.'},{status:404});
+      const response=await openRouterRoutes(req,env);
+      if(response)return response;
+    }
+    const modelRequest=['/api/model','/api/plan'].includes(path);
+    const personalPlanner=publicProviderAllowed && modelRequest ? await getOpenRouterPlanner(req,env) : null;
+    let planner=personalPlanner || localPlanner;
+    if(!personalPlanner && hostedIdentity && env.YANDEX_BILLING==='usage' && modelRequest){
+      const owner=env.YANDEX_OWNER_USER_ID;
+      if(owner && req.headers.get('oai-authenticated-user-id')===owner){
+        try{
+          if(!hostedPlanners.has(env))hostedPlanners.set(env,createYandexUsagePlannerFromEnv(env));
+          planner=hostedPlanners.get(env);
+        }catch{return Response.json({error:'Проверьте настройки серверного подключения AI Studio.'},{status:503})}
+      }else if(path==='/api/plan'){
+        return Response.json({error:'Облачная модель доступна только владельцу.'},{status:403});
+      }
+    }
+    const model=await modelRoutes(req,env,planner);
+    if(model)return model;
+    if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405});
+    if(path==='/health')return Response.json({status:'ok',catalog:privateCatalog?'private':'synthetic-v1',cards:catalog.length});
+    const aliases={'/':'/ui/index.html','/alice':'/ui/alice.html','/alice/':'/ui/alice.html','/source':'/site/source.html','/source/':'/site/source.html','/defense':'/site/defense.html','/defense/':'/site/defense.html','/repo.git':'/site/source.html','/repo.git/':'/site/source.html'};
+    const file=await read(aliases[path]||path);
+    if(!file)return new Response('Страница не найдена',{status:404,headers:{'content-type':'text/plain; charset=utf-8'}});
+    const headers={'content-type':file.type,'cache-control':'no-cache','x-content-type-options':'nosniff','referrer-policy':'same-origin'};
+    if(path==='/source.zip')headers['content-disposition']='attachment; filename="kinopamyat-source.zip"';
+    return new Response(req.method==='HEAD'?null:file.bytes,{headers});
+  };
+}

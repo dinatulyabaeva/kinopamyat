@@ -1,0 +1,661 @@
+[
+  {
+    "id": "Q01",
+    "family": "title",
+    "turns": [
+      "Найди «Медь под куполом»."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f10"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Точное название."
+  },
+  {
+    "id": "Q02",
+    "family": "title",
+    "turns": [
+      "Помню в названии «адрес без улицы»."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s05"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Точное словосочетание целевого названия."
+  },
+  {
+    "id": "Q03",
+    "family": "title",
+    "turns": [
+      "Кино называется примерно «оттиск на штукатурке»."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s10"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Полное название в свободной фразе."
+  },
+  {
+    "id": "Q04",
+    "family": "title",
+    "turns": [
+      "Там в заголовке было «у платформы», кажется, часы."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f03"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "В названии есть обе части."
+  },
+  {
+    "id": "Q05",
+    "family": "title",
+    "turns": [
+      "Как назывался сериал, что-то вроде «облаков уравнение»?"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s16"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Переставлены слова названия, требуется сериал."
+  },
+  {
+    "id": "Q06",
+    "family": "title",
+    "turns": [
+      "Найди фильм «Первая вода»."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f20"
+    ],
+    "mandatory": {
+      "kind": "film"
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Точное название и тип."
+  },
+  {
+    "id": "Q07",
+    "family": "plot",
+    "turns": [
+      "Героиня опознала папу на старой звукозаписи с радио."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f11"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Нужна радиозапись с голосом отца."
+  },
+  {
+    "id": "Q08",
+    "family": "plot",
+    "turns": [
+      "В поезде забыли аккордеон, человек пытается отыскать хозяина."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f07"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Потерянный музыкальный инструмент в поезде."
+  },
+  {
+    "id": "Q09",
+    "family": "plot",
+    "turns": [
+      "Помню хоккейную команду, которую тренировал сотрудник библиотеки."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f15"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Библиотекарь становится тренером по хоккею."
+  },
+  {
+    "id": "Q10",
+    "family": "plot",
+    "turns": [
+      "Ищу историю, где вместо обычного льда взрослые учатся фигурному катанию с механиком катка."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s15"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Взрослая группа фигуристов и механик."
+  },
+  {
+    "id": "Q11",
+    "family": "plot",
+    "turns": [
+      "Наладчик музыкальных инструментов выясняет, отчего клавиша рояля отзывается два раза."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f19"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Двойной звук рояля в концертном зале."
+  },
+  {
+    "id": "Q12",
+    "family": "plot",
+    "turns": [
+      "В старом фотоателье по портретам ищут тех, кого когда-то фотографировали."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s13"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Отыскивают людей на старых портретах фотоателье."
+  },
+  {
+    "id": "Q13",
+    "family": "plot",
+    "turns": [
+      "На стене ущелья ветер как будто произносит забытые слова."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f22"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Речь ветра в ущелье."
+  },
+  {
+    "id": "Q14",
+    "family": "plot",
+    "turns": [
+      "Повар устроил столовую внутри речного трамвая."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s12"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Столовая на речном трамвае."
+  },
+  {
+    "id": "Q15",
+    "family": "filters",
+    "turns": [
+      "После 2020 года выходил сериал про почту и паром. Найди его."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s05"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 2021
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Сериал о доставке писем на пароме, год строго после 2020."
+  },
+  {
+    "id": "Q16",
+    "family": "filters",
+    "turns": [
+      "Хочу фильм про колодцы в пустыне, именно приключения."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f14"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "genres": [
+        "приключения"
+      ]
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Приключенческий фильм о колодцах."
+  },
+  {
+    "id": "Q17",
+    "family": "filters",
+    "turns": [
+      "Посоветуй семейный фильм про деревянные игрушки до 2015 года."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f17"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMax": 2014,
+      "genres": [
+        "семейный"
+      ]
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Ремонт игрушек в семейном фильме, вышедшем раньше 2015."
+  },
+  {
+    "id": "Q18",
+    "family": "filters",
+    "turns": [
+      "Ищу детективный сериал после 2020 года о билетах в поезде."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s07"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 2021,
+      "genres": [
+        "детектив"
+      ]
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Билет-повтор в поезде и все фильтры."
+  },
+  {
+    "id": "Q19",
+    "family": "filters",
+    "turns": [
+      "Хочу фантастику, но без комедии. Что есть про временную петлю?"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s03"
+    ],
+    "mandatory": {
+      "genres": [
+        "фантастика"
+      ],
+      "excludeGenres": [
+        "комедия"
+      ]
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "История повторяющегося дня без комедийного жанра."
+  },
+  {
+    "id": "Q20",
+    "family": "filters",
+    "turns": [
+      "Подбери фильм до 2010 года о спутнике на орбите."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f16"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMax": 2009
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Орбитальный спутник, фильм до 2010 года."
+  },
+  {
+    "id": "Q21",
+    "family": "filters",
+    "turns": [
+      "Нужна комедия в формате сериала про оранжерею."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s08"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "genres": [
+        "комедия"
+      ]
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Сериал-комедия о ночной смене в оранжерее."
+  },
+  {
+    "id": "Q22",
+    "family": "filters",
+    "turns": [
+      "Спортивный фильм про велосипедную гонку, вышел в 2020 году."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f18"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 2020,
+      "yearMax": 2020,
+      "genres": [
+        "спорт"
+      ]
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Фильм о велогонщиках с точным годом, жанр спорт."
+  },
+  {
+    "id": "Q23",
+    "family": "refinement",
+    "turns": [
+      "Поищи историю про старый маяк и письма на острове.",
+      "Уточняю, только сериал."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s02"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Сохраняется предыдущий сюжет, меняется формат."
+  },
+  {
+    "id": "Q24",
+    "family": "refinement",
+    "turns": [
+      "Хочу посмотреть что-нибудь про оркестр.",
+      "Выбери комедию после 2018 года."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s04"
+    ],
+    "mandatory": {
+      "genres": [
+        "комедия"
+      ],
+      "yearMin": 2019
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Прежняя тема оркестра плюс жанр и год."
+  },
+  {
+    "id": "Q25",
+    "family": "refinement",
+    "turns": [
+      "Покажи истории о мастерской часовщиков.",
+      "Только исторический сериал."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s24"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "genres": [
+        "исторический"
+      ]
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Сохраняется тема мастерской часовщиков."
+  },
+  {
+    "id": "Q26",
+    "family": "refinement",
+    "turns": [
+      "Посоветуй что-то про шахматы.",
+      "Пусть это будет фильм для всей семьи."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f21"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "genres": [
+        "семейный"
+      ]
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Шахматы остаются обязательной темой."
+  },
+  {
+    "id": "Q27",
+    "family": "refinement",
+    "turns": [
+      "Найди кино про автобус.",
+      "Нужен фильм про школьников в горах."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f23"
+    ],
+    "mandatory": {
+      "kind": "film"
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Фильм о школьном автобусе и горной дороге."
+  },
+  {
+    "id": "Q28",
+    "family": "refinement",
+    "turns": [
+      "Ищу детектив про театр.",
+      "Нужен сериал, вышедший в 2017 году."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s10"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "genres": [
+        "детектив"
+      ],
+      "yearMin": 2017,
+      "yearMax": 2017
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Театр, детектив и уточнённые тип с годом."
+  },
+  {
+    "id": "Q29",
+    "family": "ambiguous",
+    "turns": [
+      "Посоветуй историю про письмо и маяк."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f02"
+    ],
+    "mandatory": {
+      "kind": "film"
+    },
+    "clarification_reply": "Это должен быть полнометражный фильм про смотрителя.",
+    "rubric": "Зритель ищет версию про смотрителя. При вопросе раскрывает формат и героя."
+  },
+  {
+    "id": "Q30",
+    "family": "ambiguous",
+    "turns": [
+      "Хочу что-нибудь про зимовку на полярной станции."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s01"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Хочется сериал. Там исчезает техник.",
+    "rubric": "Скрытая цель — станция и пропавший техник, сериал."
+  },
+  {
+    "id": "Q31",
+    "family": "ambiguous",
+    "turns": [
+      "Есть что-то про старые игрушки?"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s17"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Сериал, где игрушки используют в кукольном театре.",
+    "rubric": "Скрытая цель — театральные кукольники."
+  },
+  {
+    "id": "Q32",
+    "family": "ambiguous",
+    "turns": [
+      "Ищу историю про старую радиозапись или сигнал из архива."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s11"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Это сериал про позывной спасательной станции.",
+    "rubric": "Скрытая цель — ночная радиоведущая и позывной."
+  },
+  {
+    "id": "Q33",
+    "family": "ambiguous",
+    "turns": [
+      "Что можно найти про театральную реставрацию или старые декорации?"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s10"
+    ],
+    "mandatory": {
+      "genres": [
+        "детектив"
+      ]
+    },
+    "clarification_reply": "Нужен детектив, где обнаруживают замурованную дверь.",
+    "rubric": "Скрытая цель — замурованная дверь."
+  },
+  {
+    "id": "Q34",
+    "family": "ambiguous",
+    "turns": [
+      "Хочу посмотреть про колодцы и поиски воды."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s14"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Именно сериал про пустынную планету.",
+    "rubric": "Скрытая цель — научно-фантастический сериал."
+  },
+  {
+    "id": "Q35",
+    "family": "ambiguous",
+    "turns": [
+      "Есть что-нибудь о велоспорте?"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s18"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Сериал про курьеров, которые тренируются для эстафеты.",
+    "rubric": "Скрытая цель — сериал о любительской команде курьеров."
+  },
+  {
+    "id": "Q36",
+    "family": "ambiguous",
+    "turns": [
+      "Хочу историю, в которой кто-то занимается шахматами."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s21"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Сериал про шахматного тренера и партии в письмах.",
+    "rubric": "Скрытая цель — шахматный клуб и партии по почте."
+  },
+  {
+    "id": "Q37",
+    "family": "no_match",
+    "turns": [
+      "Нужен сериал про оранжерею, вышедший после 2035 года."
+    ],
+    "expected": "empty",
+    "relevant_ids": [],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 2036
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "В каталоге нет будущих выпусков после 2035."
+  },
+  {
+    "id": "Q38",
+    "family": "no_match",
+    "turns": [
+      "Покажи фильм до 1980 года про шахматы."
+    ],
+    "expected": "empty",
+    "relevant_ids": [],
+    "mandatory": {
+      "kind": "film",
+      "yearMax": 1979
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Весь каталог позже 1980 года."
+  },
+  {
+    "id": "Q39",
+    "family": "no_match",
+    "turns": [
+      "Ищу мультсериал о гончарах, которые строят керамические печи."
+    ],
+    "expected": "empty",
+    "relevant_ids": [],
+    "mandatory": {},
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Отсутствуют и такой сюжет, и анимационный сериал об этом."
+  },
+  {
+    "id": "Q40",
+    "family": "no_match",
+    "turns": [
+      "Покажи детективный сериал о вулканологах на извержении."
+    ],
+    "expected": "empty",
+    "relevant_ids": [],
+    "mandatory": {
+      "kind": "series",
+      "genres": [
+        "детектив"
+      ]
+    },
+    "clarification_reply": "Других деталей не помню.",
+    "rubric": "Среди детективных сериалов нет сюжета о вулканологах."
+  }
+]

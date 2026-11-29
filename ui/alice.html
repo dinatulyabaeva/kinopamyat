@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Алиса в Кинопамяти</title><link rel="stylesheet" href="/ui/styles.css"><link rel="icon" href="/ui/assets/favicon.svg"></head>
+<body><header class="top shell"><a href="/" class="brand"><span class="brandmark" aria-hidden="true"></span>Кинопамять</a><nav><a href="/defense" class="navlink">Защита проекта</a></nav></header>
+<main class="shell setup"><h1>Поиск с Алисой</h1><p class="setup-lead">Личный режим разработки для владельца подписки Yandex AI Studio. Публичное демо запускает модель Qwen в браузере.</p>
+<h2>Войдите в своё облако</h2><p>В разделе подписок AI Studio проверьте название тарифа и облако. Для GO, GO X5 и GO X15 Яндекс указывает Alice AI Flash в списке доступных моделей. Если в чеке указан «Алиса Плюс», эта опция даёт возможности в чате и приложении. Облачный аккаунт RiskInsight также мог оплачивать вызовы отдельно по потреблению.</p>
+<p><a href="https://aistudio.yandex.ru/manage" target="_blank" rel="noreferrer"><strong>Открыть мои подписки AI Studio</strong></a></p>
+<p><a href="https://aistudio.yandex.ru/ru/docs/ai-studio/manage/concepts/subscription" target="_blank" rel="noreferrer">Условия подписки и список моделей</a> · <a href="https://aistudio.yandex.ru/ru/docs/ai-studio/manage/concepts/subscription-usage" target="_blank" rel="noreferrer">Инструкция Яндекса</a></p>
+<h2>Запустите личный сеанс</h2><p>Нужны Node.js 22 или новее, Git и Yandex Cloud CLI на вашем компьютере. Откройте терминал. Во время настройки <code>yc init</code> войдите в аккаунт владельца и выберите каталог в облаке с подпиской. Если этот профиль уже настроен, достаточно выполнить команды проекта.</p>
+<pre><code>git clone https://kinopamyat-film-lab.solargourd4.chatgpt.site/repo.git kinopamyat
+cd kinopamyat
+npm run alice</code></pre>
+<p>Команда использует ваш профиль <code>yc</code> и автоматически определяет каталог. Сервис открывается по адресу, напечатанному в терминале. Токен остаётся на вашем компьютере. <a href="https://yandex.cloud/ru/docs/cli/quickstart" target="_blank" rel="noreferrer">Установка Yandex Cloud CLI</a></p>
+<h2>Проверьте результат</h2><p>При старте программа отправляет один запрос про вымышленный фильм «Северный журнал». Она проверяет ответ Alice AI Flash и два вызова MCP, затем сохраняет на вашем компьютере JSON с названием найденной карточки, моделью, временем и счётчиками токенов. Если доступ отклонён, терминал покажет причину.</p>
+<p>В браузере введите второй запрос и откройте «Ход поиска». Журнал показывает реальные вызовы. Для описания личного опыта используйте кнопку «Записать наблюдение» под диалогом.</p>
+<p class="setup-links"><a href="/files/docs/yandex.md">Настройки модели и проверка квоты</a> · <a href="/files/docs/quality-v2.md">Как сравнить качество</a> · <a href="/source.zip" download>Скачать проект</a></p>
+</main></body></html>

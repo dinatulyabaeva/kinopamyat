@@ -1,0 +1,154 @@
+{
+  "generic_assistant": {
+    "solved": 6,
+    "scenarios": 6,
+    "questions": 1,
+    "tool_calls": 15
+  },
+  "per_case": [
+    {
+      "id": "Q04",
+      "solved": true,
+      "questions": 0,
+      "tool_calls": 2,
+      "application": {
+        "baseline": {
+          "solved": true,
+          "questions": 0
+        },
+        "agent": {
+          "solved": true,
+          "questions": 0
+        },
+        "no_questions": {
+          "solved": true,
+          "questions": 0
+        },
+        "rules": {
+          "solved": true,
+          "questions": 0
+        }
+      }
+    },
+    {
+      "id": "Q10",
+      "solved": true,
+      "questions": 0,
+      "tool_calls": 2,
+      "application": {
+        "baseline": {
+          "solved": true,
+          "questions": 0
+        },
+        "agent": {
+          "solved": true,
+          "questions": 0
+        },
+        "no_questions": {
+          "solved": true,
+          "questions": 0
+        },
+        "rules": {
+          "solved": true,
+          "questions": 0
+        }
+      }
+    },
+    {
+      "id": "Q18",
+      "solved": true,
+      "questions": 0,
+      "tool_calls": 2,
+      "application": {
+        "baseline": {
+          "solved": true,
+          "questions": 0
+        },
+        "agent": {
+          "solved": true,
+          "questions": 0
+        },
+        "no_questions": {
+          "solved": true,
+          "questions": 0
+        },
+        "rules": {
+          "solved": true,
+          "questions": 0
+        }
+      }
+    },
+    {
+      "id": "Q28",
+      "solved": true,
+      "questions": 0,
+      "tool_calls": 4,
+      "application": {
+        "baseline": {
+          "solved": true,
+          "questions": 0
+        },
+        "agent": {
+          "solved": true,
+          "questions": 1
+        },
+        "no_questions": {
+          "solved": true,
+          "questions": 0
+        },
+        "rules": {
+          "solved": true,
+          "questions": 1
+        }
+      }
+    },
+    {
+      "id": "Q34",
+      "solved": true,
+      "questions": 1,
+      "tool_calls": 4,
+      "application": {
+        "baseline": {
+          "solved": true,
+          "questions": 0
+        },
+        "agent": {
+          "solved": true,
+          "questions": 0
+        },
+        "no_questions": {
+          "solved": true,
+          "questions": 0
+        },
+        "rules": {
+          "solved": true,
+          "questions": 1
+        }
+      }
+    },
+    {
+      "id": "Q40",
+      "solved": true,
+      "questions": 0,
+      "tool_calls": 1,
+      "application": {
+        "baseline": {
+          "solved": true,
+          "questions": 0
+        },
+        "agent": {
+          "solved": true,
+          "questions": 0
+        },
+        "no_questions": {
+          "solved": true,
+          "questions": 0
+        },
+        "rules": {
+          "solved": true,
+          "questions": 0
+        }
+      }
+    }
+  ]
+}

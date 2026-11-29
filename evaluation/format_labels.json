@@ -1,0 +1,248 @@
+{
+  "Q01": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q02": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q03": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q04": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q05": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q06": {
+    "user": [
+      "B"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q07": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q08": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q09": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q10": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q11": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q12": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q13": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q14": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q15": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q16": {
+    "user": [
+      "B"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q17": {
+    "user": [
+      "B"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q18": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q19": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q20": {
+    "user": [
+      "B"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q21": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q22": {
+    "user": [
+      "B"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q23": {
+    "user": [
+      "A",
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q24": {
+    "user": [
+      "A",
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q25": {
+    "user": [
+      "A",
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q26": {
+    "user": [
+      "A",
+      "B"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q27": {
+    "user": [
+      "A",
+      "B"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q28": {
+    "user": [
+      "A",
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q29": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "B"
+  },
+  "Q30": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "C"
+  },
+  "Q31": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "C"
+  },
+  "Q32": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "C"
+  },
+  "Q33": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q34": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "C"
+  },
+  "Q35": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "C"
+  },
+  "Q36": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "C"
+  },
+  "Q37": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q38": {
+    "user": [
+      "B"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q39": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "Q40": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  }
+}

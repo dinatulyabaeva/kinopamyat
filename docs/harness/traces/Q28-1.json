@@ -1,0 +1,242 @@
+{
+  "turn": "Q28-1",
+  "query": "театр",
+  "filters": {
+    "genres": [
+      "детектив"
+    ]
+  },
+  "trace": [
+    {
+      "method": "initialize",
+      "name": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "clientInfo": {
+          "name": "film-search-agent",
+          "version": "1.0.0"
+        },
+        "capabilities": {}
+      },
+      "result": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "tools": {}
+        },
+        "serverInfo": {
+          "name": "kinopoisk-synthetic-catalog",
+          "version": "1.0.0"
+        }
+      },
+      "ms": 16.31
+    },
+    {
+      "method": "notifications/initialized",
+      "name": "notifications/initialized",
+      "params": {},
+      "result": {
+        "accepted": true
+      },
+      "ms": 2.41
+    },
+    {
+      "method": "tools/list",
+      "name": "tools/list",
+      "params": {},
+      "result": {
+        "tools": [
+          {
+            "name": "search_catalog",
+            "description": "Поиск BM25 и строгие фильтры по вымышленному каталогу. Возвращает ранжированные ID и оценки.",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "query"
+              ],
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "maxLength": 1500
+                },
+                "filters": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "film",
+                        "series",
+                        null
+                      ]
+                    },
+                    "genres": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 12
+                    },
+                    "excludeGenres": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 12
+                    },
+                    "yearMin": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1800,
+                      "maximum": 2199
+                    },
+                    "yearMax": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1800,
+                      "maximum": 2199
+                    }
+                  }
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
+              }
+            }
+          },
+          {
+            "name": "get_cards",
+            "description": "Загрузить подтвержденные поля карточек по ID из выдачи.",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ids"
+              ],
+              "properties": {
+                "ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "minItems": 1,
+                  "maxItems": 20
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ms": 1.76
+    },
+    {
+      "method": "tools/call",
+      "name": "search_catalog",
+      "params": {
+        "name": "search_catalog",
+        "arguments": {
+          "query": "театр",
+          "filters": {
+            "genres": [
+              "детектив"
+            ]
+          },
+          "limit": 10
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"candidates\":[{\"id\":\"s10\",\"score\":3.27346,\"matchedTerms\":1},{\"id\":\"f05\",\"score\":2.3775,\"matchedTerms\":1}],\"total\":2}"
+          }
+        ],
+        "structuredContent": {
+          "candidates": [
+            {
+              "id": "s10",
+              "score": 3.27346,
+              "matchedTerms": 1
+            },
+            {
+              "id": "f05",
+              "score": 2.3775,
+              "matchedTerms": 1
+            }
+          ],
+          "total": 2
+        },
+        "isError": false
+      },
+      "ms": 1.62
+    },
+    {
+      "method": "tools/call",
+      "name": "get_cards",
+      "params": {
+        "name": "get_cards",
+        "arguments": {
+          "ids": [
+            "s10",
+            "f05"
+          ]
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"cards\":[{\"id\":\"s10\",\"title\":\"Оттиск на штукатурке\",\"kind\":\"series\",\"year\":2017,\"genres\":[\"детектив\",\"исторический\"],\"description\":\"Реставраторы городского театра находят за сценой замурованную дверь. Старинные чертежи и оттиск ключа раскрывают историю пропавшей декорации.\",\"keywords\":[\"театр\",\"реставрация\",\"замурованная дверь\",\"чертёж\"]},{\"id\":\"f05\",\"title\":\"Седьмой конверт\",\"kind\":\"film\",\"year\":2016,\"genres\":[\"детектив\"],\"description\":\"Сортировщица почты замечает одинаковые марки на письмах от разных людей. След ведёт к мастерской, где фальшивые марки печатают на театральной афише.\",\"keywords\":[\"почта\",\"поддельные марки\",\"театр\",\"письма\"]}],\"missing\":[]}"
+          }
+        ],
+        "structuredContent": {
+          "cards": [
+            {
+              "id": "s10",
+              "title": "Оттиск на штукатурке",
+              "kind": "series",
+              "year": 2017,
+              "genres": [
+                "детектив",
+                "исторический"
+              ],
+              "description": "Реставраторы городского театра находят за сценой замурованную дверь. Старинные чертежи и оттиск ключа раскрывают историю пропавшей декорации.",
+              "keywords": [
+                "театр",
+                "реставрация",
+                "замурованная дверь",
+                "чертёж"
+              ]
+            },
+            {
+              "id": "f05",
+              "title": "Седьмой конверт",
+              "kind": "film",
+              "year": 2016,
+              "genres": [
+                "детектив"
+              ],
+              "description": "Сортировщица почты замечает одинаковые марки на письмах от разных людей. След ведёт к мастерской, где фальшивые марки печатают на театральной афише.",
+              "keywords": [
+                "почта",
+                "поддельные марки",
+                "театр",
+                "письма"
+              ]
+            }
+          ],
+          "missing": []
+        },
+        "isError": false
+      },
+      "ms": 1.8
+    }
+  ]
+}

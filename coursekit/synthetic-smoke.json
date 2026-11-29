@@ -1,0 +1,60 @@
+{
+  "scope": "Техническая проверка закрытого процесса на вымысле с программными тестовыми оценками. Это не оценка качества на рабочем каталоге.",
+  "synthetic_coverage": {
+    "original": 4,
+    "included": 3,
+    "missing_year": 1
+  },
+  "checks": [
+    "anonymous access denied",
+    "cross-split leakage rejected",
+    "blank judgments rejected",
+    "catalog and gold hashes verified",
+    "native-dev human/LLM scores separated",
+    "real local model and MCP for every agent turn",
+    "official ranker loaded"
+  ],
+  "paired_agent_turns": 4,
+  "mcp_search_tool_calls": 4,
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+  "sample_size": 3,
+  "metrics": {
+    "baseline": {
+      "solved": 3,
+      "tasks": 3,
+      "success_rate": 1.0,
+      "questions_per_task": 0,
+      "error_turns": 0,
+      "median_task_ms": 10.4
+    },
+    "course_bm25": {
+      "solved": 3,
+      "tasks": 3,
+      "success_rate": 1.0,
+      "questions_per_task": 0,
+      "error_turns": 0,
+      "median_ranker_only_ms": 0.02646000029926654
+    },
+    "agent": {
+      "solved": 3,
+      "tasks": 3,
+      "success_rate": 1.0,
+      "questions_per_task": 0,
+      "error_turns": 0,
+      "median_task_ms": 440.39,
+      "observed_tokens": {
+        "input_tokens": 742,
+        "output_tokens": 4
+      },
+      "rubles_for_tokens": null,
+      "rubles_for_tokens_per_task": null
+    }
+  },
+  "paired": {
+    "both": 3,
+    "agent_only": 0,
+    "course_only": 0,
+    "neither": 0
+  },
+  "course_tool_sha256": "1bd1fa6f7e1585328f0f08242bdb0c64a5b59f3d37921ec0bddc27942c4a6bb6"
+}

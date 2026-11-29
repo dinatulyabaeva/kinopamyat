@@ -1,0 +1,139 @@
+{
+  "scope": "Local compatibility audit on independently authored public synthetic data; not a real-catalog evaluation",
+  "provenance": {
+    "course_member": "Поисковый_ассистент/tools/catalog_tools.py",
+    "course_tool_sha256": "1bd1fa6f7e1585328f0f08242bdb0c64a5b59f3d37921ec0bddc27942c4a6bb6",
+    "released_fixtures_sha256": {
+      "data/catalog.json": "79ea9600062f9681ca2e6d8f7bf17c19e4ebc9473cdfc75bfbcdfca0a7bb16a3",
+      "evaluation/cases.json": "e24e2aa121922a6d36efee38f03c3db623927203a04f7f5359054f6c4e2cefa9"
+    },
+    "released_responses_gzip_sha256": "b29f0e680f5e4b13851eddfe54e35c1961acf24779ee643c752b0922b83e9df5"
+  },
+  "method": [
+    "Replay the 46 released no-chat baseline calls for the 40 frozen tasks. Six user updates use the concatenation of all supplied replies, exactly as in the release.",
+    "Feed the official unchanged LexicalIndex the recorded parser query, kind and year bounds. All items are synthetic. Convert project id and kind to card_id and is_series; no invented alternative titles.",
+    "Search across the full rank list (k=48), retain original order, apply the released positive and negative genre constraints, then truncate to ten for candidates and three for display.",
+    "Primary maps the same synthetic thematic keywords to official optional enrichment phrases. Sensitivity arm turns enrichment off. Neither arm alters tokenizer, weighting, scoring, tie-breaking or query normalization inside the course ranker.",
+    "The shared application query parser, explicit filters and user-turn policy are held fixed. Measures the substituted ranker with this integration, not raw unfiltered natural-language CLI retrieval, complete released agent, or a teacher-supplied ground truth.",
+    "Four no-match tasks require an explicit empty final search. No app/LLM/transport latency or hosting cost is claimed from this isolated Python replay."
+  ],
+  "course_with_same_keywords": {
+    "tasks": 40,
+    "typed_inputs": 46,
+    "solved": 30,
+    "first_scored": 34,
+    "first_solved": 24,
+    "released_project_solved": 38,
+    "found_target_top3": 26,
+    "target_tasks": 36,
+    "found_target_top10": 27,
+    "expected_empty_tasks": 4,
+    "correct_empty": 4,
+    "gained_vs_project": [],
+    "lost_vs_project": [
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q21",
+      "Q22",
+      "Q29",
+      "Q32",
+      "Q35"
+    ],
+    "same_final_top3_in_order": 16,
+    "questions": 0,
+    "llm_calls": 0,
+    "by_family": {
+      "title": {
+        "tasks": 6,
+        "solved": 6
+      },
+      "plot": {
+        "tasks": 8,
+        "solved": 7
+      },
+      "filters": {
+        "tasks": 8,
+        "solved": 3
+      },
+      "refinement": {
+        "tasks": 6,
+        "solved": 6
+      },
+      "ambiguous": {
+        "tasks": 8,
+        "solved": 4
+      },
+      "no_match": {
+        "tasks": 4,
+        "solved": 4
+      }
+    }
+  },
+  "course_without_extra_keywords": {
+    "tasks": 40,
+    "typed_inputs": 46,
+    "solved": 24,
+    "first_scored": 34,
+    "first_solved": 21,
+    "released_project_solved": 38,
+    "found_target_top3": 20,
+    "target_tasks": 36,
+    "found_target_top10": 20,
+    "expected_empty_tasks": 4,
+    "correct_empty": 4,
+    "gained_vs_project": [],
+    "lost_vs_project": [
+      "Q15",
+      "Q16",
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q21",
+      "Q22",
+      "Q26",
+      "Q27",
+      "Q28",
+      "Q29",
+      "Q31",
+      "Q32",
+      "Q35"
+    ],
+    "same_final_top3_in_order": 11,
+    "questions": 0,
+    "llm_calls": 0,
+    "by_family": {
+      "title": {
+        "tasks": 6,
+        "solved": 6
+      },
+      "plot": {
+        "tasks": 8,
+        "solved": 7
+      },
+      "filters": {
+        "tasks": 8,
+        "solved": 1
+      },
+      "refinement": {
+        "tasks": 6,
+        "solved": 3
+      },
+      "ambiguous": {
+        "tasks": 8,
+        "solved": 3
+      },
+      "no_match": {
+        "tasks": 4,
+        "solved": 4
+      }
+    }
+  },
+  "comparison_release_v1": {
+    "qwen_agent_solved": 37,
+    "project_bm25_solved": 38,
+    "tasks": 40,
+    "catalog_cards": 48,
+    "baseline_inputs": 46
+  }
+}

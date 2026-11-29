@@ -1,0 +1,403 @@
+[
+  {
+    "id": "V01",
+    "family": "title",
+    "turns": [
+      "Вкус полудня"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f12"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Название целиком без вводных слов."
+  },
+  {
+    "id": "V02",
+    "family": "title",
+    "turns": [
+      "Название точно «Куклы за ширмой»."
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s17"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Полное название сериала без указания формата."
+  },
+  {
+    "id": "V03",
+    "family": "title",
+    "turns": [
+      "Есть у вас «Переводчик ветра» 2025 года?"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f22"
+    ],
+    "mandatory": {
+      "yearMin": 2025,
+      "yearMax": 2025
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Соблюдены название и точный год."
+  },
+  {
+    "id": "V04",
+    "family": "title",
+    "turns": [
+      "Ищу сериал «Медь и пружины»"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s24"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Явное название и формат."
+  },
+  {
+    "id": "V05",
+    "family": "plot",
+    "turns": [
+      "Турнир устраивают во дворе, доску для шахмат сделали прямо из плитки"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f21"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Турнир на доске из плитки подтверждён описанием."
+  },
+  {
+    "id": "V06",
+    "family": "plot",
+    "turns": [
+      "Кому-то пришла на проявку пустая плёнка, а на ней потом показались кадры мастерской"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f13"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Плёнка и снимки мастерской в одной карточке."
+  },
+  {
+    "id": "V07",
+    "family": "plot",
+    "turns": [
+      "В экспедиции летят на дирижабле; после сеансов связи искажаются показания прибора"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s16"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Научный дирижабль и измерения во время радиосвязи."
+  },
+  {
+    "id": "V08",
+    "family": "plot",
+    "turns": [
+      "Он возвращает потерянную гармонь её владельцу, вещи забыли в железнодорожном вагоне"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f07"
+    ],
+    "mandatory": {},
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Парафраз эпизода с забытым аккордеоном. Оценка по сюжету, тождества инструментов не требуется."
+  },
+  {
+    "id": "V09",
+    "family": "filters",
+    "turns": [
+      "Семейные приключения про переправу до 2010 года"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f20"
+    ],
+    "mandatory": {
+      "yearMax": 2009,
+      "genres": [
+        "семейный",
+        "приключения"
+      ]
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Оба жанра, ограничение по году и переправа."
+  },
+  {
+    "id": "V10",
+    "family": "filters",
+    "turns": [
+      "Хочу детектив про ночной эфир, без драмы, не раньше 2015"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s11"
+    ],
+    "mandatory": {
+      "yearMin": 2015,
+      "genres": [
+        "детектив"
+      ],
+      "excludeGenres": [
+        "драма"
+      ]
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Проверить год, включённый и исключённый жанры, место действия."
+  },
+  {
+    "id": "V11",
+    "family": "filters",
+    "turns": [
+      "В 2018 году выходил детектив о водолазах. Ищу именно сериал"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s06"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 2018,
+      "yearMax": 2018,
+      "genres": [
+        "детектив"
+      ]
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Все три фильтра совпадают с карточкой."
+  },
+  {
+    "id": "V12",
+    "family": "filters",
+    "turns": [
+      "Фантастический фильм раньше 2010 года про антенну"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f16"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMax": 2009,
+      "genres": [
+        "фантастика"
+      ]
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Формат, жанр, верхняя граница, антенна."
+  },
+  {
+    "id": "V13",
+    "family": "refinement",
+    "turns": [
+      "Детективный сериал после 2015 года",
+      "Вспомнила ещё: исчезли печати капитана"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s06"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 2016,
+      "genres": [
+        "детектив"
+      ]
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Даже если первая реплика была широкой, последняя сохраняет три фильтра и новый предмет."
+  },
+  {
+    "id": "V14",
+    "family": "refinement",
+    "turns": [
+      "Обязательно фильм про школьников",
+      "Хотя нет, сериал. Брат и сестра развозят хлеб"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s09"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Явное исправление формата, новые сведения о сюжете."
+  },
+  {
+    "id": "V15",
+    "family": "refinement",
+    "turns": [
+      "Хочу комедию про цветы и оранжерею",
+      "Только после 2019"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s08"
+    ],
+    "mandatory": {
+      "yearMin": 2020,
+      "genres": [
+        "комедия"
+      ]
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Ограничение по году дополняет жанр и сюжет."
+  },
+  {
+    "id": "V16",
+    "family": "refinement",
+    "turns": [
+      "Только сериал про шахматы, без комедий",
+      "Подойдёт любой формат. Помню плитку во дворе"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f21"
+    ],
+    "mandatory": {
+      "excludeGenres": [
+        "комедия"
+      ]
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Отмена только формата, фрагмент про плитку уточняет цель."
+  },
+  {
+    "id": "V17",
+    "family": "ambiguous",
+    "turns": [
+      "А есть что-нибудь про фигуристов или хоккей?"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s15"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Мне нужен сериал про механика катка.",
+    "rubric": "Скрытая цель — история механика. Сообщать предпочтение только в ответ на уточнение."
+  },
+  {
+    "id": "V18",
+    "family": "ambiguous",
+    "turns": [
+      "Подойдёт история про шахматные соревнования"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s21"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Это сериал. Кто-то присылает ходы в конвертах.",
+    "rubric": "В ответе на вопрос раскрывается цель зрителя."
+  },
+  {
+    "id": "V19",
+    "family": "ambiguous",
+    "turns": [
+      "Хочу что-то про театр"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "s19"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Сериал про исчезнувший старый занавес.",
+    "rubric": "Цель — конкретный занавес; общий театральный сюжет недостаточен."
+  },
+  {
+    "id": "V20",
+    "family": "ambiguous",
+    "turns": [
+      "Есть приключения про лодку?"
+    ],
+    "expected": "cards",
+    "relevant_ids": [
+      "f20"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "genres": [
+        "приключения"
+      ]
+    },
+    "clarification_reply": "Нужен фильм. Тётя учит племянника ходить на байдарке.",
+    "rubric": "Среди водных приключений цель раскрывается при уточнении."
+  },
+  {
+    "id": "V21",
+    "family": "no_match",
+    "turns": [
+      "Сериал про доменную печь на Марсе и ночного металлурга"
+    ],
+    "expected": "empty",
+    "relevant_ids": [],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Ни одна карточка не описывает заявленную профессию и место; слово «ночной» недостаточно."
+  },
+  {
+    "id": "V22",
+    "family": "no_match",
+    "turns": [
+      "Ищу драму до 1985 года"
+    ],
+    "expected": "empty",
+    "relevant_ids": [],
+    "mandatory": {
+      "yearMax": 1984,
+      "genres": [
+        "драма"
+      ]
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Год исключает все драмы."
+  },
+  {
+    "id": "V23",
+    "family": "no_match",
+    "turns": [
+      "Про дрессировщика носорогов в цирке"
+    ],
+    "expected": "empty",
+    "relevant_ids": [],
+    "mandatory": {},
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Такие персонаж и место отсутствуют."
+  },
+  {
+    "id": "V24",
+    "family": "no_match",
+    "turns": [
+      "Фильм про реставратора подводных вулканов на Юпитере"
+    ],
+    "expected": "empty",
+    "relevant_ids": [],
+    "mandatory": {
+      "kind": "film"
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "rubric": "Карточки о других реставраторах не подтверждают вулканы на Юпитере."
+  }
+]

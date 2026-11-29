@@ -1,0 +1,150 @@
+{
+  "V01": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V02": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V03": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V04": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V05": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V06": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V07": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V08": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V09": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V10": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V11": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V12": {
+    "user": [
+      "B"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V13": {
+    "user": [
+      "C",
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V14": {
+    "user": [
+      "B",
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V15": {
+    "user": [
+      "A",
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V16": {
+    "user": [
+      "C",
+      "D"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V17": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "C"
+  },
+  "V18": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "C"
+  },
+  "V19": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "C"
+  },
+  "V20": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "B"
+  },
+  "V21": {
+    "user": [
+      "C"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V22": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V23": {
+    "user": [
+      "A"
+    ],
+    "answer_to_agent": "A"
+  },
+  "V24": {
+    "user": [
+      "B"
+    ],
+    "answer_to_agent": "A"
+  }
+}

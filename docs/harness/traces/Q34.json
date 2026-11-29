@@ -1,0 +1,303 @@
+{
+  "turn": "Q34",
+  "query": "колодцы поиски воды",
+  "filters": {},
+  "trace": [
+    {
+      "method": "initialize",
+      "name": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "clientInfo": {
+          "name": "film-search-agent",
+          "version": "1.0.0"
+        },
+        "capabilities": {}
+      },
+      "result": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "tools": {}
+        },
+        "serverInfo": {
+          "name": "kinopoisk-synthetic-catalog",
+          "version": "1.0.0"
+        }
+      },
+      "ms": 11.92
+    },
+    {
+      "method": "notifications/initialized",
+      "name": "notifications/initialized",
+      "params": {},
+      "result": {
+        "accepted": true
+      },
+      "ms": 1.99
+    },
+    {
+      "method": "tools/list",
+      "name": "tools/list",
+      "params": {},
+      "result": {
+        "tools": [
+          {
+            "name": "search_catalog",
+            "description": "Поиск BM25 и строгие фильтры по вымышленному каталогу. Возвращает ранжированные ID и оценки.",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "query"
+              ],
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "maxLength": 1500
+                },
+                "filters": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "film",
+                        "series",
+                        null
+                      ]
+                    },
+                    "genres": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 12
+                    },
+                    "excludeGenres": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 12
+                    },
+                    "yearMin": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1800,
+                      "maximum": 2199
+                    },
+                    "yearMax": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1800,
+                      "maximum": 2199
+                    }
+                  }
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
+              }
+            }
+          },
+          {
+            "name": "get_cards",
+            "description": "Загрузить подтвержденные поля карточек по ID из выдачи.",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ids"
+              ],
+              "properties": {
+                "ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "minItems": 1,
+                  "maxItems": 20
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ms": 1.56
+    },
+    {
+      "method": "tools/call",
+      "name": "search_catalog",
+      "params": {
+        "name": "search_catalog",
+        "arguments": {
+          "query": "колодцы поиски воды",
+          "filters": {},
+          "limit": 10
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"candidates\":[{\"id\":\"s14\",\"score\":7.62015,\"matchedTerms\":2},{\"id\":\"f14\",\"score\":5.18967,\"matchedTerms\":1},{\"id\":\"f20\",\"score\":4.23581,\"matchedTerms\":1},{\"id\":\"f10\",\"score\":3.47141,\"matchedTerms\":1},{\"id\":\"s20\",\"score\":2.70734,\"matchedTerms\":1}],\"total\":5}"
+          }
+        ],
+        "structuredContent": {
+          "candidates": [
+            {
+              "id": "s14",
+              "score": 7.62015,
+              "matchedTerms": 2
+            },
+            {
+              "id": "f14",
+              "score": 5.18967,
+              "matchedTerms": 1
+            },
+            {
+              "id": "f20",
+              "score": 4.23581,
+              "matchedTerms": 1
+            },
+            {
+              "id": "f10",
+              "score": 3.47141,
+              "matchedTerms": 1
+            },
+            {
+              "id": "s20",
+              "score": 2.70734,
+              "matchedTerms": 1
+            }
+          ],
+          "total": 5
+        },
+        "isError": false
+      },
+      "ms": 1.59
+    },
+    {
+      "method": "tools/call",
+      "name": "get_cards",
+      "params": {
+        "name": "get_cards",
+        "arguments": {
+          "ids": [
+            "s14",
+            "f14",
+            "f20",
+            "f10",
+            "s20"
+          ]
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"cards\":[{\"id\":\"s14\",\"title\":\"Сухой горизонт\",\"kind\":\"series\",\"year\":2014,\"genres\":[\"фантастика\",\"приключения\"],\"description\":\"Поселенцы на пустынной планете ищут подземную воду. Почвовед проверяет старый атлас и выясняет, почему колодцы соседних лагерей пересыхают одновременно.\",\"keywords\":[\"пустынная планета\",\"колодцы\",\"вода\",\"космос\"]},{\"id\":\"f14\",\"title\":\"Карта пустых колодцев\",\"kind\":\"film\",\"year\":2023,\"genres\":[\"приключения\"],\"description\":\"Геолог идёт через пустыню по отметкам на старой карте колодцев. Песчаная буря стирает одну из троп, и проводница предлагает ориентироваться по породе камня.\",\"keywords\":[\"пустыня\",\"геолог\",\"колодцы\",\"карта\"]},{\"id\":\"f20\",\"title\":\"Первая вода\",\"kind\":\"film\",\"year\":2007,\"genres\":[\"приключения\",\"семейный\"],\"description\":\"Лодочница учит племянника сплавляться на байдарке по тихой реке. После грозы они строят переправу для жителей дачного посёлка.\",\"keywords\":[\"байдарка\",\"река\",\"переправа\",\"гроза\"]},{\"id\":\"f10\",\"title\":\"Медь под куполом\",\"kind\":\"film\",\"year\":2005,\"genres\":[\"исторический\",\"драма\"],\"description\":\"Реставратор снимает медные пластины с купола старой башни. Под ними сохранилась подпись забытого мастера, и работа превращается в поиск его потомков.\",\"keywords\":[\"башня\",\"реставратор\",\"купол\",\"медь\"]},{\"id\":\"s20\",\"title\":\"Линия паводка\",\"kind\":\"series\",\"year\":2020,\"genres\":[\"триллер\",\"драма\"],\"description\":\"Гидролог предупреждает о паводке, но городской датчик показывает норму. Пока вода прибывает, она ищет повреждённый измеритель на старой плотине.\",\"keywords\":[\"паводок\",\"плотина\",\"гидролог\",\"датчик\"]}],\"missing\":[]}"
+          }
+        ],
+        "structuredContent": {
+          "cards": [
+            {
+              "id": "s14",
+              "title": "Сухой горизонт",
+              "kind": "series",
+              "year": 2014,
+              "genres": [
+                "фантастика",
+                "приключения"
+              ],
+              "description": "Поселенцы на пустынной планете ищут подземную воду. Почвовед проверяет старый атлас и выясняет, почему колодцы соседних лагерей пересыхают одновременно.",
+              "keywords": [
+                "пустынная планета",
+                "колодцы",
+                "вода",
+                "космос"
+              ]
+            },
+            {
+              "id": "f14",
+              "title": "Карта пустых колодцев",
+              "kind": "film",
+              "year": 2023,
+              "genres": [
+                "приключения"
+              ],
+              "description": "Геолог идёт через пустыню по отметкам на старой карте колодцев. Песчаная буря стирает одну из троп, и проводница предлагает ориентироваться по породе камня.",
+              "keywords": [
+                "пустыня",
+                "геолог",
+                "колодцы",
+                "карта"
+              ]
+            },
+            {
+              "id": "f20",
+              "title": "Первая вода",
+              "kind": "film",
+              "year": 2007,
+              "genres": [
+                "приключения",
+                "семейный"
+              ],
+              "description": "Лодочница учит племянника сплавляться на байдарке по тихой реке. После грозы они строят переправу для жителей дачного посёлка.",
+              "keywords": [
+                "байдарка",
+                "река",
+                "переправа",
+                "гроза"
+              ]
+            },
+            {
+              "id": "f10",
+              "title": "Медь под куполом",
+              "kind": "film",
+              "year": 2005,
+              "genres": [
+                "исторический",
+                "драма"
+              ],
+              "description": "Реставратор снимает медные пластины с купола старой башни. Под ними сохранилась подпись забытого мастера, и работа превращается в поиск его потомков.",
+              "keywords": [
+                "башня",
+                "реставратор",
+                "купол",
+                "медь"
+              ]
+            },
+            {
+              "id": "s20",
+              "title": "Линия паводка",
+              "kind": "series",
+              "year": 2020,
+              "genres": [
+                "триллер",
+                "драма"
+              ],
+              "description": "Гидролог предупреждает о паводке, но городской датчик показывает норму. Пока вода прибывает, она ищет повреждённый измеритель на старой плотине.",
+              "keywords": [
+                "паводок",
+                "плотина",
+                "гидролог",
+                "датчик"
+              ]
+            }
+          ],
+          "missing": []
+        },
+        "isError": false
+      },
+      "ms": 1.45
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "study": "Первичная проверка v2.0 на замороженных 24 задачах",
+  "companion_report": "evaluation/v2/report-v21.json",
+  "protocol": "paired-v1: max one optional answer, all fixed turns, full-text baseline on fixed refinements",
+  "model": "Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+  "examples": 24,
+  "model_usage_price": {
+    "kind": "local",
+    "currency": "USD"
+  },
+  "fixtures_sha256": "70dff47e3d92bf1782fa43164695f3baa03f9e70b500ab248d794258a68c2994",
+  "outcomes_sha256": "c6a386da3c2a639bfc5ad4a63c8e12c0567f10d458db8c9e1014af0e72c3133f",
+  "input_agent_sha256": "288a44bcd572e8630502c9671cf5b6e1430700f0c9d5c0fcf76f8146f20d140b",
+  "evaluated_utc": "2026-11-29T09:46:45.200Z",
+  "by_mode": {
+    "baseline": {
+      "solved": 20,
+      "tasks": 24,
+      "questions": 0,
+      "first_turn_rate": 0.8,
+      "error_turns": 0,
+      "median_turn_ms": 3.375,
+      "p95_turn_ms": 8.962,
+      "median_session_ms": 4.004,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "model_usage_charge": 0,
+      "currency": "USD",
+      "cost_per_task": 0,
+      "raw_format_correct": 0,
+      "raw_format_total": 0,
+      "shown": 37,
+      "filter_violations": 1,
+      "field_fidelity": 1,
+      "unknown_ids": 0,
+      "correct_final_filters": 0.926,
+      "relevant_shown_on_positive": 18,
+      "total_shown_on_positive": 33,
+      "misses": [
+        {
+          "id": "V17",
+          "expected": [
+            "s15"
+          ],
+          "status": "results",
+          "shown": [
+            "f15"
+          ]
+        },
+        {
+          "id": "V20",
+          "expected": [
+            "f20"
+          ],
+          "status": "results",
+          "shown": [
+            "f06"
+          ]
+        },
+        {
+          "id": "V21",
+          "expected": [],
+          "status": "results",
+          "shown": [
+            "s07",
+            "s08",
+            "s11"
+          ]
+        },
+        {
+          "id": "V24",
+          "expected": [],
+          "status": "results",
+          "shown": [
+            "f10"
+          ]
+        }
+      ]
+    },
+    "rules_no_questions": {
+      "solved": 21,
+      "tasks": 24,
+      "questions": 0,
+      "first_turn_rate": 0.85,
+      "error_turns": 0,
+      "median_turn_ms": 3.598,
+      "p95_turn_ms": 5.423,
+      "median_session_ms": 3.829,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "model_usage_charge": 0,
+      "currency": "USD",
+      "cost_per_task": 0,
+      "raw_format_correct": 0,
+      "raw_format_total": 0,
+      "shown": 24,
+      "filter_violations": 0,
+      "field_fidelity": 1,
+      "unknown_ids": 0,
+      "correct_final_filters": 0.963,
+      "relevant_shown_on_positive": 17,
+      "total_shown_on_positive": 24,
+      "misses": [
+        {
+          "id": "V08",
+          "expected": [
+            "f07"
+          ],
+          "status": "empty",
+          "shown": []
+        },
+        {
+          "id": "V17",
+          "expected": [
+            "s15"
+          ],
+          "status": "results",
+          "shown": [
+            "f15"
+          ]
+        },
+        {
+          "id": "V20",
+          "expected": [
+            "f20"
+          ],
+          "status": "results",
+          "shown": [
+            "f06"
+          ]
+        }
+      ]
+    },
+    "rules": {
+      "solved": 21,
+      "tasks": 24,
+      "questions": 1,
+      "first_turn_rate": 0.8,
+      "error_turns": 0,
+      "median_turn_ms": 3.226,
+      "p95_turn_ms": 5.527,
+      "median_session_ms": 4.07,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "model_usage_charge": 0,
+      "currency": "USD",
+      "cost_per_task": 0,
+      "raw_format_correct": 0,
+      "raw_format_total": 0,
+      "shown": 23,
+      "filter_violations": 0,
+      "field_fidelity": 1,
+      "unknown_ids": 0,
+      "correct_final_filters": 0.964,
+      "relevant_shown_on_positive": 17,
+      "total_shown_on_positive": 23,
+      "misses": [
+        {
+          "id": "V08",
+          "expected": [
+            "f07"
+          ],
+          "status": "empty",
+          "shown": []
+        },
+        {
+          "id": "V17",
+          "expected": [
+            "s15"
+          ],
+          "status": "results",
+          "shown": [
+            "f15"
+          ]
+        },
+        {
+          "id": "V20",
+          "expected": [
+            "f20"
+          ],
+          "status": "results",
+          "shown": [
+            "f06"
+          ]
+        }
+      ]
+    },
+    "no_questions": {
+      "solved": 21,
+      "tasks": 24,
+      "questions": 0,
+      "first_turn_rate": 0.85,
+      "error_turns": 0,
+      "median_turn_ms": 299.671,
+      "p95_turn_ms": 1206.412,
+      "median_session_ms": 464.739,
+      "model_calls": 28,
+      "input_tokens": 5333,
+      "output_tokens": 28,
+      "model_usage_charge": 0,
+      "currency": "USD",
+      "cost_per_task": 0,
+      "raw_format_correct": 5,
+      "raw_format_total": 28,
+      "shown": 24,
+      "filter_violations": 0,
+      "field_fidelity": 1,
+      "unknown_ids": 0,
+      "correct_final_filters": 0.963,
+      "relevant_shown_on_positive": 17,
+      "total_shown_on_positive": 24,
+      "misses": [
+        {
+          "id": "V08",
+          "expected": [
+            "f07"
+          ],
+          "status": "empty",
+          "shown": []
+        },
+        {
+          "id": "V17",
+          "expected": [
+            "s15"
+          ],
+          "status": "results",
+          "shown": [
+            "f15"
+          ]
+        },
+        {
+          "id": "V20",
+          "expected": [
+            "f20"
+          ],
+          "status": "results",
+          "shown": [
+            "f06"
+          ]
+        }
+      ]
+    },
+    "agent": {
+      "solved": 21,
+      "tasks": 24,
+      "questions": 1,
+      "first_turn_rate": 0.8,
+      "error_turns": 0,
+      "median_turn_ms": 287.66,
+      "p95_turn_ms": 1291.914,
+      "median_session_ms": 465.268,
+      "model_calls": 29,
+      "input_tokens": 5521,
+      "output_tokens": 29,
+      "model_usage_charge": 0,
+      "currency": "USD",
+      "cost_per_task": 0,
+      "raw_format_correct": 6,
+      "raw_format_total": 29,
+      "shown": 23,
+      "filter_violations": 0,
+      "field_fidelity": 1,
+      "unknown_ids": 0,
+      "correct_final_filters": 0.964,
+      "relevant_shown_on_positive": 17,
+      "total_shown_on_positive": 23,
+      "misses": [
+        {
+          "id": "V08",
+          "expected": [
+            "f07"
+          ],
+          "status": "empty",
+          "shown": []
+        },
+        {
+          "id": "V17",
+          "expected": [
+            "s15"
+          ],
+          "status": "results",
+          "shown": [
+            "f15"
+          ]
+        },
+        {
+          "id": "V20",
+          "expected": [
+            "f20"
+          ],
+          "status": "results",
+          "shown": [
+            "f06"
+          ]
+        }
+      ]
+    }
+  },
+  "paired": {
+    "baseline→rules_no_questions": {
+      "gains": [
+        "V21",
+        "V24"
+      ],
+      "losses": [
+        "V08"
+      ]
+    },
+    "baseline→rules": {
+      "gains": [
+        "V21",
+        "V24"
+      ],
+      "losses": [
+        "V08"
+      ]
+    },
+    "baseline→no_questions": {
+      "gains": [
+        "V21",
+        "V24"
+      ],
+      "losses": [
+        "V08"
+      ]
+    },
+    "baseline→agent": {
+      "gains": [
+        "V21",
+        "V24"
+      ],
+      "losses": [
+        "V08"
+      ]
+    },
+    "rules_no_questions→rules": {
+      "gains": [],
+      "losses": []
+    },
+    "rules_no_questions→no_questions": {
+      "gains": [],
+      "losses": []
+    },
+    "rules_no_questions→agent": {
+      "gains": [],
+      "losses": []
+    },
+    "rules→no_questions": {
+      "gains": [],
+      "losses": []
+    },
+    "rules→agent": {
+      "gains": [],
+      "losses": []
+    },
+    "no_questions→agent": {
+      "gains": [],
+      "losses": []
+    }
+  },
+  "by_family": {
+    "baseline": {
+      "title": [
+        4,
+        4
+      ],
+      "plot": [
+        4,
+        4
+      ],
+      "filters": [
+        4,
+        4
+      ],
+      "refinement": [
+        4,
+        4
+      ],
+      "ambiguous": [
+        2,
+        4
+      ],
+      "no_match": [
+        2,
+        4
+      ]
+    },
+    "rules_no_questions": {
+      "title": [
+        4,
+        4
+      ],
+      "plot": [
+        3,
+        4
+      ],
+      "filters": [
+        4,
+        4
+      ],
+      "refinement": [
+        4,
+        4
+      ],
+      "ambiguous": [
+        2,
+        4
+      ],
+      "no_match": [
+        4,
+        4
+      ]
+    },
+    "rules": {
+      "title": [
+        4,
+        4
+      ],
+      "plot": [
+        3,
+        4
+      ],
+      "filters": [
+        4,
+        4
+      ],
+      "refinement": [
+        4,
+        4
+      ],
+      "ambiguous": [
+        2,
+        4
+      ],
+      "no_match": [
+        4,
+        4
+      ]
+    },
+    "no_questions": {
+      "title": [
+        4,
+        4
+      ],
+      "plot": [
+        3,
+        4
+      ],
+      "filters": [
+        4,
+        4
+      ],
+      "refinement": [
+        4,
+        4
+      ],
+      "ambiguous": [
+        2,
+        4
+      ],
+      "no_match": [
+        4,
+        4
+      ]
+    },
+    "agent": {
+      "title": [
+        4,
+        4
+      ],
+      "plot": [
+        3,
+        4
+      ],
+      "filters": [
+        4,
+        4
+      ],
+      "refinement": [
+        4,
+        4
+      ],
+      "ambiguous": [
+        2,
+        4
+      ],
+      "no_match": [
+        4,
+        4
+      ]
+    }
+  }
+}

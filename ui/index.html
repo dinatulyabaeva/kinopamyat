@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="Поиск фильмов и сериалов по сцене, части названия и условиям. Учебный каталог вымышленных произведений.">
+  <title>Кинопамять — поиск фильмов и сериалов</title>
+  <link rel="icon" href="/ui/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">К поиску</a>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-corner" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 9a8 8 0 1 0 .25 5M20 4v5h-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-2 18"/></symbol>
+  </svg>
+  <header class="top shell">
+    <a class="brand" href="/" aria-label="Кинопамять, на главную"><span class="brandmark" aria-hidden="true"></span>Кинопамять</a>
+    <nav aria-label="Навигация"><button type="button" class="navbtn" id="open-about">О проекте</button><a class="navlink" href="/defense">Защита проекта<svg aria-hidden="true"><use href="#i-corner"/></svg></a></nav>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <section id="home" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="hero-label">Поисковый ассистент</p>
+          <h1 id="hero-title">Найти фильм<br><em>по описанию</em></h1>
+          <p class="hero-intro">Опишите сцену, вспомните деталь сюжета<br class="desktop-break"> или задайте условия для поиска.</p>
+          <form class="searchbox" id="start-form">
+            <label class="sr" for="start-input">Описание фильма или поисковый запрос</label>
+            <input id="start-input" name="query" required autocomplete="off" maxlength="1000" placeholder="Что вы помните о фильме?" type="text">
+            <button class="submit" type="submit"><span>Найти</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
+        </div>
+      </div>
+      <div class="modebar"><span class="catalog-note"><i aria-hidden="true"></i>Учебный каталог вымышленных фильмов и сериалов</span><div class="mode-actions"><form class="router-login" data-router-login action="/api/openrouter/start" method="post" hidden><button class="router-action" type="submit">Войти через OpenRouter</button></form><button type="button" class="mode-open mode-trigger"><span data-mode-label>Режим поиска</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button></div></div>
+      <section class="examples" aria-labelledby="examples-title">
+        <div class="section-head"><h2 id="examples-title">Примеры запросов</h2><span>Выберите, чтобы начать</span></div>
+        <div class="samples">
+          <button class="sample" type="button" data-query="На полярной станции пропал журнал наблюдений"><img src="/ui/assets/station.webp" alt="" width="132" height="110"><span><small>По детали сюжета</small><strong>На полярной станции пропал журнал наблюдений</strong></span><svg aria-hidden="true"><use href="#i-corner"/></svg></button>
+          <button class="sample" type="button" data-query="Хочу комедию про оркестр из родителей"><img src="/ui/assets/orchestra.webp" alt="" width="132" height="110"><span><small>По жанру и теме</small><strong>Хочу комедию про оркестр из родителей</strong></span><svg aria-hidden="true"><use href="#i-corner"/></svg></button>
+          <button class="sample" type="button" data-query="Ищу кино о водолазах в речном порту"><img src="/ui/assets/harbor.webp" alt="" width="132" height="110"><span><small>По месту действия</small><strong>Ищу кино о водолазах в речном порту</strong></span><svg aria-hidden="true"><use href="#i-corner"/></svg></button>
+        </div>
+      </section>
+    </section>
+    <section id="conversation" hidden aria-labelledby="conversation-title">
+      <div class="work-head"><div><p class="work-label">Поисковый ассистент</p><h1 id="conversation-title">Поисковый диалог</h1></div><button id="reset" type="button" class="border-btn"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Новый поиск</button></div>
+      <div class="work-mode"><span>Учебный каталог</span><div class="mode-actions"><form class="router-login" data-router-login action="/api/openrouter/start" method="post" hidden><button class="router-action" type="submit">Войти через OpenRouter</button></form><button type="button" class="mode-open mode-trigger"><span data-mode-label>Режим поиска</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button></div></div>
+      <div id="history"></div>
+      <form class="followup" id="next-form"><label for="next-input" id="next-label">Уточнить запрос</label><div class="searchbox"><input id="next-input" name="query" required autocomplete="off" maxlength="1000" placeholder="Например, только сериал" type="text"><button class="submit" type="submit"><span>Отправить</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></form>
+      <button type="button" id="practice-open" class="border-btn" hidden>Записать наблюдение</button>
+    </section>
+    <noscript><p>Для интерактивного поиска включите JavaScript в браузере.</p></noscript>
+  </main>
+  <footer class="footer shell"><span>Кинопамять <b aria-hidden="true">/</b> Учебный проект</span><div><a href="/alice">Подключение Алисы</a><a href="/defense">Презентация</a><a href="/source.zip" download>Исходный код</a></div></footer>
+  <dialog id="about" aria-labelledby="about-title"><div class="dialog-head"><h2 id="about-title">О проекте</h2><button type="button" data-close class="icon-btn" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="dialog-body"><p>«Кинопамять» ищет по учебному каталогу вымышленных фильмов и сериалов. Можно ввести описание, часть названия, жанр или год, а затем уточнить запрос.</p><h3>Как работает поиск</h3><p>Ассистент запрашивает список кандидатов и полные карточки через MCP. В ответе можно открыть историю вызовов и проверить, по каким данным сделан выбор.</p><p>В настройках доступны базовый поиск BM25, поиск с учётом контекста по правилам и режим с языковой моделью. Условия и ответы хранятся в текущей вкладке до обновления страницы.</p><div class="dialog-actions"><a class="text-link" href="/defense">Материалы защиты ↗</a><a class="text-link" href="/source.zip" download>Скачать исходный код ↓</a></div></div></dialog>
+  <dialog id="settings" aria-labelledby="settings-title"><div class="dialog-head"><h2 id="settings-title">Режим поиска</h2><button type="button" data-close class="icon-btn" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="dialog-body"><p class="mode-help">Выбранный режим действует со следующего сообщения.</p><section id="router-controls" class="router-controls" aria-labelledby="router-title" hidden>
+      <h3 id="router-title">OpenRouter</h3>
+      <form data-router-login action="/api/openrouter/start" method="post" hidden>
+        <p>Войдите в свой аккаунт и разрешите «Кинопамяти» обращаться к бесплатной модели для разбора запроса.</p>
+        <button type="submit" class="border-btn router-primary">Войти через OpenRouter</button>
+      </form>
+      <div id="router-account" hidden>
+        <label for="router-model">Модель для поиска</label>
+        <select id="router-model"></select>
+        <div class="router-buttons"><button type="button" id="router-use" class="border-btn router-primary">Искать с этой моделью</button><button type="button" id="router-disconnect" class="navbtn">Отключить аккаунт</button></div>
+      </div>
+    </section>
+    <div id="mode-options" role="group" aria-label="Выбор режима"></div><p id="model-status" role="status"></p></div></dialog>
+  <dialog id="practice" aria-labelledby="practice-title"><div class="dialog-head"><h2 id="practice-title">Как пользовались проектом</h2><button type="button" data-close class="icon-btn" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><form class="dialog-body" id="practice-form"><p>В заметку войдут реплики этого диалога, полученные названия, время и вызовы MCP. Файл сохранится на вашем устройстве.</p><label for="practice-note">Что вы искали, удалось ли найти ответ, что помогло или помешало?</label><textarea id="practice-note" rows="5" maxlength="4000" required></textarea><button type="submit" class="submit">Скачать заметку</button></form></dialog>
+  <dialog id="trace" aria-labelledby="trace-title"><div class="dialog-head"><h2 id="trace-title">Ход поиска</h2><button type="button" data-close class="icon-btn" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="dialog-body" id="trace-body"></div></dialog>
+  <div class="sr" role="status" aria-live="polite" id="announcer"></div>
+  <script type="module" src="/ui/app.mjs"></script>
+</body>
+</html>

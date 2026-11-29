@@ -1,0 +1,23 @@
+{
+  "name": "kinopamyat-search",
+  "private": true,
+  "version": "2.2.0",
+  "type": "module",
+  "description": "Учебный поисковый ассистент на вымышленных данных",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test backend/tests/*.test.mjs tests/*.test.mjs evaluation/tests.test.mjs",
+    "build": "node scripts/build.mjs",
+    "alice": "node scripts/start-alice.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "3.8.1"
+  }
+}

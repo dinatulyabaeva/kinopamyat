@@ -1,0 +1,72 @@
+{
+  "spec": {
+    "suite": "evaluation/v2",
+    "modes": [
+      "baseline",
+      "rules_no_questions",
+      "rules",
+      "no_questions",
+      "agent"
+    ],
+    "case_ids": [
+      "V01",
+      "V02",
+      "V03",
+      "V04",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24"
+    ],
+    "protocol": "paired-v1: max one optional answer, all fixed turns, full-text baseline on fixed refinements",
+    "sha": {
+      "data/catalog.json": "79ea9600062f9681ca2e6d8f7bf17c19e4ebc9473cdfc75bfbcdfca0a7bb16a3",
+      "evaluation/v2/cases.json": "6425f2c96b1dbbd2744bb6482a0bcece30589e44b9d05e80abf76d25f610ede4",
+      "evaluation/v2/format_labels.json": "371e6a5ed92d80de2def7f2cb2d928b1f10995c7dc74680bbfbd5889be75a93e",
+      "evaluation/run.mjs": "513fe00c0e09514104dd233a12915d3305c72a2868dd88734cb26e4c0def2b77",
+      "evaluation/score.mjs": "38ba7661cd5c330f4ca393ac60bc12846200f4af7d520c277fb30c9e31239c97",
+      "backend/agent.mjs": "56e526171f9d014a6367a60252d2f7a07e1898cf062340b7a81b8151ab30d01e",
+      "backend/catalog.mjs": "635ec92953ce2849fe5b37e4d06b4f8ce3a6c77f8e5a171e45f1f6d65cc85c8a",
+      "backend/mcp.mjs": "79a03a704e6f6ca196650e25037d57c1f36e7dfa98b37f8a6fb03c007b4c9eb9",
+      "backend/server.mjs": "8caeb5def865b2183f21b898ab93c65c9c5262d75292e9ba036e30396288d281",
+      "model/browser-worker.mjs": "a379c1a2dfe38f1c7046b04cee16ea810fdc0c3ab33645c61a9352f52ed6e9d7",
+      "model/common.mjs": "fd3ac7d1aec7a353b48cb8d026317001e9f93d0ac3877247d96ba7564e8a8f8a",
+      "model/node.mjs": "46be6cdcb005798dea2922506a1c3a15bc4ec19c78b252ac8a0726b183bb3405",
+      "model/planner.mjs": "baf6951916298b8dd8aa6735b3e9a1b5e0aea505c7218199251d7e2f91b8230d",
+      "model/server.mjs": "679ef0452bc6fd9625f75bfd1aee44b28110af09f73b188e403ad1e44b6ad938",
+      "model/yandex-node.mjs": "979267e2f22e721a18b07fa52db03fc93ef5a02f01abd7223cc5391124f6b353",
+      "model/yandex.mjs": "067e1ec026a5d3f8bbd705c90f5a529811e6d7713c68ee605ae47affb5efd87b"
+    },
+    "price": {
+      "kind": "local",
+      "currency": "USD"
+    },
+    "model": "Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    "model_module": "model/node.mjs",
+    "transport": "real HTTP on ephemeral loopback port; backend/mcp.mjs"
+  },
+  "started_utc": "2026-11-29T09:49:29.919Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpu_count": 9
+  }
+}
