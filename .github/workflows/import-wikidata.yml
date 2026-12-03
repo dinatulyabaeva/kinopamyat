@@ -1,0 +1,45 @@
+name: Import public Wikidata catalogue
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Number of public film and series records (maximum 1000)"
+        required: true
+        default: "1000"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Import metadata
+        run: node scripts/import-wikidata.mjs --limit "${{ inputs.limit }}"
+      - name: Validate catalogue
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {createCatalog} from './backend/catalog.mjs';
+          const cards=JSON.parse(fs.readFileSync('data/wikidata-catalog.json','utf8'));
+          if(cards.length < 1000) throw new Error('Expected at least 1000 cards, got '+cards.length);
+          createCatalog(cards);
+          if(new Set(cards.map(x=>x.id)).size!==cards.length) throw new Error('Duplicate IDs');
+          console.log('Validated '+cards.length+' unique records');
+          JS
+      - name: Commit imported data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wikidata-catalog.json data/wikidata-import-manifest.json
+          git commit -m "Импортировать 1000 публичных произведений из Wikidata" || echo "No changes"
+          git push
