@@ -25,10 +25,11 @@ const contents=`
 import {makeRouter} from '../site/router.mjs';
 import catalog from '../data/catalog.json';
 import watchCatalog from '../data/watch-catalog.json';
+import wikidataCatalog from '../data/wikidata-catalog.json';
 import watchOffers from '../data/watch-offers.json';
 import assets from './assets.json';
 const read=async key=>{const a=assets[key];if(!a)return;const binary=atob(a.b64);const bytes=new Uint8Array(binary.length);for(let j=0;j<binary.length;j++)bytes[j]=binary.charCodeAt(j);return {bytes,type:a.type}};
-const route=makeRouter({catalog,watchCatalog,watchOffers,read,hostedIdentity:true});
+const route=makeRouter({catalog,wikidataCatalog,watchCatalog,watchOffers,read,hostedIdentity:true});
 export default {fetch(request,env){return route(request,env)}};
 `;
 fs.writeFileSync('.publish/worker.mjs',contents);

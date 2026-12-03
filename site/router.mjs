@@ -3,8 +3,12 @@ import {createYandexUsagePlannerFromEnv} from '../model/yandex.mjs';
 import {openRouterRoutes,getOpenRouterPlanner} from '../model/openrouter.mjs';
 import {modelRoutes} from '../model/server.mjs';
 
-export function makeRouter({catalog,read,localPlanner=null,hostedIdentity=false,privateCatalog=false,watchCatalog=[],watchOffers=[]}){
-  const mcp=createMcpHandler(catalog,privateCatalog?{}:{watchCatalog,watchOffers});
+export function makeRouter({catalog,wikidataCatalog=[],read,localPlanner=null,hostedIdentity=false,privateCatalog=false,watchCatalog=[],watchOffers=[]}){
+  // One searchable index combines course fixtures, imported public metadata and real watch cards.
+  const unifiedById=new Map();
+  for(const card of [...catalog,...(privateCatalog?[]:wikidataCatalog),...(privateCatalog?[]:watchCatalog)])unifiedById.set(card.id,card);
+  const unifiedCatalog=[...unifiedById.values()];
+  const mcp=createMcpHandler(unifiedCatalog,privateCatalog?{}:{watchCatalog,watchOffers});
   const hostedPlanners=new WeakMap();
   return async (req,env={})=>{
     const url=new URL(req.url);const path=url.pathname;
@@ -35,7 +39,7 @@ export function makeRouter({catalog,read,localPlanner=null,hostedIdentity=false,
     const model=await modelRoutes(req,env,planner);
     if(model)return model;
     if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405});
-    if(path==='/health')return Response.json({status:'ok',catalog:privateCatalog?'private':'synthetic-v1',cards:catalog.length});
+    if(path==='/health')return Response.json({status:'ok',catalog:privateCatalog?'private':'unified-public-v1',cards:unifiedCatalog.length,syntheticCards:catalog.length,wikidataCards:privateCatalog?0:wikidataCatalog.length,watchCards:privateCatalog?0:watchCatalog.length});
     const aliases={'/review':'/ui/review.html','/review/':'/ui/review.html','/':'/ui/index.html','/alice':'/ui/alice.html','/alice/':'/ui/alice.html','/source':'/site/source.html','/source/':'/site/source.html','/defense':'/site/defense.html','/defense/':'/site/defense.html','/repo.git':'/site/source.html','/repo.git/':'/site/source.html'};
     const file=await read(aliases[path]||path);
     if(!file)return new Response('Страница не найдена',{status:404,headers:{'content-type':'text/plain; charset=utf-8'}});

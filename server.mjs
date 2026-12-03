@@ -15,6 +15,9 @@ if(restricted && !process.env.PRIVATE_ACCESS_PASSWORD)throw Error('Для час
 if(restricted && (alice || usage || process.env.LLM_ENABLED==='1') && process.env.PRIVATE_PROVIDER_APPROVED!=='1')throw Error('Внешняя модель для частного каталога требует отдельного согласования.');
 const catalogBytes=await fs.readFile(process.env.DATA_CATALOG_PATH || path.join(root,'data/catalog.json'));
 const catalog=JSON.parse(catalogBytes.toString('utf8'));
+// Public Wikidata metadata is optional and never loaded into restricted course-data deployments.
+let wikidataCatalog=[];
+if(!restricted){try{wikidataCatalog=JSON.parse(await fs.readFile(path.join(root,'data/wikidata-catalog.json'),'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}}
 const catalogHash=createHash('sha256').update(catalogBytes).digest('hex');
 const digest=text=>createHash('sha256').update(text).digest();
 function authorized(req){
@@ -46,7 +49,7 @@ async function read(pathname){
 }
 const readPublicJson=async name=>JSON.parse(await fs.readFile(path.join(root,'data',name),'utf8'));
 const [watchCatalog,watchOffers]=restricted?[[],[]]:await Promise.all(['watch-catalog.json','watch-offers.json'].map(readPublicJson));
-const route=makeRouter({catalog,read,localPlanner:planner,privateCatalog:restricted,watchCatalog,watchOffers});
+const route=makeRouter({catalog,wikidataCatalog,read,localPlanner:planner,privateCatalog:restricted,watchCatalog,watchOffers});
 const cliArg=key=>process.argv.includes(key)?process.argv[process.argv.indexOf(key)+1]:undefined;
 const port=Number(cliArg('--port')||process.env.PORT||3000);
 const deployRevision=process.env.RENDER_GIT_COMMIT;
