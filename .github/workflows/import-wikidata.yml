@@ -2,44 +2,39 @@ name: Import public Wikidata catalogue
 
 on:
   workflow_dispatch:
-    inputs:
-      limit:
-        description: "Number of public film and series records (maximum 1000)"
-        required: true
-        default: "1000"
-        type: string
+  push:
+    branches: [main]
+    paths: ['scripts/import-wikidata.mjs']
 
 permissions:
   contents: write
 
+concurrency:
+  group: import-wikidata-main
+  cancel-in-progress: false
+
 jobs:
   import:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: '24'
+          package-manager-cache: false
       - name: Import metadata
-        run: node scripts/import-wikidata.mjs --limit "${{ inputs.limit }}"
+        run: node scripts/import-wikidata.mjs --limit 1000
       - name: Validate catalogue
-        run: |
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import {createCatalog} from './backend/catalog.mjs';
-          const cards=JSON.parse(fs.readFileSync('data/wikidata-catalog.json','utf8'));
-          if(cards.length < 1000) throw new Error('Expected at least 1000 cards, got '+cards.length);
-          createCatalog(cards);
-          if(new Set(cards.map(x=>x.id)).size!==cards.length) throw new Error('Duplicate IDs');
-          console.log('Validated '+cards.length+' unique records');
-          JS
+        run: node scripts/verify-wikidata.mjs
       - name: Commit imported data
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/wikidata-catalog.json data/wikidata-import-manifest.json
-          git commit -m "Импортировать 1000 публичных произведений из Wikidata" || echo "No changes"
-          git push
+          git add -- data/wikidata-catalog.json data/wikidata-import-manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Обновить 1000 публичных произведений из Wikidata'
+          git push origin HEAD:main
