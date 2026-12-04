@@ -31,7 +31,7 @@ let planner=null;
 if(alice){
   planner=(await import('./model/yandex-node.mjs')).createYandexPlannerFromEnv(process.env);
 } else if(usage){
-  planner=(await import('./model/yandex.mjs')).createYandexUsagePlannerFromEnv(process.env);
+  planner=(await import('./model/yandex-node.mjs')).createNodeUsagePlanner(process.env);
 } else if(process.env.QWEN_MODEL_DIR || process.env.QWEN_LOCAL==='1'){
   planner=await (await import('./model/node.mjs')).createNodePlanner();
 }

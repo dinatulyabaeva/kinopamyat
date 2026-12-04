@@ -36,7 +36,7 @@ for src in files:
         continue
     if rel[:3]==('evaluation','v2','results') and (len(rel)<5 or rel[3] not in {'qwen','development','qwen-v21'} or rel[4] not in {'manifest.json','summary.json','responses.jsonl.gz'}):
         continue
-    if 'data'==src.relative_to(root).parts[0] and src.name not in ['catalog.json','README.md','watch-catalog.json','watch-offers.json','watch-sources.md']:
+    if 'data'==src.relative_to(root).parts[0] and src.name not in ['catalog.json','README.md','watch-catalog.json','watch-offers.json','watch-sources.md','wikidata-catalog.json','wikidata-import-manifest.json']:
         continue
     if src.relative_to(root).parts[0]=='coursekit' and src.suffix not in {'.py','.md','.mjs'} and src.name not in {'synthetic-smoke.json','public-40-summary.json'}:
         continue

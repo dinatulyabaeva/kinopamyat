@@ -186,3 +186,55 @@ test('subscription-only factory ignores a simultaneous usage configuration, neve
   await assert.rejects(planner({message}), codeIs('permission'));
   assert.equal(planner.usage().attempts, 1);
 });
+
+test('bad credential characters are diagnosed before sending a model request', async () => {
+  for (const token of ['пример-ключа', '«key»', '"example"', 'example\u0002key']) {
+    const planner = plannerWith(() => assert.fail('No network request expected'), {getToken: () => token});
+    await assert.rejects(planner({message}), error => error.code === 'configuration' && !error.message.includes(token));
+    assert.equal(planner.usage().attempts, 0);
+  }
+});
+
+test('connection failures name the failing stage without exposing request data or retrying', async () => {
+  for (const [nodeCode, expected] of [
+    ['EAI_AGAIN', 'upstream_dns'], ['UNABLE_TO_VERIFY_LEAF_SIGNATURE', 'upstream_tls'],
+    ['ENETUNREACH', 'upstream_connect'], ['UND_ERR_CONNECT_TIMEOUT', 'timeout'],
+    ['ECONNRESET', 'upstream_disconnect'], ['OTHER', 'network']
+  ]) {
+    let attempts = 0;
+    const planner = plannerWith(async () => {
+      attempts++;
+      const native = Object.assign(new Error('sensitive sentinel'), {code: nodeCode});
+      throw new TypeError('fetch failed', {cause: new AggregateError([native])});
+    });
+    await assert.rejects(planner({message}), error => error.code === expected && !error.message.includes('sentinel'));
+    assert.equal(attempts, 1);
+  }
+});
+
+test('Render connection check can verify credentials without generating text or spending the local call allowance', async () => {
+  const {modelRoutes} = await import('../../model/server.mjs');
+  const env = {
+    YANDEX_BILLING: 'usage', LLM_PROJECT: 'fixture-folder', LLM_MODEL: YANDEX_MODEL,
+    LLM_BASE_URL: 'https://ai.api.cloud.yandex.net/v1', LLM_API_KEY: 'fixture-key'
+  };
+  const statuses = [200, 403];
+  const planner = createYandexUsagePlannerFromEnv(env, {fetchImpl: async (url, init) => {
+    assert.equal(url, 'https://ai.api.cloud.yandex.net/v1/models');
+    assert.equal(init.method, 'GET');
+    assert.equal(init.headers.Authorization, 'Api-Key fixture-key');
+    assert.equal(init.body, undefined);
+    return Response.json({data: 'private-sentinel'}, {status: statuses.shift()});
+  }});
+  const req = () => new Request('http://local/api/model/connection');
+  const first = await modelRoutes(req(), env, planner);
+  assert.equal(first.status, 200);
+  assert.equal((await first.json()).ok, true);
+  const rejected = await modelRoutes(req(), env, planner);
+  const body = await rejected.json();
+  assert.equal(body.code, 'permission');
+  assert.ok(!JSON.stringify(body).includes('private-sentinel'));
+  assert.equal(planner.usage().attempts, 0);
+  assert.equal((await modelRoutes(req())).status, 404);
+  assert.deepEqual(statuses, []);
+});

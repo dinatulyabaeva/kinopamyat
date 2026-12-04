@@ -1,5 +1,6 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {createYandexFetch} from './yandex-transport.mjs';
 import {createYandexPlanner, createYandexUsagePlannerFromEnv, YandexPlannerError} from './yandex.mjs';
 
 const run = promisify(execFile);
@@ -24,13 +25,17 @@ export function createYandexPlannerFromEnv(env, options = {}) {
   return createYandexPlanner({
     folderId: env.YANDEX_FOLDER_ID, model: env.YANDEX_MODEL,
     maxCalls: env.YANDEX_MAX_CALLS, timeoutMs: env.YANDEX_TIMEOUT_MS,
-    ...options, getToken
+    ...options, getToken, fetchImpl: options.fetchImpl ?? createYandexFetch(env)
   });
+}
+
+export function createNodeUsagePlanner(env, options = {}) {
+  return createYandexUsagePlannerFromEnv(env, {fetchImpl: options.fetchImpl ?? createYandexFetch(env)});
 }
 
 // Compatible with evaluation/run.mjs --planner model/yandex-node.mjs.
 export function createNodePlanner() {
-  if (process.env.YANDEX_BILLING === 'usage') return createYandexUsagePlannerFromEnv(process.env);
+  if (process.env.YANDEX_BILLING === 'usage') return createNodeUsagePlanner(process.env);
   if (process.env.YANDEX_BILLING && process.env.YANDEX_BILLING !== 'subscription') {
     throw new YandexPlannerError('configuration', 'Укажите режим subscription или usage в YANDEX_BILLING.', 503);
   }

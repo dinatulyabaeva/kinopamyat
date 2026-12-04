@@ -49,6 +49,28 @@ function invalidReply() {
   return new YandexPlannerError('invalid_reply', 'Alice AI Flash вернула ответ, по которому нельзя построить проверяемый план поиска.');
 }
 
+function transportError(error) {
+  // Surface only known transport categories. Native errors can contain request headers.
+  const causes = [error?.cause, error, ...(error?.cause?.errors || [])].filter(Boolean);
+  const codes = causes.map(cause => String(cause.code || ''));
+  if (codes.some(code => ['EAI_AGAIN', 'ENOTFOUND'].includes(code))) {
+    return new YandexPlannerError('upstream_dns', 'Сервер поиска не смог определить сетевой адрес AI Studio (DNS). Повторите запрос позже.');
+  }
+  if (codes.some(code => /^(CERT_|ERR_TLS_|ERR_SSL_|DEPTH_ZERO_|SELF_SIGNED_|UNABLE_TO_(GET|VERIFY))/.test(code))) {
+    return new YandexPlannerError('upstream_tls', 'Сервер поиска не смог проверить защищённое соединение с AI Studio (TLS). Проверьте сертификаты на хостинге.');
+  }
+  if (codes.some(code => ['ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'].includes(code))) {
+    return new YandexPlannerError('timeout', 'Сервер поиска не дождался AI Studio. Попробуйте ещё раз.', 504);
+  }
+  if (codes.some(code => ['ENETUNREACH', 'EHOSTUNREACH', 'ECONNREFUSED'].includes(code))) {
+    return new YandexPlannerError('upstream_connect', 'Сервер поиска не смог открыть соединение с AI Studio. Проверьте исходящий доступ на хостинге.');
+  }
+  if (codes.some(code => ['ECONNRESET', 'EPIPE', 'UND_ERR_SOCKET'].includes(code))) {
+    return new YandexPlannerError('upstream_disconnect', 'Соединение между сервером поиска и AI Studio прервалось. Результат запроса не получен.');
+  }
+  return new YandexPlannerError('network', 'Сервер поиска не получил HTTP-ответ от AI Studio. Подробности сетевой ошибки недоступны.');
+}
+
 function exactQuote(source, quote) {
   if (typeof quote !== 'string') throw invalidReply();
   const text = quote.trim();
@@ -128,6 +150,14 @@ function createPlanner(billingMode, {
   const limit = integerSetting(maxCalls, 1, 5000, 'YANDEX_MAX_CALLS');
   const timeout = integerSetting(timeoutMs, 100, 120000, 'YANDEX_TIMEOUT_MS');
   let calls = 0;
+  function checkedToken(token) {
+    if (typeof token !== 'string' || !token) throw configurationError('Для подключения требуется ' + credentialSetting + '.');
+    if (!/^[\x21-\x7e]+$/.test(token) || /["']/.test(token)) {
+      throw configurationError('Проверьте ' + credentialSetting + ': вставьте значение без кавычек, пробелов и посторонних символов.');
+    }
+    return token;
+  }
+  const headersFor = token => ({Authorization: (subscription ? 'Bearer ' : 'Api-Key ') + token, 'OpenAI-Project': folderId});
 
   async function planner({message, previous, signal} = {}) {
     if (typeof message !== 'string' || !message.trim() || message.length > 1500) {
@@ -145,35 +175,60 @@ function createPlanner(billingMode, {
       if (deadline.aborted) throw new YandexPlannerError('timeout', 'Получение данных доступа заняло слишком много времени.', 504);
       throw configurationError('Не удалось получить данные доступа. Проверьте ' + credentialSetting + '.');
     }
-    if (typeof token !== 'string' || !token || /\s/.test(token)) throw configurationError('Для подключения требуется ' + credentialSetting + '.');
+    checkedToken(token);
     // Concurrent callers may have been awaiting the same token. Check again atomically.
     if (signal?.aborted) signal.throwIfAborted();
     if (deadline.aborted) throw new YandexPlannerError('timeout', 'Получение данных доступа заняло слишком много времени.', 504);
     if (calls >= limit) throw new YandexPlannerError('local_limit', 'Исчерпан локальный лимит запросов Alice AI Flash для этого запуска.', 429);
     calls++;
+    let response;
     try {
-      const response = await fetchImpl(endpoint, {
+      response = await fetchImpl(endpoint, {
         method: 'POST', redirect: 'error', signal: combined,
-        headers: {'Content-Type': 'application/json', Authorization: (subscription ? 'Bearer ' : 'Api-Key ') + token, 'OpenAI-Project': folderId},
+        headers: {'Content-Type': 'application/json', ...headersFor(token)},
         body: JSON.stringify({
           model: `gpt://${folderId}/${YANDEX_MODEL}`,
           instructions, input: [{role: 'user', content: message}],
           temperature: 0, max_output_tokens: YANDEX_OUTPUT_LIMIT, store: false
         })
       });
-      if (!response.ok) throw upstreamError(response.status, billingMode);
-      let reply;
-      try { reply = await response.json(); } catch { throw invalidReply(); }
-      return readPlan(reply, message, previous);
     } catch (error) {
       if (signal?.aborted) signal.throwIfAborted();
       if (deadline.aborted) throw new YandexPlannerError('timeout', 'Время ожидания ответа Alice AI Flash истекло.', 504);
-      if (error instanceof YandexPlannerError) throw error;
-      throw new YandexPlannerError('network', 'Не удалось связаться с AI Studio. Проверьте сеть и доступ к сервису.');
+      throw transportError(error);
     }
+    if (!response.ok) throw upstreamError(response.status, billingMode);
+    let reply;
+    try { reply = await response.json(); }
+    catch (error) {
+      if (signal?.aborted) signal.throwIfAborted();
+      if (deadline.aborted) throw new YandexPlannerError('timeout', 'Время ожидания ответа Alice AI Flash истекло.', 504);
+      if (error instanceof SyntaxError) throw invalidReply();
+      throw transportError(error);
+    }
+    return readPlan(reply, message, previous);
   }
   planner.model = YANDEX_MODEL;
   planner.billingMode = billingMode;
   planner.usage = () => ({attempts: calls, limit});
+  if (!subscription) {
+    // GET on the same host checks the transport and API credential, without running a model.
+    planner.checkConnection = async () => {
+      const deadline = AbortSignal.timeout(Math.min(timeout, 10000));
+      const token = checkedToken(await getToken(deadline));
+      let reply;
+      try {
+        reply = await fetchImpl(new URL('models', endpoint).href, {
+          method: 'GET', headers: headersFor(token), redirect: 'error', signal: deadline
+        });
+      } catch (error) {
+        if (deadline.aborted) throw new YandexPlannerError('timeout', 'Время проверки соединения с AI Studio истекло.', 504);
+        throw transportError(error);
+      }
+      await reply.body?.cancel();
+      if (!reply.ok) throw upstreamError(reply.status, billingMode);
+      return {ok: true, message: 'AI Studio ответила на запрос списка моделей с ключом этого сервера. Генерация не запускалась.'};
+    };
+  }
   return planner;
 }

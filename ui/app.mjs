@@ -1,3 +1,4 @@
+import {catalogSummary} from './catalog-status.mjs';
 import {aliceRunReceipt} from './model-receipt.mjs';
 import {practiceRecord,practiceText} from './practice.mjs';
 import {describeConditions,describeOffer,watchExplanation} from './watch.mjs';
@@ -20,7 +21,7 @@ function icon(name) {
 }
 
 const settings = $('#settings');
-const info = { serverAvailable: false, serverModel: '', browserModel: 'Qwen', downloadLabel: '', browserAllowed: true };
+const info = { serverAvailable: null, serverModel: '', browserModel: 'Qwen', downloadLabel: '', browserAllowed: true };
 const modes = {
   rules: { label: 'Поиск по правилам', engine: 'rules', description: 'Поиск с памятью диалога и одним уточняющим вопросом, без вызовов LLM.' },
   baseline: { label: 'Обычный поиск BM25', engine: 'baseline', description: 'Поиск по словам и фильтрам. Каждый запрос выполняется отдельно.' },
@@ -39,6 +40,7 @@ let transcriptEpoch = 0;
 const planners = new Map();
 let modulePromise = null;
 let modelInfoReady;
+let modelStatusError = '';
 let queuedMessage = null;
 let routerBusy = false;
 let router = {available:false, connected:false, models:[]};
@@ -70,6 +72,10 @@ function announce(text) {
 
 function updateLabels() {
   for (const node of all('[data-mode-label]')) {
+    if (!manuallySelected && info.serverAvailable === null) {
+      node.textContent = modelStatusError ? 'Проверить подключение модели' : 'Проверяем модель…';
+      continue;
+    }
     node.textContent = selectedMode === 'browser' && !planners.has('browser')
       ? 'LLM в браузере · Первый запуск'
       : modes[selectedMode].label + ' · Изменить';
@@ -142,6 +148,22 @@ function renderOptions() {
   const holder = $('#mode-options');
   holder.replaceChildren();
   const items = [];
+  if (modelStatusError) {
+    const retry = el('button', 'mode-option', 'Проверить подключение снова');
+    retry.type = 'button';
+    retry.addEventListener('click', () => {
+      retry.disabled = true;
+      retry.textContent = 'Проверяем…';
+      modelInfoReady = detectModel();
+    });
+    holder.append(el('p', '', 'Статус серверной модели неизвестен. ' + modelStatusError), retry);
+  } else if (info.serverAvailable === false) {
+    const note = el('p', '', 'В этой сессии серверная модель недоступна. ');
+    const help = el('a', 'text-link', 'Подключение Алисы');
+    help.href = '/alice';
+    note.append(help);
+    holder.append(note);
+  }
   renderRouterControls();
   $('.mode-help').textContent = queuedMessage
     ? 'Для запроса «' + queuedMessage.slice(0,100) + (queuedMessage.length > 100 ? '…' : '') + '» выберите запуск LLM или один из режимов без загрузки.'
@@ -153,7 +175,7 @@ function renderOptions() {
     ' Выбор этого пункта начнёт загрузку.';
   if (pendingModel) { label = 'Модель загружается…'; hint = 'Можно отменить загрузку, закрыв окно или выбрав другой режим.'; }
   if (planners.has('browser')) hint = 'Модель уже подключена в этой вкладке и строит план поиска на устройстве.';
-  if (info.browserAllowed !== false) items.push(['browser', label, hint]);
+  if (!modelStatusError && info.browserAllowed !== false) items.push(['browser', label, hint]);
   items.push(['rules', modes.rules.label, modes.rules.description], ['baseline', modes.baseline.label, modes.baseline.description]);
   for (const [mode, title, description] of items) {
     const b = el('button', 'mode-option');
@@ -193,6 +215,7 @@ function renderRouterControls() {
 async function updateConnection() {
   const [config, status] = await Promise.all([(await modelModule()).getModelInfo(), getRouterStatus()]);
   Object.assign(info,config);
+  modelStatusError = '';
   router = status;
   if (router.connected) {
     const selected = router.models.find(option => option.id === router.model);
@@ -252,21 +275,50 @@ function takePendingRequest() {
   return '';
 }
 
+let privateCatalog = false;
+
+function showPrivateCatalog() {
+  privateCatalog = true;
+  $('#catalog-summary').textContent = catalogSummary({catalog: 'private'});
+  $('.examples').hidden = true;
+  for (const section of all('[data-public-watch]')) section.hidden = true;
+  $('#render-alice-link').hidden = true;
+  $('.hero-intro').textContent = 'Опишите сцену, вспомните деталь сюжета или задайте условия для поиска.';
+  $('#start-input').placeholder = 'Что вы помните о фильме?';
+  $('#about .dialog-body p').textContent = 'Сервис ищет по подключённому закрытому каталогу. Укажите название, жанр, год или детали сюжета, затем уточните запрос.';
+}
+
+async function showCatalogStatus() {
+  try {
+    const response = await fetch('/health', {cache: 'no-store'});
+    if (!response.ok) return;
+    const health = await response.json();
+    if (health.catalog === 'private') {
+      showPrivateCatalog();
+      return;
+    }
+    const summary = catalogSummary(health);
+    if (!summary || privateCatalog) return;
+    $('#catalog-summary').textContent = summary;
+    $('.examples').hidden = false;
+    $('[data-wikidata-example]').hidden = !(health.wikidataCards > 0);
+    for (const section of all('[data-public-watch], .sample-watch')) section.hidden = !(health.watchCards > 0);
+    $('#render-alice-link').hidden = location.hostname !== 'kinopamyat-film-lab.solargourd4.chatgpt.site';
+  } catch { /* Keep the catalogue label neutral when counts are unavailable. */ }
+}
+
 async function detectModel() {
   try {
     await updateConnection();
     if (!manuallySelected && !turnState && !busy) {
       selectedMode = info.serverAvailable ? 'server' : (info.browserAllowed === false ? 'rules' : 'browser');
     }
-    if (info.browserAllowed === false) {
-      $('.catalog-note').textContent = 'Каталог с ограниченным доступом';
-      $('.examples').hidden = true;
-      for (const section of all('[data-public-watch]')) section.hidden = true;
-      $('.hero-intro').textContent = 'Опишите сцену, вспомните деталь сюжета или задайте условия для поиска.';
-      $('#start-input').placeholder = 'Что вы помните о фильме?';
-      $('#about .dialog-body p').textContent = '«Кинопамять» ищет по подключённому закрытому каталогу. Доступ к карточкам проверяет сервер. Можно ввести описание, часть названия, жанр или год, а затем уточнить запрос.';
-    }
-  } catch { /* Other modes work independently of the optional LLM integration. */ }
+    if (info.browserAllowed === false) showPrivateCatalog();
+  } catch (error) {
+    info.serverAvailable = null;
+    modelStatusError = friendlyError(error);
+    router = {available:false, connected:false, models:[]};
+  }
   updateLabels();
   renderOptions();
 }
@@ -419,6 +471,24 @@ function renderAnswer(container, result, message, mode) {
     retry.type = 'button';
     retry.addEventListener('click', () => send(message));
     reply.append(retry);
+    if (mode === 'server' && info.canCheckConnection) {
+      const check = el('button', 'border-btn retry', 'Проверить соединение с AI Studio');
+      check.type = 'button';
+      const status = el('p', 'concise-note', '');
+      status.setAttribute('role', 'status');
+      check.addEventListener('click', async () => {
+        check.disabled = true;
+        status.textContent = 'Проверяем доступ с сервера…';
+        try {
+          const response = await fetch('/api/model/connection', {cache:'no-store'});
+          if (response.status === 401) throw Error('Войдите в сервис и повторите проверку.');
+          const body = await response.json();
+          status.textContent = response.ok ? body.message : body.error;
+        } catch (error) { status.textContent = friendlyError(error); }
+        finally { check.disabled = false; }
+      });
+      reply.append(check, status);
+    }
     if (['server', 'browser'].includes(mode)) {
       const change = el('button', 'border-btn retry', 'Сменить режим');
       change.type = 'button';
@@ -466,7 +536,7 @@ async function send(raw) {
   if (busy) return;
   const message = raw.trim();
   if (!message) return;
-  if (selectedMode === 'browser' && !planners.has('browser')) {
+  if ((modelStatusError && !manuallySelected) || (selectedMode === 'browser' && !planners.has('browser'))) {
     queuedMessage = message;
     openSettings();
     return;
@@ -583,6 +653,7 @@ $('#open-about').addEventListener('click', () => showDialog($('#about')));
 $('#reset').addEventListener('click', resetSearch);
 $('a.brand').addEventListener('click', (event) => {if (!event.metaKey && !event.ctrlKey && !event.shiftKey) {event.preventDefault(); resetSearch();}});
 updateLabels();
+void showCatalogStatus();
 modelInfoReady = detectModel();
 modelInfoReady.then(() => {
   const current = new URL(location.href);

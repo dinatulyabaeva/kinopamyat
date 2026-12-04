@@ -19,5 +19,8 @@
   },
   "optionalDependencies": {
     "@huggingface/transformers": "3.8.1"
+  },
+  "dependencies": {
+    "undici": "7.30.5"
   }
 }

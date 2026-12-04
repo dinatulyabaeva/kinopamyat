@@ -4,13 +4,23 @@ import {instruction,planFromClass,classMap,demonstrations} from './common.mjs';
 const json=(obj,status=200)=>Response.json(obj,{status,headers:{'Cache-Control':'no-store'}});
 export async function modelRoutes(request, env={}, localPlanner=null){
   const path=new URL(request.url).pathname;
-  if(!['/api/model','/api/plan'].includes(path))return null;
+  if(!['/api/model','/api/model/connection','/api/plan'].includes(path))return null;
   // Server planner is explicitly enabled by the host operator. Only a fixed, short
   // classification request can reach it; callers cannot supply a model URL or prompt.
   const remote=!env.YANDEX_BILLING && env.LLM_ENABLED==='1' && !!(env.LLM_BASE_URL && env.LLM_MODEL);
   if(path==='/api/model'){
     if(request.method!=='GET')return json({error:'Метод не поддерживается.'},405);
-    return json({serverAvailable:!!localPlanner || remote,serverModel:localPlanner?.model || (remote?env.LLM_MODEL:null)});
+    return json({serverAvailable:!!localPlanner || remote,serverModel:localPlanner?.model || (remote?env.LLM_MODEL:null),
+      ...(localPlanner?.checkConnection ? {canCheckConnection:true} : {})});
+  }
+  if(path==='/api/model/connection'){
+    if(request.method!=='GET')return json({error:'Нужен GET.'},405);
+    if(!localPlanner?.checkConnection)return json({error:'Проверка доступна на сервере с подключением к AI Studio.'},404);
+    try{return json(await localPlanner.checkConnection());}
+    catch(error){
+      if(error instanceof YandexPlannerError)return json({ok:false,error:error.message,code:error.code},error.status);
+      return json({ok:false,error:'Не удалось проверить подключение к AI Studio.'},502);
+    }
   }
   if(request.method!=='POST')return json({error:'Нужен POST.'},405);
   const origin=request.headers.get('origin');

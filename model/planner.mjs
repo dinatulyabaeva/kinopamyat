@@ -2,10 +2,27 @@ import {MODEL_ID} from './common.mjs';
 let browserWorker, ready, nextId=0;
 const pending=new Map();
 const downloadLabel='около 520 МБ весов и словаря, плюс среда вычислений';
+async function readServerJson(response) {
+  let body;
+  try { body = await response.json(); } catch (error) {
+    if (error.name === 'AbortError') throw error;
+    // Hosting and sign-in errors can return text or HTML.
+  }
+  if (!response.ok) {
+    if (typeof body?.error === 'string' && body.error.trim()) throw Error(body.error);
+    if (response.status === 401) throw Error('Для доступа требуется вход. Обновите страницу и войдите с учётными данными сервиса.');
+    throw Error('Сервис вернул HTTP ' + response.status + '. Повторите попытку.');
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    throw Error('Сервис вернул нечитаемый ответ. Обновите страницу и повторите попытку.');
+  }
+  return body;
+}
+
 export async function getModelInfo(){
-  let info={};
-  try{const res=await fetch('/api/model'); if(res.ok)info=await res.json()}catch{}
-  return {...info,serverAvailable:!!info.serverAvailable,browserModel:MODEL_ID,downloadLabel};
+  const info = await readServerJson(await fetch('/api/model', {cache:'no-store'}));
+  if (typeof info.serverAvailable !== 'boolean') throw Error('Сервис не сообщил статус серверной модели.');
+  return {...info,browserModel:MODEL_ID,downloadLabel};
 }
 function resetWorker(reason){
   browserWorker?.terminate(); browserWorker=null; ready=null;
@@ -26,9 +43,7 @@ export async function getPlanner({provider='browser',onProgress,signal}={}){
   if(provider==='server')return async ({message,previous,signal:turnSignal})=>{
     const res=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({message,previous:{turn:previous?.turn??0}}),signal:turnSignal});
-    const body=await res.json();
-    if(!res.ok)throw Error(body.error||'Серверная модель недоступна.');
-    return body;
+    return readServerJson(res);
   };
   if(!ready){
     browserWorker=new Worker(new URL('./browser-worker.mjs',import.meta.url),{type:'module'});
