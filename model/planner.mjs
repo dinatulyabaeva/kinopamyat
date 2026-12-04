@@ -9,7 +9,11 @@ async function readServerJson(response) {
     // Hosting and sign-in errors can return text or HTML.
   }
   if (!response.ok) {
-    if (typeof body?.error === 'string' && body.error.trim()) throw Error(body.error);
+    if (typeof body?.error === 'string' && body.error.trim()) {
+      const error = new Error(body.error);
+      if (typeof body.code === 'string') error.code = body.code;
+      throw error;
+    }
     if (response.status === 401) throw Error('Для доступа требуется вход. Обновите страницу и войдите с учётными данными сервиса.');
     throw Error('Сервис вернул HTTP ' + response.status + '. Повторите попытку.');
   }

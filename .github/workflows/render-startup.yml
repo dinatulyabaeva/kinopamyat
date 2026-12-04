@@ -15,7 +15,8 @@ on:
       - 'scripts/source-snapshot.py'
       - 'scripts/build.mjs'
       - 'scripts/paths.mjs'
-      - 'tests/render-startup.test.mjs'
+      - 'ui/**'
+      - 'tests/*.test.mjs'
 
 permissions:
   contents: read
@@ -36,5 +37,5 @@ jobs:
           package-manager-cache: false
       - name: Run the configured Render build command from a clean checkout
         run: python3 scripts/source-snapshot.py
-      - name: Verify protected startup with the Alice adapter
-        run: node --test tests/render-startup.test.mjs
+      - name: Test protected startup, Alice transport and search
+        run: npm test

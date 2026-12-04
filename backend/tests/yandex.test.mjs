@@ -238,3 +238,23 @@ test('Render connection check can verify credentials without generating text or 
   assert.equal((await modelRoutes(req())).status, 404);
   assert.deepEqual(statuses, []);
 });
+
+test('connection diagnostics distinguish TCP and HTTP timeouts without publishing addresses or exception text', async () => {
+  const env = {
+    YANDEX_BILLING: 'usage', LLM_PROJECT: 'fixture-folder', LLM_MODEL: YANDEX_MODEL,
+    LLM_BASE_URL: 'https://ai.api.cloud.yandex.net/v1', LLM_API_KEY: 'fixture'
+  };
+  const native = (code, address) => Object.assign(new Error('secret upstream message'), {code, address, syscall:'connect'});
+  const errors = [
+    new AggregateError([native('ETIMEDOUT','192.0.2.1'), native('ENETUNREACH','2001:db8::1')]),
+    Object.assign(new Error('secret upstream message'), {code:'UND_ERR_HEADERS_TIMEOUT'})
+  ];
+  const planner = createYandexUsagePlannerFromEnv(env, {fetchImpl: async () => {
+    throw new TypeError('failed', {cause:errors.shift()});
+  }});
+  await assert.rejects(planner.checkConnection(), error =>
+    error.code === 'timeout' && error.message.includes('IPv4 ETIMEDOUT') && error.message.includes('IPv6 ENETUNREACH') &&
+    !/192\.0\.2|db8|secret/.test(error.message));
+  await assert.rejects(planner.checkConnection(), error => error.code === 'timeout' && error.message.includes('HTTP-ответа'));
+  assert.equal(planner.usage().attempts, 0);
+});

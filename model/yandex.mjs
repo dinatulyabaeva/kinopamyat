@@ -49,9 +49,9 @@ function invalidReply() {
   return new YandexPlannerError('invalid_reply', 'Alice AI Flash вернула ответ, по которому нельзя построить проверяемый план поиска.');
 }
 
-function transportError(error) {
-  // Surface only known transport categories. Native errors can contain request headers.
-  const causes = [error?.cause, error, ...(error?.cause?.errors || [])].filter(Boolean);
+function transportError(error, diagnostic = false) {
+  // Node can wrap one connection error per address in an AggregateError.
+  const causes = [error, error?.cause, ...(error?.cause?.errors || []), ...(error?.errors || [])].filter(Boolean);
   const codes = causes.map(cause => String(cause.code || ''));
   if (codes.some(code => ['EAI_AGAIN', 'ENOTFOUND'].includes(code))) {
     return new YandexPlannerError('upstream_dns', 'Сервер поиска не смог определить сетевой адрес AI Studio (DNS). Повторите запрос позже.');
@@ -59,8 +59,23 @@ function transportError(error) {
   if (codes.some(code => /^(CERT_|ERR_TLS_|ERR_SSL_|DEPTH_ZERO_|SELF_SIGNED_|UNABLE_TO_(GET|VERIFY))/.test(code))) {
     return new YandexPlannerError('upstream_tls', 'Сервер поиска не смог проверить защищённое соединение с AI Studio (TLS). Проверьте сертификаты на хостинге.');
   }
-  if (codes.some(code => ['ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'].includes(code))) {
-    return new YandexPlannerError('timeout', 'Сервер поиска не дождался AI Studio. Попробуйте ещё раз.', 504);
+  if (codes.includes('UND_ERR_CONNECT_TIMEOUT') || causes.some(cause => cause.code === 'ETIMEDOUT' && cause.syscall === 'connect')) {
+    // Show only fixed error codes and IP families in the operator's connection check.
+    // Error messages, IP addresses and credential-bearing proxy URLs stay off the wire.
+    const details = diagnostic ? causes.flatMap(cause => {
+      if (!['ETIMEDOUT','ENETUNREACH','EHOSTUNREACH','ECONNREFUSED','UND_ERR_CONNECT_TIMEOUT'].includes(cause.code)) return [];
+      const address = typeof cause.address === 'string' ? cause.address : '';
+      const family = address.includes(':') ? 'IPv6 ' : /^\d+\.\d+\.\d+\.\d+$/.test(address) ? 'IPv4 ' : '';
+      return [family + cause.code];
+    }) : [];
+    const detail = [...new Set(details)].join(', ');
+    return new YandexPlannerError('timeout', 'Сервер поиска не успел установить соединение с AI Studio.' + (detail ? ' Сетевая диагностика: ' + detail + '.' : ''), 504);
+  }
+  if (codes.includes('UND_ERR_HEADERS_TIMEOUT') || codes.includes('UND_ERR_BODY_TIMEOUT')) {
+    return new YandexPlannerError('timeout', 'Соединение с AI Studio установлено, но время ожидания HTTP-ответа истекло.', 504);
+  }
+  if (codes.includes('ETIMEDOUT')) {
+    return new YandexPlannerError('timeout', 'Истекло время сетевого запроса к AI Studio.', 504);
   }
   if (codes.some(code => ['ENETUNREACH', 'EHOSTUNREACH', 'ECONNREFUSED'].includes(code))) {
     return new YandexPlannerError('upstream_connect', 'Сервер поиска не смог открыть соединение с AI Studio. Проверьте исходящий доступ на хостинге.');
@@ -223,7 +238,7 @@ function createPlanner(billingMode, {
         });
       } catch (error) {
         if (deadline.aborted) throw new YandexPlannerError('timeout', 'Время проверки соединения с AI Studio истекло.', 504);
-        throw transportError(error);
+        throw transportError(error, true);
       }
       await reply.body?.cancel();
       if (!reply.ok) throw upstreamError(reply.status, billingMode);

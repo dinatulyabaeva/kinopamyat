@@ -467,6 +467,13 @@ function renderAnswer(container, result, message, mode) {
   if (result.status === 'error') {
     reply.classList.add('is-warning');
     reply.append(el('p', '', friendlyError(result.message)));
+    if (result.canSearchByRules && mode === 'server' && info.serverModel === 'aliceai-llm-flash' && !router.connected) {
+      const recover = el('button', 'border-btn retry retry-catalog', 'Найти в каталоге без Алисы');
+      recover.type = 'button';
+      recover.title = 'Поиск по правилам для этого запроса. Выбранная модель сохранится для следующих сообщений.';
+      recover.addEventListener('click', () => send(message, 'rules'), {once:true});
+      reply.append(recover);
+    }
     const retry = el('button', 'border-btn retry', 'Повторить запрос');
     retry.type = 'button';
     retry.addEventListener('click', () => send(message));
@@ -531,20 +538,22 @@ function appendRequest(text, loading) {
   return article;
 }
 
-async function send(raw) {
+async function send(raw, modeForThisTurn) {
   await modelInfoReady;
   if (busy) return;
   const message = raw.trim();
   if (!message) return;
-  if ((modelStatusError && !manuallySelected) || (selectedMode === 'browser' && !planners.has('browser'))) {
+  const mode = modeForThisTurn ?? selectedMode;
+  if (!modeForThisTurn && ((modelStatusError && !manuallySelected) || (mode === 'browser' && !planners.has('browser')))) {
     queuedMessage = message;
     openSettings();
     return;
   }
+  // Only the latest failed request can be replayed with its original dialogue context.
+  $('#history .retry-catalog')?.remove();
   const epoch = transcriptEpoch;
   const controller = new AbortController();
   activeRequest = controller;
-  const mode = selectedMode;
   const starting = !$('#home').hidden;
   const userInput = $('#next-input');
   $('#home').hidden = true;

@@ -199,6 +199,9 @@ function viewedSelection(message,before){
 
 function numericToken(v){return Number.isSafeInteger(v)&&v>=0?v:null;}
 const MODES=new Set(['baseline','agent','no_questions','rules','rules_no_questions']);
+const modelConnectionErrors = new Set([
+  'timeout', 'network', 'upstream_dns', 'upstream_connect', 'upstream_disconnect', 'upstream_tls'
+]);
 export async function runTurn({message,state=null,mode='agent',mcpUrl,fetchImpl=fetch,planner=null,signal,watch=false}){
   const started=performance.now(),trace=[];
   const useModel=['agent','no_questions'].includes(mode);
@@ -235,7 +238,15 @@ export async function runTurn({message,state=null,mode='agent',mcpUrl,fetchImpl=
       if(typeof planner!=='function')throw Error('Модель не подключена. Подключите её или выберите режим по правилам.');
       metrics.model_calls++;
       const planStarted=performance.now();
-      const plan=await planner({message,previous:before,knownFilters:parsed.filters,signal});
+      let plan;
+      try {
+        plan = await planner({message,previous:before,knownFilters:parsed.filters,signal});
+      } catch (error) {
+        if (!signal?.aborted && error?.name !== 'AbortError' && modelConnectionErrors.has(error?.code)) {
+          return response('error', {message:error.message, canSearchByRules:true});
+        }
+        throw error;
+      }
       if(!plan||typeof plan!=='object'||Array.isArray(plan)||(typeof plan.query!=='string'&&!plan.filters))throw Error('Модель не вернула план поиска.');
       if(plan.query!==undefined&&typeof plan.query!=='string')throw Error('Модель вернула неверный текст запроса.');
       focus=applyPlan(plan,message,before,parsed,next);
