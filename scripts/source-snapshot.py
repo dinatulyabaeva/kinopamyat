@@ -1,6 +1,8 @@
 """Assemble a whitelist-only downloadable source archive and a clonable HTTP Git mirror."""
+import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -8,6 +10,15 @@ import tempfile
 import zipfile
 
 root=Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--snapshot-only', action='store_true',
+                    help='Build the archive using the dependencies already installed by the caller.')
+args = parser.parse_args()
+if os.environ.get('RENDER') == 'true' and not args.snapshot_only:
+    # This script is also the Build Command configured on existing Render deployments.
+    subprocess.run(['npm', 'ci', '--omit=dev', '--omit=optional', '--no-audit', '--no-fund'],
+                   cwd=root, check=True)
+
 out=root/'.publish'
 out.mkdir(exist_ok=True)
 staging=out/'source'

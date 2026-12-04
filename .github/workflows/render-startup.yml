@@ -1,0 +1,40 @@
+name: Render startup
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/render-startup.yml'
+      - 'package*.json'
+      - 'server.mjs'
+      - 'model/**'
+      - 'backend/**'
+      - 'data/*.json'
+      - 'site/router.mjs'
+      - 'scripts/source-snapshot.py'
+      - 'scripts/build.mjs'
+      - 'scripts/paths.mjs'
+      - 'tests/render-startup.test.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  render-startup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      RENDER: 'true'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - name: Run the configured Render build command from a clean checkout
+        run: python3 scripts/source-snapshot.py
+      - name: Verify protected startup with the Alice adapter
+        run: node --test tests/render-startup.test.mjs

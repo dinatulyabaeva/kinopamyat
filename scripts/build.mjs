@@ -8,7 +8,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 process.chdir(root);
 const run=(args)=>execFileSync(args[0],args.slice(1),{cwd:root,stdio:'inherit'});
 if(fs.existsSync('scripts/prepare-defense.mjs') && fs.existsSync('evaluation/report.json'))run(['node','scripts/prepare-defense.mjs']);
-run(['python3','scripts/source-snapshot.py']);
+run(['python3','scripts/source-snapshot.py','--snapshot-only']);
 const assets={};
 const set=(url,disk,mime=typeFor(url))=>assets[url]={type:mime,b64:fs.readFileSync(disk).toString('base64')};
 function walk(dir,add){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())walk(f,add);else add(f)}}
