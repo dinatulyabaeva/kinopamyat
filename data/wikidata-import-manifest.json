@@ -1,6 +1,9 @@
 {
-  "source": "Wikidata SPARQL",
-  "retrievedAt": null,
-  "count": 0,
-  "endpoint": "https://query.wikidata.org/sparql"
+  "source": "Wikidata",
+  "endpoint": "https://www.wikidata.org/w/api.php",
+  "retrievedAt": "2026-12-04T20:17:02.161Z",
+  "count": 1000,
+  "films": 800,
+  "series": 200,
+  "sha256": "829b66cdac08877a2bc854b4ebe8598f9029257dfe2f1d77fce99f2cab4052a7"
 }
