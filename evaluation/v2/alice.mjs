@@ -1,10 +1,16 @@
 // One preflight + at most 28 fixed and 24 conditional model turns on 24 cases.
 // The same planner counts every provider attempt against a single process cap.
-if (process.env.YANDEX_BILLING && process.env.YANDEX_BILLING !== 'subscription') {
-  throw Error('Для этого прогона требуется подписка. Проверьте YANDEX_BILLING.');
-}
 process.env.YANDEX_MAX_CALLS ??= '53';
-process.env.EVAL_PRICE_MODE = 'unknown';
+const billing = process.env.YANDEX_BILLING || 'subscription';
+if (!['subscription', 'usage'].includes(billing)) throw Error('Укажите subscription или usage в YANDEX_BILLING.');
+const rates = [process.env.EVAL_INPUT_PER_M, process.env.EVAL_OUTPUT_PER_M];
+const priceMode = billing === 'subscription' ? 'unknown' : (process.env.EVAL_PRICE_MODE ??
+  (rates.some(rate => rate !== undefined) ? 'usage' : 'unknown'));
+if (!['usage', 'unknown'].includes(priceMode)) throw Error('Для платной Алисы укажите usage или unknown в EVAL_PRICE_MODE.');
+if (priceMode === 'usage' && !rates.every(rate => rate?.trim() && Number.isFinite(Number(rate)) && Number(rate) >= 0)) {
+  throw Error('Укажите оба тарифа в рублях за миллион токенов: EVAL_INPUT_PER_M и EVAL_OUTPUT_PER_M.');
+}
+process.env.EVAL_PRICE_MODE = priceMode;
 process.env.EVAL_CURRENCY = 'RUB';
 process.env.EVAL_MODEL_ID = 'aliceai-llm-flash';
 if (process.argv.includes('--modes')||process.argv.includes('--planner')) {

@@ -1,0 +1,199 @@
+{
+  "service_revision": "39adf6922bcf1b0331241217e97ed297e3dacf73",
+  "transport": "Local Node.js service over loopback HTTP",
+  "catalog": {
+    "status": "ok",
+    "catalog": "unified-public-v1",
+    "cards": 1078,
+    "syntheticCards": 48,
+    "wikidataCards": 1000,
+    "watchCards": 30
+  },
+  "data_sha256": {
+    "data/catalog.json": "79ea9600062f9681ca2e6d8f7bf17c19e4ebc9473cdfc75bfbcdfca0a7bb16a3",
+    "data/wikidata-catalog.json": "829b66cdac08877a2bc854b4ebe8598f9029257dfe2f1d77fce99f2cab4052a7",
+    "data/watch-catalog.json": "c58868f0af282391541ede56faeb0b1efb0cfdf9c0b349c0534fa34d7e8054f4",
+    "evaluation/v2/cases.json": "6425f2c96b1dbbd2744bb6482a0bcece30589e44b9d05e80abf76d25f610ede4"
+  },
+  "mode": "baseline",
+  "cases": [
+    {
+      "id": "V03",
+      "turns": [
+        "Есть у вас «Переводчик ветра» 2025 года?"
+      ],
+      "relevant_ids": [
+        "f22"
+      ],
+      "mandatory": {
+        "yearMin": 2025,
+        "yearMax": 2025
+      },
+      "events": [
+        {
+          "query": "Есть у вас «Переводчик ветра» 2025 года?",
+          "status": "results",
+          "top3": [
+            {
+              "id": "f22",
+              "title": "Переводчик ветра",
+              "year": 2025,
+              "kind": "film"
+            }
+          ],
+          "elapsed_ms_local": 18.592
+        }
+      ],
+      "solved": true,
+      "questions": 0,
+      "model_calls": 0
+    },
+    {
+      "id": "V05",
+      "turns": [
+        "Турнир устраивают во дворе, доску для шахмат сделали прямо из плитки"
+      ],
+      "relevant_ids": [
+        "f21"
+      ],
+      "mandatory": {},
+      "events": [
+        {
+          "query": "Турнир устраивают во дворе, доску для шахмат сделали прямо из плитки",
+          "status": "results",
+          "top3": [
+            {
+              "id": "f21",
+              "title": "Квадрат для башни",
+              "year": 2011,
+              "kind": "film"
+            },
+            {
+              "id": "f15",
+              "title": "Запасной свисток",
+              "year": 2024,
+              "kind": "film"
+            },
+            {
+              "id": "s21",
+              "title": "Ход в конверте",
+              "year": 2023,
+              "kind": "series"
+            }
+          ],
+          "elapsed_ms_local": 15.427
+        }
+      ],
+      "solved": true,
+      "questions": 0,
+      "model_calls": 0
+    },
+    {
+      "id": "V13",
+      "turns": [
+        "Детективный сериал после 2015 года",
+        "Вспомнила ещё: исчезли печати капитана"
+      ],
+      "relevant_ids": [
+        "s06"
+      ],
+      "mandatory": {
+        "kind": "series",
+        "yearMin": 2016,
+        "genres": [
+          "детектив"
+        ]
+      },
+      "events": [
+        {
+          "query": "Детективный сериал после 2015 года",
+          "status": "results",
+          "top3": [
+            {
+              "id": "s01",
+              "title": "Шесть месяцев тишины",
+              "year": 2021,
+              "kind": "series"
+            },
+            {
+              "id": "s06",
+              "title": "Глубина двенадцать",
+              "year": 2018,
+              "kind": "series"
+            },
+            {
+              "id": "s07",
+              "title": "Ночной перегон",
+              "year": 2023,
+              "kind": "series"
+            }
+          ],
+          "elapsed_ms_local": 12.756
+        },
+        {
+          "query": "Детективный сериал после 2015 года Вспомнила ещё: исчезли печати капитана",
+          "status": "results",
+          "top3": [
+            {
+              "id": "s06",
+              "title": "Глубина двенадцать",
+              "year": 2018,
+              "kind": "series"
+            }
+          ],
+          "elapsed_ms_local": 12.347
+        }
+      ],
+      "solved": true,
+      "questions": 0,
+      "model_calls": 0
+    },
+    {
+      "id": "V15",
+      "turns": [
+        "Хочу комедию про цветы и оранжерею",
+        "Только после 2019"
+      ],
+      "relevant_ids": [
+        "s08"
+      ],
+      "mandatory": {
+        "yearMin": 2020,
+        "genres": [
+          "комедия"
+        ]
+      },
+      "events": [
+        {
+          "query": "Хочу комедию про цветы и оранжерею",
+          "status": "results",
+          "top3": [
+            {
+              "id": "s08",
+              "title": "Зелёная смена",
+              "year": 2020,
+              "kind": "series"
+            }
+          ],
+          "elapsed_ms_local": 11.152
+        },
+        {
+          "query": "Хочу комедию про цветы и оранжерею Только после 2019",
+          "status": "results",
+          "top3": [
+            {
+              "id": "s08",
+              "title": "Зелёная смена",
+              "year": 2020,
+              "kind": "series"
+            }
+          ],
+          "elapsed_ms_local": 10.578
+        }
+      ],
+      "solved": true,
+      "questions": 0,
+      "model_calls": 0
+    }
+  ]
+}

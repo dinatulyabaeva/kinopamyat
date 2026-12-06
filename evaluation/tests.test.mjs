@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
+import {mkdtemp, readFile, rm} from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {promisify} from 'node:util';
 import {quantile,respects,scoreCase,summarize} from './score.mjs';
 
 const card={id:'demo',title:'Пример',kind:'series',year:2019,genres:['детектив'],description:'Поиск дневника.'};
@@ -73,4 +78,34 @@ test('quantile interpolation handles empty sets, singletons and even medians',()
  assert.equal(quantile([],.5),null);
  assert.equal(quantile([5],.95),5);
  assert.equal(quantile([7,1,9,3],.5),5);
+});
+
+test('the Alice evaluation CLI supports token billing and accounts for the preflight separately', async t => {
+  const out = await mkdtemp(path.join(os.tmpdir(), 'kino-alice-eval-'));
+  t.after(() => rm(out, {recursive:true, force:true}));
+  const stub = `
+    import assert from 'node:assert/strict';
+    const loopback = globalThis.fetch;
+    globalThis.fetch = (url, init) => {
+      if (new URL(url).hostname === '127.0.0.1') return loopback(url, init);
+      assert.equal(String(url), 'https://ai.api.cloud.yandex.net/v1/responses');
+      assert.equal(init.headers.Authorization, 'Api-Key fake-test-key');
+      return Response.json({status:'completed', output:[{type:'message',role:'assistant',content:[
+        {type:'output_text',text:JSON.stringify({decision:'A',kind_quote:'',query_quote:'',clarify:null})}
+      ]}], usage:{input_tokens:10,output_tokens:3}});
+    };
+  `;
+  const args = ['--import', 'data:text/javascript,' + encodeURIComponent(stub), 'evaluation/v2/alice.mjs', '--ids', 'V01', '--out', out];
+  const env = {
+    ...process.env, MCP_URL:'', YANDEX_BILLING:'usage', LLM_PROJECT:'test-folder', LLM_API_KEY:'fake-test-key',
+    LLM_MODEL:'aliceai-llm-flash', LLM_BASE_URL:'https://ai.api.cloud.yandex.net/v1', YANDEX_MAX_CALLS:'2',
+    EVAL_PRICE_MODE:'usage', EVAL_INPUT_PER_M:'17', EVAL_OUTPUT_PER_M:'23'
+  };
+  const {stdout} = await promisify(execFile)(process.execPath, args, {cwd:new URL('../',import.meta.url), env});
+  assert.match(stdout, /10 \/ 3/);
+  const {by_mode: modes} = JSON.parse(await readFile(path.join(out, 'summary.json'), 'utf8'));
+  assert.equal(modes.agent.model_calls, 1);
+  assert.equal(modes.agent.model_usage_charge, (10*17 + 3*23)/1e6);
+  assert.equal(modes.agent.currency, 'RUB');
+  assert.equal(modes.baseline.model_usage_charge, 0);
 });
