@@ -3,6 +3,7 @@ import {createYandexUsagePlannerFromEnv} from '../model/yandex.mjs';
 import {openRouterRoutes,getOpenRouterPlanner} from '../model/openrouter.mjs';
 import {modelRoutes} from '../model/server.mjs';
 import {createAiStudioHealth} from './ai-studio-health.mjs';
+import {aliceSetupPage} from './alice-setup.mjs';
 
 export function makeRouter({catalog,wikidataCatalog=[],read,localPlanner=null,hostedIdentity=false,privateCatalog=false,watchCatalog=[],watchOffers=[],
   reachabilityFetch=fetch,reachabilitySource=hostedIdentity?'site-worker':'node'}){
@@ -15,6 +16,7 @@ export function makeRouter({catalog,wikidataCatalog=[],read,localPlanner=null,ho
   const aiStudioHealth=createAiStudioHealth(reachabilitySource,reachabilityFetch);
   return async (req,env={})=>{
     const url=new URL(req.url);const path=url.pathname;
+    if(hostedIdentity && (path==='/alice/setup' || path==='/alice/setup/'))return aliceSetupPage(req);
     if(path==='/health/ai-studio')return aiStudioHealth(req);
     if(path==='/api/mcp'||path==='/mcp')return mcp(req);
     if(['/openrouter','/openrouter/'].includes(path) && !privateCatalog){
@@ -30,20 +32,22 @@ export function makeRouter({catalog,wikidataCatalog=[],read,localPlanner=null,ho
     const personalPlanner=publicProviderAllowed && modelRequest ? await getOpenRouterPlanner(req,env) : null;
     let planner=personalPlanner || localPlanner;
     if(!personalPlanner && hostedIdentity && env.YANDEX_BILLING==='usage' && modelRequest){
-      const owner=env.YANDEX_OWNER_USER_ID;
-      if(owner && req.headers.get('oai-authenticated-user-id')===owner){
+      const owner = env.YANDEX_OWNER_USER_ID?.trim();
+      const userId = req.headers.get('oai-authenticated-user-id');
+      const reviewers = (env.YANDEX_REVIEWER_USER_IDS ?? '').split(',').map(id => id.trim());
+      if (owner && userId && (userId === owner || reviewers.includes(userId))) {
         try{
           if(!hostedPlanners.has(env))hostedPlanners.set(env,createYandexUsagePlannerFromEnv(env));
           planner=hostedPlanners.get(env);
         }catch{return Response.json({error:'Проверьте настройки серверного подключения AI Studio.'},{status:503})}
       }else if(path!=='/api/model'){
-        return Response.json({error:'Облачная модель доступна только владельцу.'},{status:403});
+        return Response.json({error:'Для доступа к облачной модели требуется приглашение владельца.'},{status:403});
       }
     }
     const model=await modelRoutes(req,env,planner);
     if(model)return model;
     if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405});
-    if(path==='/health')return Response.json({status:'ok',catalog:privateCatalog?'private':'unified-public-v1',cards:unifiedCatalog.length,syntheticCards:catalog.length,wikidataCards:privateCatalog?0:wikidataCatalog.length,watchCards:privateCatalog?0:watchCatalog.length});
+    if(path==='/health')return Response.json({status:'ok',...(hostedIdentity && !privateCatalog ? {aliceSetup:'/alice/setup'} : {}),catalog:privateCatalog?'private':'unified-public-v1',cards:unifiedCatalog.length,syntheticCards:catalog.length,wikidataCards:privateCatalog?0:wikidataCatalog.length,watchCards:privateCatalog?0:watchCatalog.length});
     const aliases={'/review':'/ui/review.html','/review/':'/ui/review.html','/':'/ui/index.html','/alice':'/ui/alice.html','/alice/':'/ui/alice.html','/source':'/site/source.html','/source/':'/site/source.html','/defense':'/site/defense.html','/defense/':'/site/defense.html','/repo.git':'/site/source.html','/repo.git/':'/site/source.html'};
     const file=await read(aliases[path]||path);
     if(!file)return new Response('Страница не найдена',{status:404,headers:{'content-type':'text/plain; charset=utf-8'}});

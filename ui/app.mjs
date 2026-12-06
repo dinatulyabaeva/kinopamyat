@@ -282,7 +282,7 @@ function showPrivateCatalog() {
   $('#catalog-summary').textContent = catalogSummary({catalog: 'private'});
   $('.examples').hidden = true;
   for (const section of all('[data-public-watch]')) section.hidden = true;
-  $('#render-alice-link').hidden = true;
+  $('#hosted-alice-link').hidden = true;
   $('.hero-intro').textContent = 'Опишите сцену, вспомните деталь сюжета или задайте условия для поиска.';
   $('#start-input').placeholder = 'Что вы помните о фильме?';
   $('#about .dialog-body p').textContent = 'Сервис ищет по подключённому закрытому каталогу. Укажите название, жанр, год или детали сюжета, затем уточните запрос.';
@@ -303,7 +303,7 @@ async function showCatalogStatus() {
     $('.examples').hidden = false;
     $('[data-wikidata-example]').hidden = !(health.wikidataCards > 0);
     for (const section of all('[data-public-watch], .sample-watch')) section.hidden = !(health.watchCards > 0);
-    $('#render-alice-link').hidden = location.hostname !== 'kinopamyat-film-lab.solargourd4.chatgpt.site';
+    $('#hosted-alice-link').hidden = health.aliceSetup !== '/alice/setup';
   } catch { /* Keep the catalogue label neutral when counts are unavailable. */ }
 }
 
