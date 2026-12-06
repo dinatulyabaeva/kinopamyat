@@ -14,6 +14,7 @@ const logicBefore=readJSON('evaluation/watch/before-logic.json');
 const logic=readJSON('evaluation/watch/report-logic.json');
 const fresh=readJSON('evaluation/fresh/report.json');
 const cards=readJSON('data/catalog.json');
+const wikidataCards=readJSON('data/wikidata-catalog.json');
 const watchCards=readJSON('data/watch-catalog.json');
 const watchOffers=readJSON('data/watch-offers.json');
 const file=toPath('site/defense.html');
@@ -81,7 +82,8 @@ insert('fresh-rows',freshModes.map(([key,label])=>{
   const r=fresh.methods[key];
   return tableRow([label,ratio(r.solved,r.tasks),number.format(100*r.hit_at_3)+' %',number.format(100*r.precision_at_3)+' %']);
 }).join(''));
-insert('catalog-size','Учебных карточек для поиска по сюжету — '+cards.length+'. Реальных произведений с публикациями — '+watchCards.length+'. Официальных страниц просмотра — '+watchOffers.length+'.');
+const totalCards=cards.length+wikidataCards.length+watchCards.length;
+insert('catalog-size','В поиске '+number.format(totalCards)+' карточек. Из них '+number.format(wikidataCards.length)+' из Wikidata, '+cards.length+' учебных и '+watchCards.length+' произведений с проверенными ссылками. К этим '+watchCards.length+' произведениям привязаны '+watchOffers.length+' официальных страниц просмотра.');
 insert('v2-rows',compared.map(key=>{
   const r=v2Rows[key];
   return '<tr><td>'+names[key]+'</td><td>'+r.solved+' / '+r.tasks+'</td><td>'+r.questions+'</td><td>'+number.format(r.median_session_ms)+' мс</td></tr>';
