@@ -27,8 +27,9 @@ test('Worker tests only the fixed model-list addresses without caller or server 
   ]);
   for (const {options} of calls) {
     assert.equal(options.method, 'GET');
-    assert.equal(options.credentials, 'omit');
-    assert.equal(options.redirect, 'error');
+    assert.equal(options.credentials, undefined);
+    assert.equal(options.cache, undefined);
+    assert.equal(options.redirect, 'manual');
     assert.equal(options.body, undefined);
     assert.equal(options.headers, undefined);
     assert.ok(options.signal instanceof AbortSignal);
@@ -54,6 +55,7 @@ test('Worker rejects other methods and reports timeouts and network failures ind
   assert.deepEqual(result.results.map(({outcome, httpStatus}) => [outcome, httpStatus]), [
     ['timeout', null], ['no_http_response', null]
   ]);
+  assert.deepEqual(result.results.map(probe => probe.errorKind), ['timeout', 'network_error']);
   assert.doesNotMatch(JSON.stringify(result), /private/);
 });
 

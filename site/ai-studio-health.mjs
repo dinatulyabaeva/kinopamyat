@@ -10,16 +10,26 @@ async function probe(mode, url, fetchImpl) {
   const signal = AbortSignal.timeout(12000);
   let httpStatus = null;
   let outcome;
+  let errorKind;
   try {
-    const response = await fetchImpl(url, {method: 'GET', credentials: 'omit', redirect: 'error', cache: 'no-store', signal});
+    const response = await fetchImpl(url, {method: 'GET', redirect: 'manual', signal});
     httpStatus = response.status;
     outcome = 'http_response';
     await response.body?.cancel().catch(() => {});
   } catch (error) {
     const timedOut = signal.aborted || error?.name === 'TimeoutError' || error?.cause?.code === 'UND_ERR_CONNECT_TIMEOUT';
     outcome = timedOut ? 'timeout' : 'no_http_response';
+    // The runtime may reject a RequestInit option before attempting any network I/O.
+    // Return only a fixed category; raw transport messages can include proxy details.
+    const message = String(error?.message ?? '');
+    if (timedOut) errorKind = 'timeout';
+    else if (/illegal invocation|incorrect .this./i.test(message)) errorKind = 'fetch_binding';
+    else if (/not (implemented|supported)|unsupported|invalid.*(redirect|cache)/i.test(message)) errorKind = 'request_option';
+    else if (/prohibit|blocked|not allowed|not permitted/i.test(message)) errorKind = 'outbound_denied';
+    else if (error?.name === 'TypeError') errorKind = 'fetch_error';
+    else errorKind = 'network_error';
   }
-  return {mode, url, outcome, httpStatus, elapsedMs: Date.now() - start};
+  return {mode, url, outcome, httpStatus, elapsedMs: Date.now() - start, ...(errorKind ? {errorKind} : {})};
 }
 
 export function createAiStudioHealth(source, fetchImpl) {

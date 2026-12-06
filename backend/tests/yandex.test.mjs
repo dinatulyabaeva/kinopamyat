@@ -16,12 +16,23 @@ const plannerWith = (fetchImpl, settings) => createYandexPlanner({
 });
 const codeIs = code => error => error.code === code;
 
+test('a redirect is a failed generation and never receives a second call', async () => {
+  const hosts = [];
+  const planner = plannerWith(async (url, init) => {
+    hosts.push(new URL(url).hostname);
+    assert.equal(init.redirect, 'manual');
+    return Response.redirect('https://other.example/', 307);
+  });
+  await assert.rejects(planner({message}), codeIs('upstream_error'));
+  assert.deepEqual(hosts, ['apps.ai.api.cloud.yandex.net']);
+});
+
 test('subscription fixture: fixed Responses endpoint, user IAM, Alice model, data minimisation, real usage fields', async () => {
   let requests = 0;
   const planner = plannerWith(async (url, req) => {
     requests++;
     assert.equal(url, 'https://apps.ai.api.cloud.yandex.net/v1/responses');
-    assert.equal(req.redirect, 'error');
+    assert.equal(req.redirect, 'manual');
     assert.equal(req.headers.Authorization, 'Bearer fixture-iam');
     assert.equal(req.headers['OpenAI-Project'], 'unit-test-folder');
     const body = JSON.parse(req.body);
@@ -158,7 +169,7 @@ test('explicit usage billing sends RiskInsight-style key to the commercial Respo
     assert.equal(req.headers.Authorization, 'Api-Key fixture-service-account-key');
     assert.equal(req.headers['OpenAI-Project'], env.LLM_PROJECT);
     assert.equal(JSON.parse(req.body).model, env.LLM_MODEL);
-    assert.equal(req.redirect, 'error');
+    assert.equal(req.redirect, 'manual');
     return Response.json(fixture());
   }});
   assert.equal(planner.billingMode, 'usage');

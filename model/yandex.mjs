@@ -199,7 +199,8 @@ function createPlanner(billingMode, {
     let response;
     try {
       response = await fetchImpl(endpoint, {
-        method: 'POST', redirect: 'error', signal: combined,
+        // Manual redirects keep credentials on the configured origin and work in Workers.
+        method: 'POST', redirect: 'manual', signal: combined,
         headers: {'Content-Type': 'application/json', ...headersFor(token)},
         body: JSON.stringify({
           model: `gpt://${folderId}/${YANDEX_MODEL}`,
