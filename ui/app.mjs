@@ -437,14 +437,16 @@ function showTrace(result, label, receipt) {
     body.append(receiptButton(receipt), el('p', '', 'Модель: ' + metrics.model));
   } else {
     let note = 'Подтверждение для этой реплики недоступно.';
-    if (result.status !== 'error' && metrics.model_calls === 0) {
+    if (result.planFallback === 'invalid_reply') {
+      note = 'Агент отклонил план Алисы и использовал правила поиска.';
+    } else if (result.status !== 'error' && metrics.model_calls === 0) {
       note = 'Эта реплика прошла без вызова Алисы.';
     } else if (result.status !== 'error' && metrics.model_calls > 0 && metrics.model && metrics.model !== 'aliceai-llm-flash' && metrics.model !== 'LLM') {
       note = 'Для этой реплики использована модель ' + metrics.model + '.';
     }
     body.append(el('p', '', note));
   }
-  if (metrics.model && metrics.model_calls > 0) {
+  if ((metrics.model || result.planFallback === 'invalid_reply') && metrics.model_calls > 0) {
     body.append(el('p', '', 'Токены: вход ' + (metrics.input_tokens ?? 'нет данных') +
       ', выход ' + (metrics.output_tokens ?? 'нет данных')));
   }
@@ -465,6 +467,10 @@ function setBusy(value) {
   $('#history').setAttribute('aria-busy', String(value));
 }
 
+function turnModeLabel(result, mode) {
+  return result.planFallback === 'invalid_reply' ? 'Поиск по правилам' : modes[mode].label;
+}
+
 function renderAnswer(container, result, message, mode) {
   container.replaceChildren();
   const reply = el('div', 'reply');
@@ -476,6 +482,9 @@ function renderAnswer(container, result, message, mode) {
     else heading = 'В подборке нет совпадений';
   }
   reply.append(el('h2', '', heading));
+  if (result.planFallback === 'invalid_reply') {
+    reply.append(el('p', 'concise-note', 'Алиса вернула непригодный план. Для поиска по каталогу использованы условия из вашей реплики.'));
+  }
   if (result.watch) {
     const constraints = describeConditions(result.watch.filters);
     if (constraints) reply.append(el('p', 'watch-query', 'Условия просмотра · ' + constraints));
@@ -532,7 +541,7 @@ function renderAnswer(container, result, message, mode) {
   const meta = el('div', 'turn-meta');
   const open = el('button', 'trace-btn'); open.type = 'button';
   open.append(icon('code'), document.createTextNode('Ход поиска'));
-  const modeLabel = modes[mode].label;
+  const modeLabel = turnModeLabel(result, mode);
   const receipt = aliceRunReceipt(result);
   open.addEventListener('click', () => showTrace(result, modeLabel, receipt));
   const time = humanTime(result.metrics?.latency_ms);
@@ -595,7 +604,7 @@ async function send(raw, modeForThisTurn) {
     const planner = await getActivePlanner(mode, controller.signal, (v) => {waitText.textContent = progressText(v);});
     result = await engine.runTurn({
       message, state:turnState, mode:modes[mode].engine, mcpUrl:new URL('/api/mcp', location.origin),
-      planner, signal:controller.signal
+      planner, plannerModel:mode === 'server' && !router.connected ? info.serverModel : undefined, signal:controller.signal
     });
     if (epoch !== transcriptEpoch) return;
     if (result.status !== 'error') {
@@ -610,7 +619,7 @@ async function send(raw, modeForThisTurn) {
   if (epoch !== transcriptEpoch) return;
   renderAnswer(display, result, message, mode);
   if(info.browserAllowed!==false){
-    practiceTurns.push(practiceRecord(message,result,modes[mode].label));
+    practiceTurns.push(practiceRecord(message,result,turnModeLabel(result, mode)));
     $('#practice-open').hidden=false;
   }
   if (result.status === 'clarify') $('#next-label').textContent = 'Ответить на уточнение';

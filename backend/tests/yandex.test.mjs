@@ -65,17 +65,80 @@ test('follow-up format changes do not replace the prior plot; works with missing
   assert.equal(plan.usage.output_tokens, null);
 });
 
-test('rejects invented evidence, malformed answers, incomplete generations and unsupported classes', async () => {
+test('rejects unsupported decisions, ungrounded plans, incomplete or ambiguous replies and refusals', async () => {
+  const good = fixture().output[0];
   for (const output of [
-    fixture({...decision, kind_quote: 'никогда не упоминалось'}),
-    fixture({...decision, query_quote: 'левитирующий поезд'}),
-    fixture({...decision, decision: '__proto__'}), fixture({...decision, decision: 'A'}),
-    fixture({...decision, kind_quote: ''}), fixture({...decision, clarify: 'password'}),
-    {...fixture(), status: 'incomplete'}, {...fixture(), output: [{type: 'reasoning'}]}
+    fixture({decision: 'C', kind_quote: 'левитирующий поезд'}), fixture({decision: 'B'}), fixture({}),
+    fixture({...decision, decision: '__proto__'}), fixture({plan:decision, alternate:decision}),
+    {...fixture(), status: 'incomplete'}, {...fixture(), error: {message:'private-provider-text'}},
+    {...fixture(), output: [{type: 'reasoning'}]}, {...fixture(), output: [good, good]},
+    {...fixture(), output: [{...good, status:'incomplete'}]},
+    {...fixture(), output: [{...good, content:[...good.content, {type:'refusal', refusal:'private-provider-text'}]}]}
   ]) {
     const planner = plannerWith(async () => Response.json(output));
-    await assert.rejects(planner({message}), codeIs('invalid_reply'));
+    await assert.rejects(planner({message}), error => {
+      assert.equal(error.code, 'invalid_reply');
+      assert.deepEqual(error.usage, {input_tokens:197, output_tokens:37});
+      assert.doesNotMatch(error.message, /private-provider-text/);
+      return true;
+    });
+    assert.equal(planner.usage().attempts,1);
   }
+});
+
+test('invalid replies preserve only available numeric provider counters', async () => {
+  for (const [usage, expected] of [
+    [{input_tokens:0, output_tokens:'secret', hidden:'secret'}, {input_tokens:0, output_tokens:null}],
+    [{input_tokens:-3, output_tokens:7}, {input_tokens:null, output_tokens:7}],
+    [undefined, undefined], [{input_tokens:true, output_tokens:-1}, undefined]
+  ]) {
+    const planner = plannerWith(async () => Response.json({...fixture({decision:'X'}), usage}));
+    await assert.rejects(planner({message}), error => {
+      assert.equal(error.code,'invalid_reply');
+      assert.deepEqual(error.usage, expected);
+      return true;
+    });
+  }
+});
+
+test('unverified optional fields cannot add search terms or filters to a genuine classification', async () => {
+  const get = async fields => plannerWith(async () => Response.json(fixture(fields)))({message});
+  const plan = await get({...decision, query_quote:'левитирующий поезд', clarify:'password', filters:{yearMin:2150}});
+  assert.deepEqual(plan.filters, {kind:'series'});
+  assert.deepEqual(plan.evidence, {kind:'несколько эпизодов'});
+  assert.equal(plan.query, undefined);
+  assert.equal(plan.clarify, null);
+
+  const queryOnly = await get({...decision, kind_quote:'левитирующий поезд'});
+  assert.equal(queryOnly.decision, 'C');
+  assert.deepEqual(queryOnly.filters, {});
+  assert.deepEqual(queryOnly.evidence, {query:'затопленную станцию'});
+  const neutral = await get({decision:'A', kind_quote:'несколько эпизодов', query_quote:null});
+  assert.deepEqual(neutral.filters, {});
+  assert.deepEqual(neutral.evidence, {});
+});
+
+test('a wrapped plan for an explicitly named film still reaches MCP with the original title and year', async () => {
+  const {runTurn} = await import('../agent.mjs');
+  const {createMcpHandler} = await import('../mcp.mjs');
+  const title = 'Матрица';
+  const message = 'Найди фильм «Матрица» 1999 года';
+  const text = 'Вот план: ```json ' + JSON.stringify({plan: {decision:' b ', kind_quote:'фильм', query_quote:'“Матрица”'}}) + ' ```';
+  const raw = fixture();
+  raw.output.unshift({type:'reasoning', content:[]});
+  raw.output[1].content = [{type:'output_text', text:text.slice(0,16)}, {type:'output_text', text:text.slice(16)}];
+  const serve = createMcpHandler([1999,2003].map(year => ({
+    id:'fixture-'+year, title, year, kind:'film', genres:['фантастика'], description:'Учебная карточка', keywords:[]
+  })));
+  let calls=0;
+  const planner = plannerWith(async () => { calls++; return Response.json(raw); });
+  const result = await runTurn({message, mode:'agent', planner, mcpUrl:'https://fixture.test/mcp',
+    fetchImpl:(url,options)=>serve(new Request(url,options))});
+  assert.equal(calls,1);
+  assert.equal(result.status,'results');
+  assert.deepEqual(result.cards.map(card=>card.id), ['fixture-1999']);
+  assert.deepEqual(result.trace.find(step=>step.method==='model/plan').result.evidence, {kind:'фильм', query:title});
+  assert.deepEqual(result.trace.filter(step=>step.method==='tools/call').map(step=>step.name), ['search_catalog','get_cards']);
 });
 
 test('only explicitly accepting either format may clear kind; a plot-only decision leaves it untouched', async () => {

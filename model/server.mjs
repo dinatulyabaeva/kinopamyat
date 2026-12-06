@@ -44,6 +44,12 @@ export async function modelRoutes(request, env={}, localPlanner=null){
     if(!Object.hasOwn(classMap,label))throw Error('invalid format');
     return json(planFromClass(classMap[label],{model:env.LLM_MODEL,input_tokens:body.usage?.prompt_tokens??null,output_tokens:body.usage?.completion_tokens??null},env.LLM_MODEL));
   }catch(error){
-    if(error instanceof YandexPlannerError || error instanceof OpenRouterError)return json({error:error.message,code:error.code},error.status);
+    if (error instanceof YandexPlannerError || error instanceof OpenRouterError) {
+      const detail = {error:error.message, code:error.code};
+      if (error instanceof YandexPlannerError && error.code === 'invalid_reply' && error.usage) {
+        detail.usage = {input_tokens:error.usage.input_tokens, output_tokens:error.usage.output_tokens};
+      }
+      return json(detail, error.status);
+    }
     return json({error:'Модель не смогла обработать запрос. Повторите попытку или выберите другой режим.'},502)}
 }

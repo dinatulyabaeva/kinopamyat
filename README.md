@@ -147,6 +147,8 @@ node server.mjs
 | Build Command | `python3 scripts/source-snapshot.py` |
 | Start Command | `node server.mjs` |
 
+Для существующего сервиса `kinopamyat` откройте **Settings → Auto-Deploy** и выберите **On Commit**, чтобы Render размещал новые коммиты из `main` по тому же адресу. Текущий коммит можно выпустить вручную через **Manual Deploy → Deploy latest commit**. Сверьте SHA в разделе Events с коммитом GitHub. Для входа и поиска с Алисой на Render используются настройки этого сервиса. [Порядок размещения на Render](https://render.com/docs/deploys)
+
 На Render команда сборки сначала выполняет `npm ci --omit=dev --omit=optional --no-audit --no-fund` и устанавливает серверные зависимости из `package-lock.json`, включая транспорт Алисы `undici`. Затем она готовит архив и страницу исходников. Если установка зависимостей завершается ошибкой, сборка останавливается до публикации. `npm start` также подходит как Start Command. Сервер берёт порт из `PORT`, который задаёт Render. Параметры доступа к Алисе описаны в [инструкции для Яндекса](docs/yandex.md).
 
 Для точного воспроизведения серверного варианта понадобятся Python 3.9+, Git и зафиксированные npm-зависимости. Пример для Linux/macOS с CPU:

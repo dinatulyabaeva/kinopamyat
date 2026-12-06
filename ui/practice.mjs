@@ -3,7 +3,7 @@ import {describeConditions, describeOffer, watchExplanation} from './watch.mjs';
 // One local record per open search. No text or review is sent over the network.
 export function practiceRecord(message,result,mode){
   return {
-    message, mode:result.metrics?.model || mode, status:result.status,
+    message, mode:result.planFallback === 'invalid_reply' ? 'Поиск по правилам после отклонённого плана Алисы' : (result.metrics?.model || mode), status:result.status,
     titles:(result.cards||[]).map(card=>card.title),
     watchConditions: result.watch ? describeConditions(result.watch.filters) : null,
     watchResults: (result.cards || []).filter(card=>card.watch).flatMap(card=>{

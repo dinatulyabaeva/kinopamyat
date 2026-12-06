@@ -202,12 +202,13 @@ const MODES=new Set(['baseline','agent','no_questions','rules','rules_no_questio
 const modelConnectionErrors = new Set([
   'timeout', 'network', 'upstream_dns', 'upstream_connect', 'upstream_disconnect', 'upstream_tls'
 ]);
-export async function runTurn({message,state=null,mode='agent',mcpUrl,fetchImpl=fetch,planner=null,signal,watch=false}){
+export async function runTurn({message,state=null,mode='agent',mcpUrl,fetchImpl=fetch,planner=null,plannerModel=planner?.model,signal,watch=false}){
   const started=performance.now(),trace=[];
   const useModel=['agent','no_questions'].includes(mode);
   const metrics={latency_ms:0,model_calls:0,input_tokens:0,output_tokens:0,model:null,model_mode:useModel?'llm':mode==='baseline'?'baseline':'rules'};
+  let planFallback;
   let before=EMPTY_STATE();
-  const response=(status,rest={})=>({status,mode,message:'',question:null,cards:[],state:before,trace,metrics:{...metrics,latency_ms:Math.round((performance.now()-started)*100)/100},...rest});
+  const response=(status,rest={})=>({status,mode,message:'',question:null,cards:[],state:before,trace,metrics:{...metrics,latency_ms:Math.round((performance.now()-started)*100)/100},...(planFallback?{planFallback}:{}),...rest});
   try{
     if(!MODES.has(mode))throw Error('Неизвестный режим');
     before=safeState(state);
@@ -238,24 +239,32 @@ export async function runTurn({message,state=null,mode='agent',mcpUrl,fetchImpl=
       if(typeof planner!=='function')throw Error('Модель не подключена. Подключите её или выберите режим по правилам.');
       metrics.model_calls++;
       const planStarted=performance.now();
-      let plan;
       try {
-        plan = await planner({message,previous:before,knownFilters:parsed.filters,signal});
+        const plan = await planner({message,previous:before,knownFilters:parsed.filters,signal});
+        if(!plan||typeof plan!=='object'||Array.isArray(plan)||(typeof plan.query!=='string'&&!plan.filters))throw Error('Модель не вернула план поиска.');
+        if(plan.query!==undefined&&typeof plan.query!=='string')throw Error('Модель вернула неверный текст запроса.');
+        focus=applyPlan(plan,message,before,parsed,next);
+        preferred=plan.clarify;
+        metrics.model=plan.model??plan.usage?.model??'LLM';
+        metrics.input_tokens=numericToken(plan.usage?.input_tokens);
+        metrics.output_tokens=numericToken(plan.usage?.output_tokens);
+        metrics.model_decision=typeof plan.decision==='string'?plan.decision.slice(0,80):null;
+        trace.push({method:'model/plan',name:metrics.model,params:{message},result:{filters:plan.filters??{},query:plan.query??null,decision:metrics.model_decision,evidence:plan.evidence??null,appliedFilters:next.filters,rankingFocus:focus},ms:Math.round((performance.now()-planStarted)*100)/100});
       } catch (error) {
-        if (!signal?.aborted && error?.name !== 'AbortError' && modelConnectionErrors.has(error?.code)) {
+        if (signal?.aborted || error?.name === 'AbortError') throw error;
+        if (modelConnectionErrors.has(error?.code)) {
           return response('error', {message:error.message, canSearchByRules:true});
         }
-        throw error;
+        if (error?.code !== 'invalid_reply' || plannerModel !== 'aliceai-llm-flash') throw error;
+        // Discard the unusable plan and search with the user's parsed text and constraints.
+        planFallback = 'invalid_reply';
+        metrics.model = plannerModel;
+        metrics.model_mode = 'rules';
+        metrics.input_tokens = numericToken(error.usage?.input_tokens);
+        metrics.output_tokens = numericToken(error.usage?.output_tokens);
+        trace.push({method:'model/plan', name:plannerModel, params:{message}, result:{error:planFallback},
+          ms:Math.round((performance.now()-planStarted)*100)/100});
       }
-      if(!plan||typeof plan!=='object'||Array.isArray(plan)||(typeof plan.query!=='string'&&!plan.filters))throw Error('Модель не вернула план поиска.');
-      if(plan.query!==undefined&&typeof plan.query!=='string')throw Error('Модель вернула неверный текст запроса.');
-      focus=applyPlan(plan,message,before,parsed,next);
-      preferred=plan.clarify;
-      metrics.model=plan.model??plan.usage?.model??'LLM';
-      metrics.input_tokens=numericToken(plan.usage?.input_tokens);
-      metrics.output_tokens=numericToken(plan.usage?.output_tokens);
-      metrics.model_decision=typeof plan.decision==='string'?plan.decision.slice(0,80):null;
-      trace.push({method:'model/plan',name:metrics.model,params:{message},result:{filters:plan.filters??{},query:plan.query??null,decision:metrics.model_decision,evidence:plan.evidence??null,appliedFilters:next.filters,rankingFocus:focus},ms:Math.round((performance.now()-planStarted)*100)/100});
     }
     if(watchRequest?.quoted)next.query=watchRequest.title;
     // The baseline receives only the currently typed text and filters. It has no conversation memory.

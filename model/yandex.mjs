@@ -8,7 +8,8 @@ const instructions = `Ты составляешь план поиска по р�
 decision — B, если зритель хочет полнометражный фильм, C для сериала (включая косвенные запросы на несколько эпизодов), D, если явно подходит любой формат, A, если зритель ничего не сказал про формат.
 kind_quote — точная непрерывная цитата, обосновывающая B, C или D; для A — пустая строка. Воспоминание о сцене или слово «серия» как часть описания событий сами по себе не означают выбор формата. Год и жанр обработает программа.
 query_quote — дословный фрагмент реплики о сюжете или названии без условий про формат, год и жанр. Чтобы не потерять важные детали, оставь пустую строку, если не можешь выделить цельный фрагмент. Не добавляй собственных слов.
-clarify — "kind" или "genre", если соответствующее уточнение поможет различить карточки, иначе null. Сервис сам проверит кандидатов перед вопросом. Не придумывай названия или сведения о фильмах.`;
+clarify — "kind" или "genre", если соответствующее уточнение поможет различить карточки, иначе null. Сервис сам проверит кандидатов перед вопросом. Не придумывай названия или сведения о фильмах.
+Пример для «Ищу сериал про маяк» — {"decision":"C","kind_quote":"сериал","query_quote":"про маяк","clarify":null}. Буква в decision латинская.`;
 const labels = {A: undefined, B: 'film', C: 'series', D: null};
 
 export class YandexPlannerError extends Error {
@@ -45,8 +46,12 @@ function upstreamError(status, billingMode) {
   return new YandexPlannerError(code, message, status === 429 ? 429 : 502);
 }
 
-function invalidReply() {
-  return new YandexPlannerError('invalid_reply', 'Alice AI Flash вернула ответ, по которому нельзя построить проверяемый план поиска.');
+function invalidReply(raw) {
+  const error = new YandexPlannerError('invalid_reply', 'Alice AI Flash вернула ответ, по которому нельзя построить проверяемый план поиска.');
+  const input = countTokens(raw?.usage?.input_tokens);
+  const output = countTokens(raw?.usage?.output_tokens);
+  if (input !== null || output !== null) error.usage = {input_tokens: input, output_tokens: output};
+  return error;
 }
 
 function transportError(error, diagnostic = false) {
@@ -87,10 +92,16 @@ function transportError(error, diagnostic = false) {
 }
 
 function exactQuote(source, quote) {
-  if (typeof quote !== 'string') throw invalidReply();
+  if (typeof quote !== 'string') return '';
   const text = quote.trim();
-  if (text && !source.includes(text)) throw invalidReply();
-  return text;
+  if (source.includes(text)) return text;
+  // A model may add quotation marks around a title. Keep only a literal span of the user's text.
+  const pairs = {'"': '"', '«': '»', '“': '”', '„': '“'};
+  if (text.length > 2 && pairs[text[0]] === text.at(-1)) {
+    const inner = text.slice(1, -1).trim();
+    if (source.includes(inner)) return inner;
+  }
+  return '';
 }
 
 function countTokens(value) {
@@ -98,28 +109,35 @@ function countTokens(value) {
 }
 
 function readPlan(raw, message, previous) {
-  if (!raw || (raw.status && raw.status !== 'completed') || !Array.isArray(raw.output)) throw invalidReply();
-  const text = raw.output.filter(item => item?.type === 'message' && item.role === 'assistant')
-    .flatMap(item => Array.isArray(item.content) ? item.content : [])
-    .filter(part => part?.type === 'output_text' && typeof part.text === 'string')
-    .map(part => part.text).join('').trim();
+  if (!raw || raw.error || raw.incomplete_details || (raw.status && raw.status !== 'completed') || !Array.isArray(raw.output)) {
+    throw invalidReply(raw);
+  }
+  const messages = raw.output.filter(item => item?.type === 'message' && item.role === 'assistant' && item.phase !== 'commentary');
+  const output = messages[0];
+  if (messages.length !== 1 || (output.status && output.status !== 'completed') || !Array.isArray(output.content) ||
+      output.content.some(part => part?.type === 'refusal')) throw invalidReply(raw);
+  const text = output.content.filter(part => part?.type === 'output_text' && typeof part.text === 'string')
+    .map(part => part.text).join('').trim().replace(/^(?:вот план(?: поиска)?|план(?: поиска)?|ответ|json)\s*:\s*/iu, '');
+  const fenced = /^```(?:json\b)?\s*([\s\S]*?)\s*```$/iu.exec(text);
   let parsed;
-  const fenced = /^```(?:json)?\s*\n([\s\S]+?)\n```$/iu.exec(text);
-  try { parsed = JSON.parse(fenced ? fenced[1] : text); } catch { throw invalidReply(); }
-  if (!parsed || typeof parsed.decision !== 'string' || !Object.hasOwn(labels, parsed.decision) ||
-      ![null, 'kind', 'genre'].includes(parsed.clarify)) throw invalidReply();
-  const kindQuote = exactQuote(message, parsed.kind_quote);
-  const queryQuote = exactQuote(message, parsed.query_quote);
-  const changed = parsed.decision !== 'A';
-  if (changed !== Boolean(kindQuote)) throw invalidReply();
+  try { parsed = JSON.parse(fenced ? fenced[1] : text); } catch { throw invalidReply(raw); }
+  if (parsed?.plan && Object.keys(parsed).length === 1) parsed = parsed.plan;
+  const decision = typeof parsed?.decision === 'string' ? parsed.decision.trim().toUpperCase() : '';
+  if (!Object.hasOwn(labels, decision)) throw invalidReply(raw);
+
+  const kindQuote = decision === 'A' ? '' : exactQuote(message, parsed.kind_quote);
+  const queryQuote = previous?.turn ? '' : exactQuote(message, parsed.query_quote);
+  // B/C/D is the model's observed classification. It cannot become a hard filter without its quote.
+  if (decision !== 'A' && !kindQuote && !queryQuote) throw invalidReply(raw);
   const plan = {
-    model: YANDEX_MODEL, decision: parsed.decision,
-    filters: changed ? {kind: labels[parsed.decision]} : {},
-    clarify: parsed.clarify, evidence: changed ? {kind: kindQuote} : {},
+    model: YANDEX_MODEL, decision,
+    filters: kindQuote ? {kind: labels[decision]} : {},
+    clarify: ['kind', 'genre'].includes(parsed.clarify) ? parsed.clarify : null,
+    evidence: kindQuote ? {kind: kindQuote} : {},
     usage: {model: YANDEX_MODEL, input_tokens: countTokens(raw.usage?.input_tokens), output_tokens: countTokens(raw.usage?.output_tokens)}
   };
   // Follow-ups must retain prior plot clues. The agent merges them with the new utterance.
-  if (!previous?.turn && queryQuote) {
+  if (queryQuote) {
     plan.query = queryQuote;
     plan.evidence.query = queryQuote;
   }

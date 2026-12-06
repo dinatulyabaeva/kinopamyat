@@ -12,6 +12,9 @@ async function readServerJson(response) {
     if (typeof body?.error === 'string' && body.error.trim()) {
       const error = new Error(body.error);
       if (typeof body.code === 'string') error.code = body.code;
+      if (error.code === 'invalid_reply' && body.usage) {
+        error.usage = {input_tokens:body.usage.input_tokens, output_tokens:body.usage.output_tokens};
+      }
       throw error;
     }
     if (response.status === 401) throw Error('Для доступа требуется вход. Обновите страницу и войдите с учётными данными сервиса.');
