@@ -1,0 +1,73 @@
+{
+  "spec": {
+    "suite": "evaluation/v2",
+    "modes": [
+      "baseline",
+      "rules",
+      "agent"
+    ],
+    "case_ids": [
+      "V01",
+      "V02",
+      "V03",
+      "V04",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24"
+    ],
+    "protocol": "paired-v1: max one optional answer, all fixed turns, full-text baseline on fixed refinements",
+    "sha": {
+      "data/catalog.json": "79ea9600062f9681ca2e6d8f7bf17c19e4ebc9473cdfc75bfbcdfca0a7bb16a3",
+      "evaluation/v2/cases.json": "6425f2c96b1dbbd2744bb6482a0bcece30589e44b9d05e80abf76d25f610ede4",
+      "evaluation/v2/format_labels.json": "371e6a5ed92d80de2def7f2cb2d928b1f10995c7dc74680bbfbd5889be75a93e",
+      "evaluation/run.mjs": "513fe00c0e09514104dd233a12915d3305c72a2868dd88734cb26e4c0def2b77",
+      "evaluation/score.mjs": "38ba7661cd5c330f4ca393ac60bc12846200f4af7d520c277fb30c9e31239c97",
+      "backend/agent.mjs": "165cc16b07091eb17406e0627800a1f34cc1e6e6f71698e6863565c2f96e9608",
+      "backend/catalog.mjs": "615ab5765e9017526bac1a04ab04443d65d5dada6d7f7788d1c537797edcd5e9",
+      "backend/mcp.mjs": "f70a3e97ebab42bac96c277fe88d27812c866ab0a5232808badfae365a2f3f8c",
+      "backend/server.mjs": "c5814d00bec8715e154cf9e42e6eb181d334f28a045f32997f7a1445ca7ace32",
+      "backend/watch.mjs": "b2499c02f2922ae3058444789956c404ee7d6dce4816d5a3c49d2294e4331e86",
+      "model/browser-worker.mjs": "a379c1a2dfe38f1c7046b04cee16ea810fdc0c3ab33645c61a9352f52ed6e9d7",
+      "model/common.mjs": "fd3ac7d1aec7a353b48cb8d026317001e9f93d0ac3877247d96ba7564e8a8f8a",
+      "model/node.mjs": "46be6cdcb005798dea2922506a1c3a15bc4ec19c78b252ac8a0726b183bb3405",
+      "model/openrouter.mjs": "dc98d3c95a8708e31fbd95b81da7499137bb373f0982f2edb908d5d5ff90264a",
+      "model/planner.mjs": "7e7727938d8da635c7e7e6cbdeba1fad322666e8f7de76adc41afc3ad9422e59",
+      "model/server.mjs": "6ef0e08d651b6c3238f04fb9a38b4f0523744c48d60b9b94bb74720ec7dbddeb",
+      "model/yandex-node.mjs": "be2f41eca40e57e02ef1ea8a1d35e42061207d465dcf9d91105f0711dca522d4",
+      "model/yandex-transport.mjs": "7b1ddac2495f4a6d1022bbff59fd5830d5cfe843e82705dbdcb0c115a26cb05b",
+      "model/yandex.mjs": "16d10153ae1999109bfe8e1bb4858fbd56bb35b68a24ba7198d00e79874e41e5"
+    },
+    "price": {
+      "kind": "local",
+      "currency": "RUB"
+    },
+    "model": "Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    "model_module": "model/node.mjs",
+    "transport": "real HTTP on ephemeral loopback port; backend/mcp.mjs"
+  },
+  "started_utc": "2026-12-06T09:38:19.799Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cpu_count": 9
+  }
+}
