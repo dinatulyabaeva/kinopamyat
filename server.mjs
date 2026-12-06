@@ -49,7 +49,13 @@ async function read(pathname){
 }
 const readPublicJson=async name=>JSON.parse(await fs.readFile(path.join(root,'data',name),'utf8'));
 const [watchCatalog,watchOffers]=restricted?[[],[]]:await Promise.all(['watch-catalog.json','watch-offers.json'].map(readPublicJson));
-const route=makeRouter({catalog,wikidataCatalog,read,localPlanner:planner,privateCatalog:restricted,watchCatalog,watchOffers});
+let transport;
+async function reachabilityFetch(url, options){
+  transport ??= import('./model/yandex-transport.mjs').then(({createYandexFetch})=>createYandexFetch(process.env));
+  return (await transport)(url,options);
+}
+const route=makeRouter({catalog,wikidataCatalog,read,localPlanner:planner,privateCatalog:restricted,watchCatalog,watchOffers,
+  reachabilityFetch,reachabilitySource:process.env.RENDER==='true'?'render-node':'node'});
 const cliArg=key=>process.argv.includes(key)?process.argv[process.argv.indexOf(key)+1]:undefined;
 const port=Number(cliArg('--port')||process.env.PORT||3000);
 const deployRevision=process.env.RENDER_GIT_COMMIT;

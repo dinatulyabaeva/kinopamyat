@@ -2,16 +2,20 @@ import {createMcpHandler} from '../backend/mcp.mjs';
 import {createYandexUsagePlannerFromEnv} from '../model/yandex.mjs';
 import {openRouterRoutes,getOpenRouterPlanner} from '../model/openrouter.mjs';
 import {modelRoutes} from '../model/server.mjs';
+import {createAiStudioHealth} from './ai-studio-health.mjs';
 
-export function makeRouter({catalog,wikidataCatalog=[],read,localPlanner=null,hostedIdentity=false,privateCatalog=false,watchCatalog=[],watchOffers=[]}){
+export function makeRouter({catalog,wikidataCatalog=[],read,localPlanner=null,hostedIdentity=false,privateCatalog=false,watchCatalog=[],watchOffers=[],
+  reachabilityFetch=fetch,reachabilitySource=hostedIdentity?'site-worker':'node'}){
   // One searchable index combines course fixtures, imported public metadata and real watch cards.
   const unifiedById=new Map();
   for(const card of [...catalog,...(privateCatalog?[]:wikidataCatalog),...(privateCatalog?[]:watchCatalog)])unifiedById.set(card.id,card);
   const unifiedCatalog=[...unifiedById.values()];
   const mcp=createMcpHandler(unifiedCatalog,privateCatalog?{}:{watchCatalog,watchOffers});
   const hostedPlanners=new WeakMap();
+  const aiStudioHealth=createAiStudioHealth(reachabilitySource,reachabilityFetch);
   return async (req,env={})=>{
     const url=new URL(req.url);const path=url.pathname;
+    if(path==='/health/ai-studio')return aiStudioHealth(req);
     if(path==='/api/mcp'||path==='/mcp')return mcp(req);
     if(['/openrouter','/openrouter/'].includes(path) && !privateCatalog){
       return Response.redirect(new URL('/?connect=openrouter',url),302);
@@ -22,7 +26,7 @@ export function makeRouter({catalog,wikidataCatalog=[],read,localPlanner=null,ho
       const response=await openRouterRoutes(req,env);
       if(response)return response;
     }
-    const modelRequest=['/api/model','/api/plan'].includes(path);
+    const modelRequest=['/api/model','/api/model/connection','/api/plan'].includes(path);
     const personalPlanner=publicProviderAllowed && modelRequest ? await getOpenRouterPlanner(req,env) : null;
     let planner=personalPlanner || localPlanner;
     if(!personalPlanner && hostedIdentity && env.YANDEX_BILLING==='usage' && modelRequest){
@@ -32,7 +36,7 @@ export function makeRouter({catalog,wikidataCatalog=[],read,localPlanner=null,ho
           if(!hostedPlanners.has(env))hostedPlanners.set(env,createYandexUsagePlannerFromEnv(env));
           planner=hostedPlanners.get(env);
         }catch{return Response.json({error:'Проверьте настройки серверного подключения AI Studio.'},{status:503})}
-      }else if(path==='/api/plan'){
+      }else if(path!=='/api/model'){
         return Response.json({error:'Облачная модель доступна только владельцу.'},{status:403});
       }
     }

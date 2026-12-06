@@ -38,6 +38,7 @@ test('npm start serves the protected Render catalogue and selects Alice AI Flash
       const headers = {authorization: 'Basic ' + Buffer.from('reviewer:' + password).toString('base64')};
       const get = (path, headers) => fetch(origin + path, {headers, redirect: 'error', signal: AbortSignal.timeout(4000)});
       assert.equal((await get('/health')).status, 401);
+      assert.equal((await get('/health/ai-studio')).status, 401);
       const health = await get('/health', headers);
       assert.equal(health.status, 200);
       assert.equal((await health.json()).wikidataCards, 1000);

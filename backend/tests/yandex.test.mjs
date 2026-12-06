@@ -212,28 +212,37 @@ test('connection failures name the failing stage without exposing request data o
   }
 });
 
-test('Render connection check can verify credentials without generating text or spending the local call allowance', async () => {
+test('Render reports the status of listing models independently of generation and its allowance', async () => {
   const {modelRoutes} = await import('../../model/server.mjs');
   const env = {
     YANDEX_BILLING: 'usage', LLM_PROJECT: 'fixture-folder', LLM_MODEL: YANDEX_MODEL,
     LLM_BASE_URL: 'https://ai.api.cloud.yandex.net/v1', LLM_API_KEY: 'fixture-key'
   };
-  const statuses = [200, 403];
+  const statuses = [200, 401, 403, 404, 429, 503, 302];
   const planner = createYandexUsagePlannerFromEnv(env, {fetchImpl: async (url, init) => {
     assert.equal(url, 'https://ai.api.cloud.yandex.net/v1/models');
     assert.equal(init.method, 'GET');
     assert.equal(init.headers.Authorization, 'Api-Key fixture-key');
     assert.equal(init.body, undefined);
+    assert.equal(init.redirect, 'manual');
     return Response.json({data: 'private-sentinel'}, {status: statuses.shift()});
   }});
   const req = () => new Request('http://local/api/model/connection');
   const first = await modelRoutes(req(), env, planner);
   assert.equal(first.status, 200);
-  assert.equal((await first.json()).ok, true);
-  const rejected = await modelRoutes(req(), env, planner);
-  const body = await rejected.json();
-  assert.equal(body.code, 'permission');
-  assert.ok(!JSON.stringify(body).includes('private-sentinel'));
+  const success = await first.json();
+  assert.equal(success.ok, true);
+  assert.match(success.message, /HTTP 200.*списка моделей.*Генерация не проверялась/u);
+  for (const [status, code] of [[401, 'authentication'], [403, 'permission'], [404, 'upstream_error'],
+    [429, 'upstream_limit'], [503, 'upstream_error'], [302, 'upstream_error']]) {
+    const rejected = await modelRoutes(req(), env, planner);
+    assert.equal(rejected.status, status === 429 ? 429 : 502);
+    const body = await rejected.json();
+    assert.equal(body.code, code);
+    assert.ok(body.error.includes('HTTP ' + status));
+    assert.match(body.error, /списка моделей.*Генерация не проверялась/u);
+    assert.doesNotMatch(body.error, /плат[её]ж|баланс|модель недоступна|private-sentinel/iu);
+  }
   assert.equal(planner.usage().attempts, 0);
   assert.equal((await modelRoutes(req())).status, 404);
   assert.deepEqual(statuses, []);
@@ -257,4 +266,10 @@ test('connection diagnostics distinguish TCP and HTTP timeouts without publishin
     !/192\.0\.2|db8|secret/.test(error.message));
   await assert.rejects(planner.checkConnection(), error => error.code === 'timeout' && error.message.includes('HTTP-ответа'));
   assert.equal(planner.usage().attempts, 0);
+  const slow = createYandexUsagePlannerFromEnv({...env, YANDEX_TIMEOUT_MS: 100}, {fetchImpl: async (_url, {signal}) => {
+    await sleep(1000, null, {signal});
+    assert.fail('diagnostic deadline should have expired');
+  }});
+  await assert.rejects(slow.checkConnection(), error =>
+    error.code === 'timeout' && error.message.includes('HTTP-ответ') && error.message.includes('Этап задержки неизвестен'));
 });

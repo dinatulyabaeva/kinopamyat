@@ -227,22 +227,37 @@ function createPlanner(billingMode, {
   planner.billingMode = billingMode;
   planner.usage = () => ({attempts: calls, limit});
   if (!subscription) {
-    // GET on the same host checks the transport and API credential, without running a model.
+    // This GET can establish reachability and permission to list models only.
     planner.checkConnection = async () => {
-      const deadline = AbortSignal.timeout(Math.min(timeout, 10000));
+      // Leave time for the connector to report its own (normally 10 s) timeout.
+      const checkTimeout = Math.min(timeout, 15000);
+      const deadline = AbortSignal.timeout(checkTimeout);
       const token = checkedToken(await getToken(deadline));
       let reply;
       try {
         reply = await fetchImpl(new URL('models', endpoint).href, {
-          method: 'GET', headers: headersFor(token), redirect: 'error', signal: deadline
+          method: 'GET', headers: headersFor(token), redirect: 'manual', signal: deadline
         });
       } catch (error) {
-        if (deadline.aborted) throw new YandexPlannerError('timeout', 'Время проверки соединения с AI Studio истекло.', 504);
-        throw transportError(error, true);
+        const failure = transportError(error, true);
+        if (deadline.aborted && failure.code === 'network') {
+          throw new YandexPlannerError('timeout', `За ${checkTimeout / 1000} с сервер поиска не получил HTTP-ответ на запрос списка моделей AI Studio. Этап задержки неизвестен.`, 504);
+        }
+        throw failure;
       }
-      await reply.body?.cancel();
-      if (!reply.ok) throw upstreamError(reply.status, billingMode);
-      return {ok: true, message: 'AI Studio ответила на запрос списка моделей с ключом этого сервера. Генерация не запускалась.'};
+      // Headers suffice, even if the body stream fails afterwards.
+      if (reply.body) void reply.body.cancel().catch(() => {});
+      const result = `Сервер получил HTTP ${reply.status} от AI Studio при запросе списка моделей. `;
+      if (!reply.ok) {
+        const details = {
+          401: ['authentication', 'Проверьте ключ сервисного аккаунта.'],
+          403: ['permission', 'Доступ к списку моделей запрещён.'],
+          429: ['upstream_limit', 'AI Studio ограничила частоту запросов.']
+        };
+        const [code, explanation] = details[reply.status] || ['upstream_error', 'Запрос списка моделей завершился без результата.'];
+        throw new YandexPlannerError(code, result + explanation + ' Генерация не проверялась.', reply.status === 429 ? 429 : 502);
+      }
+      return {ok: true, message: result + 'Генерация не проверялась.'};
     };
   }
   return planner;
