@@ -404,7 +404,28 @@ function asJson(value) {
   return JSON.stringify(value ?? null, null, 2) ?? '';
 }
 
-function showTrace(result, label) {
+function receiptButton(receipt) {
+  const button = el('button', 'border-btn', 'Скачать подтверждение вызова Алисы');
+  button.type = 'button';
+  button.addEventListener('click', () => {
+    const exported = {...receipt, exportedAt: new Date().toISOString()};
+    const url = URL.createObjectURL(new Blob([asJson(exported)], {type:'application/json'}));
+    const link = el('a');
+    link.href = url;
+    link.download = 'kinopamyat-alice-run.json';
+    link.hidden = true;
+    button.after(link);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  });
+  return button;
+}
+
+function showTrace(result, label, receipt) {
   const body = $('#trace-body');
   body.replaceChildren();
   const metrics = result.metrics || {};
@@ -412,7 +433,17 @@ function showTrace(result, label) {
   if (Number.isFinite(metrics.latency_ms)) summary.push('Ответ за ' + humanTime(metrics.latency_ms));
   if (Number.isFinite(metrics.model_calls)) summary.push('Вызовов LLM: ' + metrics.model_calls);
   body.append(el('p', '', summary.join(' · ')));
-  if (metrics.model) body.append(el('p', '', 'Модель: ' + metrics.model));
+  if (receipt) {
+    body.append(receiptButton(receipt), el('p', '', 'Модель: ' + metrics.model));
+  } else {
+    let note = 'Подтверждение для этой реплики недоступно.';
+    if (result.status !== 'error' && metrics.model_calls === 0) {
+      note = 'Эта реплика прошла без вызова Алисы.';
+    } else if (result.status !== 'error' && metrics.model_calls > 0 && metrics.model && metrics.model !== 'aliceai-llm-flash' && metrics.model !== 'LLM') {
+      note = 'Для этой реплики использована модель ' + metrics.model + '.';
+    }
+    body.append(el('p', '', note));
+  }
   if (metrics.model && metrics.model_calls > 0) {
     body.append(el('p', '', 'Токены: вход ' + (metrics.input_tokens ?? 'нет данных') +
       ', выход ' + (metrics.output_tokens ?? 'нет данных')));
@@ -422,21 +453,6 @@ function showTrace(result, label) {
     const text = [step.method, step.name !== step.method ? step.name : '', humanTime(step.ms)].filter(Boolean).join(' · ');
     details.append(el('summary', '', text), el('h3', '', 'Параметры'), el('pre', '', asJson(step.params)), el('h3', '', 'Ответ'), el('pre', '', asJson(step.result)));
     body.append(details);
-  }
-  const receipt = aliceRunReceipt(result);
-  if (receipt) {
-    const download = el('button', 'border-btn', 'Скачать подтверждение вызова Алисы');
-    download.type = 'button';
-    download.addEventListener('click', () => {
-      const blob = new Blob([asJson(receipt)], {type:'application/json'});
-      const url = URL.createObjectURL(blob);
-      const link = el('a');
-      link.href = url;
-      link.download = 'kinopamyat-alice-run.json';
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
-    body.append(download);
   }
   if (!result.trace?.length) body.append(el('p', '', 'До обращения к инструментам выполнение не дошло.'));
   showDialog($('#trace'));
@@ -517,11 +533,14 @@ function renderAnswer(container, result, message, mode) {
   const open = el('button', 'trace-btn'); open.type = 'button';
   open.append(icon('code'), document.createTextNode('Ход поиска'));
   const modeLabel = modes[mode].label;
-  open.addEventListener('click', () => showTrace(result, modeLabel));
+  const receipt = aliceRunReceipt(result);
+  open.addEventListener('click', () => showTrace(result, modeLabel, receipt));
   const time = humanTime(result.metrics?.latency_ms);
   const modelName = mode === 'server' && router.connected && result.metrics?.model
     ? 'OpenRouter · ' + result.metrics.model : modeLabel;
-  meta.append(open, el('span', '', [modelName, time].filter(Boolean).join(' · ')));
+  meta.append(open);
+  if (receipt) meta.append(receiptButton(receipt));
+  meta.append(el('span', '', [modelName, time].filter(Boolean).join(' · ')));
   reply.append(meta);
   container.append(reply);
   announce([heading, result.question || result.message].filter(Boolean).join('. '));
