@@ -33,6 +33,12 @@ for name in dirs:
 # Never include operator-provided datasets, model weights, logs or credentials.
 for src in files:
     rel=src.relative_to(root).parts
+    if rel[:2] == ('evaluation','catalog100') and src.relative_to(root/'evaluation'/'catalog100').as_posix() not in {
+        'README.md','cases.json','fixture-sha256.json','run.mjs','metrics.mjs','course.py','report.py',
+        'results/manifest.json','results/free-manifest.json','results/alice-manifest.json',
+        'results/summary.json','results/records.jsonl.gz','results/success.svg'
+    }:
+        continue
     if rel[:2] == ('evaluation','fresh') and (len(rel) != 3 or src.name not in {
         'README.md','cases.json','blind.json','fixture.sha256','ratings.json','review.py','run.mjs',
         'run.json','course.json','report.json','ratings-second.json','report-second.json'
@@ -45,7 +51,7 @@ for src in files:
         continue
     if rel[:2]==('evaluation','results') and (len(rel)<3 or rel[2] not in {'llm','control','controls'} or 'responses' in rel):
         continue
-    if rel[:3]==('evaluation','v2','results') and (len(rel)<5 or rel[3] not in {'qwen','development','qwen-v21'} or rel[4] not in {'manifest.json','summary.json','responses.jsonl.gz'}):
+    if rel[:3]==('evaluation','v2','results') and (len(rel)<5 or rel[3] not in {'qwen','development','qwen-v21','defense-dec6'} or rel[4] not in {'manifest.json','summary.json','responses.jsonl.gz'}):
         continue
     if 'data'==src.relative_to(root).parts[0] and src.name not in ['catalog.json','README.md','watch-catalog.json','watch-offers.json','watch-sources.md','wikidata-catalog.json','wikidata-import-manifest.json']:
         continue

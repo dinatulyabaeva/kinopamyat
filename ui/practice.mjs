@@ -27,5 +27,5 @@ export function practiceText(turns,notes){
       turn.tools.length && 'MCP: '+turn.tools.join(', ')+'.',
       Number.isFinite(turn.milliseconds) && 'Обработка реплики: '+Math.round(turn.milliseconds)+' мс.'].filter(Boolean).join('\n\n');
   });
-  return ['## Как пользовались проектом',...rows,'### Личные наблюдения',notes.trim()].join('\n\n')+'\n';
+  return ['## Заметка о поиске',...rows,'### Комментарий',notes.trim()].join('\n\n')+'\n';
 }

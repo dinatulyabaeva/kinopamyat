@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Алиса в Кинопамяти</title><link rel="stylesheet" href="/ui/styles.css"><link rel="icon" href="/ui/assets/favicon.svg"></head>
-<body><header class="top shell"><a href="/" class="brand"><span class="brandmark" aria-hidden="true"></span>Кинопамять</a><nav><a href="/defense" class="navlink">Защита проекта</a></nav></header>
+<body><header class="top shell"><a href="/" class="brand"><span class="brandmark" aria-hidden="true"></span>Кинопамять</a><nav><a href="/defense" class="navlink">Презентация</a></nav></header>
 <main class="shell setup"><h1>Поиск с Алисой</h1>
-<p class="setup-lead">На сайте проекта владелица и допущенные преподаватели могут искать фильмы с Alice AI Flash. Генерация оплачивается по потреблению в каталоге Яндекс Облака.</p>
+<p class="setup-lead">На этом сайте Alice AI Flash доступна пользователям, которым владелец открыл доступ. Генерация оплачивается по потреблению в каталоге Яндекс Облака.</p>
 <h2>Войти на сайт проекта</h2>
-<p>Войдите через ChatGPT и скопируйте свой идентификатор для этого сайта. Если вы проверяете проект как преподаватель, передайте идентификатор владелице. <a href="https://kinopamyat-film-lab.solargourd4.chatgpt.site/alice/setup"><strong>Открыть настройку доступа</strong></a></p>
-<p>Владелица сохраняет свой идентификатор в <code>YANDEX_OWNER_USER_ID</code>, а API-ключ сервисного аккаунта Яндекса — в секрете <code>LLM_API_KEY</code>. Оба поля находятся в ChatGPT в разделе <strong>Sites → Кинопамять → … → Settings</strong>. Идентификаторы преподавателей можно добавить в <code>YANDEX_REVIEWER_USER_IDS</code> через запятую. После добавления переменных опубликуйте сайт. <a href="https://learn.chatgpt.com/docs/sites/managing-a-site" target="_blank" rel="noreferrer">Настройки хостинга</a></p>
+<p>Войдите через ChatGPT и скопируйте свой идентификатор для этого сайта. Для получения доступа передайте идентификатор владельцу сайта. <a href="https://kinopamyat-film-lab.solargourd4.chatgpt.site/alice/setup"><strong>Открыть настройку доступа</strong></a></p>
+<p>Владелец сохраняет свой идентификатор в <code>YANDEX_OWNER_USER_ID</code>, а API-ключ сервисного аккаунта Яндекса — в секрете <code>LLM_API_KEY</code>. Оба поля находятся в ChatGPT в разделе <strong>Sites → Кинопамять → … → Settings</strong>. Идентификаторы других пользователей можно добавить в <code>YANDEX_REVIEWER_USER_IDS</code> через запятую. После добавления переменных опубликуйте сайт. <a href="https://learn.chatgpt.com/docs/sites/managing-a-site" target="_blank" rel="noreferrer">Настройки хостинга</a></p>
 <h2>Проверить поиск с Алисой</h2>
 <p>Откройте поиск, выберите <strong>Alice AI Flash</strong> и спросите «Где бесплатно посмотреть фильм „Бриллиантовая рука“ в HD?». Уточните «Только на RUTUBE». Под ответом Алисы, рядом с «Ход поиска», нажмите <strong>Скачать подтверждение вызова Алисы</strong>. В файле будут время ответа, токены, которые вернула модель, и названия инструментов, вызванных на этой реплике. <a href="https://kinopamyat-film-lab.solargourd4.chatgpt.site/">Перейти к поиску</a></p>
 <h2>Личная подписка AI Studio</h2>
@@ -14,6 +14,6 @@ cd kinopamyat
 npm ci --omit=dev --omit=optional
 npm run alice</code></pre>
 <p>Команда использует ваш профиль <code>yc</code> и автоматически определяет каталог. Сервис открывается по адресу, напечатанному в терминале. Токен остаётся на вашем компьютере. <a href="https://yandex.cloud/ru/docs/cli/quickstart" target="_blank" rel="noreferrer">Установка Yandex Cloud CLI</a></p>
-<p>При старте программа отправляет один запрос про вымышленный фильм «Северный журнал». Она проверяет ответ Alice AI Flash и два вызова MCP, затем сохраняет на вашем компьютере подтверждение. Для описания личного опыта используйте кнопку «Записать наблюдение» под диалогом.</p>
+<p>При старте программа отправляет один запрос про вымышленный фильм «Северный журнал». Она проверяет ответ Alice AI Flash и два вызова MCP, затем сохраняет на вашем компьютере подтверждение. Реплики и результаты можно сохранить в заметку из диалога.</p>
 <p class="setup-links"><a href="/files/docs/yandex.md">Настройки модели и проверка квоты</a> · <a href="/files/docs/quality-v2.md">Как сравнить качество</a> · <a href="/source.zip" download>Скачать проект</a></p>
 </main></body></html>

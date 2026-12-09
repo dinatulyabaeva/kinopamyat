@@ -1,0 +1,2596 @@
+{
+  "by_difficulty": {
+    "all": {
+      "bm25": {
+        "tasks": 100,
+        "solved": 89,
+        "success_rate": 0.89,
+        "success_wilson95": [
+          0.81369,
+          0.93746
+        ],
+        "first_turn_success": 87,
+        "first_turn_success_rate": 0.87,
+        "positive_cases": 100,
+        "hit1_count": 83,
+        "hit3_count": 89,
+        "hit1": 0.83,
+        "hit3": 0.89,
+        "mrr3": 0.855,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 33,
+        "filter_checked_cards": 55,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 110,
+        "turns_per_case": 1.1,
+        "turns_per_solved_case": 1.11236,
+        "turn_ms_p50": 7.813,
+        "turn_ms_p95": 10.55655,
+        "session_ms_p50": 8.0705,
+        "session_ms_p95": 14.45245,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      },
+      "rules": {
+        "tasks": 100,
+        "solved": 78,
+        "success_rate": 0.78,
+        "success_wilson95": [
+          0.6893,
+          0.84999
+        ],
+        "first_turn_success": 74,
+        "first_turn_success_rate": 0.74,
+        "positive_cases": 100,
+        "hit1_count": 78,
+        "hit3_count": 78,
+        "hit1": 0.78,
+        "hit3": 0.78,
+        "mrr3": 0.78,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 31,
+        "filter_checked_cards": 43,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 5,
+        "asked_cases": 5,
+        "clarification_rate": 0.05,
+        "questions_per_case": 0.05,
+        "total_turns": 115,
+        "turns_per_case": 1.15,
+        "turns_per_solved_case": 1.16667,
+        "turn_ms_p50": 7.874,
+        "turn_ms_p95": 10.956,
+        "session_ms_p50": 8.3435,
+        "session_ms_p95": 16.56505,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 5,
+          "before_hit3": 4,
+          "after_hit3": 4,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": 0,
+          "examples": [
+            {
+              "id": "E16",
+              "question": "Какой жанр вам ближе?",
+              "planner_requested": null,
+              "reply": "Больше деталей не помню.",
+              "before_rank": 0,
+              "after_rank": 0
+            },
+            {
+              "id": "H17",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 3,
+              "after_rank": 1
+            },
+            {
+              "id": "H21",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 1
+            },
+            {
+              "id": "H36",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 1,
+              "after_rank": 1
+            },
+            {
+              "id": "H37",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 2
+            }
+          ]
+        }
+      },
+      "qwen": {
+        "tasks": 100,
+        "solved": 77,
+        "success_rate": 0.77,
+        "success_wilson95": [
+          0.67846,
+          0.84157
+        ],
+        "first_turn_success": 73,
+        "first_turn_success_rate": 0.73,
+        "positive_cases": 100,
+        "hit1_count": 77,
+        "hit3_count": 77,
+        "hit1": 0.77,
+        "hit3": 0.77,
+        "mrr3": 0.77,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 31,
+        "filter_checked_cards": 43,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 5,
+        "asked_cases": 5,
+        "clarification_rate": 0.05,
+        "questions_per_case": 0.05,
+        "total_turns": 115,
+        "turns_per_case": 1.15,
+        "turns_per_solved_case": 1.16883,
+        "turn_ms_p50": 586.006,
+        "turn_ms_p95": 776.9608,
+        "session_ms_p50": 608.7075,
+        "session_ms_p95": 1271.99635,
+        "model_calls": 115,
+        "input_tokens": 22864,
+        "output_tokens": 115,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 8,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 5,
+          "before_hit3": 4,
+          "after_hit3": 4,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": 0,
+          "examples": [
+            {
+              "id": "E16",
+              "question": "Какой жанр вам ближе?",
+              "planner_requested": null,
+              "reply": "Больше деталей не помню.",
+              "before_rank": 0,
+              "after_rank": 0
+            },
+            {
+              "id": "H17",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 3,
+              "after_rank": 1
+            },
+            {
+              "id": "H21",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 1
+            },
+            {
+              "id": "H36",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 1,
+              "after_rank": 1
+            },
+            {
+              "id": "H37",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 2
+            }
+          ]
+        }
+      },
+      "bm25_matched": {
+        "tasks": 100,
+        "solved": 89,
+        "success_rate": 0.89,
+        "success_wilson95": [
+          0.81369,
+          0.93746
+        ],
+        "first_turn_success": 87,
+        "first_turn_success_rate": 0.87,
+        "positive_cases": 100,
+        "hit1_count": 85,
+        "hit3_count": 89,
+        "hit1": 0.85,
+        "hit3": 0.89,
+        "mrr3": 0.86667,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 32,
+        "filter_checked_cards": 52,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 115,
+        "turns_per_case": 1.15,
+        "turns_per_solved_case": 1.1573,
+        "turn_ms_p50": 7.739,
+        "turn_ms_p95": 10.0029,
+        "session_ms_p50": 8.1815,
+        "session_ms_p95": 16.46375,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      },
+      "course": {
+        "tasks": 100,
+        "solved": 81,
+        "success_rate": 0.81,
+        "success_wilson95": [
+          0.72221,
+          0.87485
+        ],
+        "first_turn_success": 79,
+        "first_turn_success_rate": 0.79,
+        "positive_cases": 100,
+        "hit1_count": 72,
+        "hit3_count": 81,
+        "hit1": 0.72,
+        "hit3": 0.81,
+        "mrr3": 0.76167,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 30,
+        "filter_checked_cards": 45,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 110,
+        "turns_per_case": 1.1,
+        "turns_per_solved_case": 1.07407,
+        "turn_ms_p50": 0.018,
+        "turn_ms_p95": 0.12815,
+        "session_ms_p50": 0.0195,
+        "session_ms_p95": 0.10165,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      },
+      "alice": {
+        "tasks": 100,
+        "solved": 78,
+        "success_rate": 0.78,
+        "success_wilson95": [
+          0.6893,
+          0.84999
+        ],
+        "first_turn_success": 73,
+        "first_turn_success_rate": 0.73,
+        "positive_cases": 100,
+        "hit1_count": 78,
+        "hit3_count": 78,
+        "hit1": 0.78,
+        "hit3": 0.78,
+        "mrr3": 0.78,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 31,
+        "filter_checked_cards": 43,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 6,
+        "asked_cases": 6,
+        "clarification_rate": 0.06,
+        "questions_per_case": 0.06,
+        "total_turns": 116,
+        "turns_per_case": 1.16,
+        "turns_per_solved_case": 1.17949,
+        "turn_ms_p50": 2126.298,
+        "turn_ms_p95": 3320.3315,
+        "session_ms_p50": 2305.9035,
+        "session_ms_p95": 4662.0933,
+        "model_calls": 116,
+        "input_tokens": 33495,
+        "output_tokens": 4105,
+        "model_cost_rub": 4.1705,
+        "model_cost_per_solved_rub": 0.05347,
+        "clarification": {
+          "turns_with_planner_suggestion": 29,
+          "questions_matching_planner_field": 1,
+          "paired_replies": 6,
+          "before_hit3": 5,
+          "after_hit3": 5,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": 0,
+          "examples": [
+            {
+              "id": "E16",
+              "question": "Какой жанр вам ближе?",
+              "planner_requested": null,
+              "reply": "Больше деталей не помню.",
+              "before_rank": 0,
+              "after_rank": 0
+            },
+            {
+              "id": "H06",
+              "question": "Какой жанр вам ближе?",
+              "planner_requested": "genre",
+              "reply": "Больше деталей не помню.",
+              "before_rank": 1,
+              "after_rank": 1
+            },
+            {
+              "id": "H17",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 3,
+              "after_rank": 1
+            },
+            {
+              "id": "H21",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 1
+            },
+            {
+              "id": "H36",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 1,
+              "after_rank": 1
+            },
+            {
+              "id": "H37",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 2
+            }
+          ]
+        }
+      },
+      "bm25_matched_alice": {
+        "tasks": 100,
+        "solved": 89,
+        "success_rate": 0.89,
+        "success_wilson95": [
+          0.81369,
+          0.93746
+        ],
+        "first_turn_success": 87,
+        "first_turn_success_rate": 0.87,
+        "positive_cases": 100,
+        "hit1_count": 85,
+        "hit3_count": 89,
+        "hit1": 0.85,
+        "hit3": 0.89,
+        "mrr3": 0.86667,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 32,
+        "filter_checked_cards": 52,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 116,
+        "turns_per_case": 1.16,
+        "turns_per_solved_case": 1.16854,
+        "turn_ms_p50": 9.127,
+        "turn_ms_p95": 15.703,
+        "session_ms_p50": 9.579,
+        "session_ms_p95": 20.0473,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      }
+    },
+    "easy": {
+      "bm25": {
+        "tasks": 50,
+        "solved": 48,
+        "success_rate": 0.96,
+        "success_wilson95": [
+          0.8654,
+          0.98896
+        ],
+        "first_turn_success": 48,
+        "first_turn_success_rate": 0.96,
+        "positive_cases": 50,
+        "hit1_count": 47,
+        "hit3_count": 48,
+        "hit1": 0.94,
+        "hit3": 0.96,
+        "mrr3": 0.95,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 16,
+        "filter_checked_cards": 24,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 50,
+        "turns_per_case": 1,
+        "turns_per_solved_case": 1,
+        "turn_ms_p50": 7.826,
+        "turn_ms_p95": 10.1976,
+        "session_ms_p50": 7.826,
+        "session_ms_p95": 10.1976,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      },
+      "rules": {
+        "tasks": 50,
+        "solved": 48,
+        "success_rate": 0.96,
+        "success_wilson95": [
+          0.8654,
+          0.98896
+        ],
+        "first_turn_success": 48,
+        "first_turn_success_rate": 0.96,
+        "positive_cases": 50,
+        "hit1_count": 48,
+        "hit3_count": 48,
+        "hit1": 0.96,
+        "hit3": 0.96,
+        "mrr3": 0.96,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 16,
+        "filter_checked_cards": 18,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 1,
+        "asked_cases": 1,
+        "clarification_rate": 0.02,
+        "questions_per_case": 0.02,
+        "total_turns": 51,
+        "turns_per_case": 1.02,
+        "turns_per_solved_case": 1,
+        "turn_ms_p50": 7.915,
+        "turn_ms_p95": 11.538,
+        "session_ms_p50": 8.014,
+        "session_ms_p95": 12.36085,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 1,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": 0,
+          "examples": [
+            {
+              "id": "E16",
+              "question": "Какой жанр вам ближе?",
+              "planner_requested": null,
+              "reply": "Больше деталей не помню.",
+              "before_rank": 0,
+              "after_rank": 0
+            }
+          ]
+        }
+      },
+      "qwen": {
+        "tasks": 50,
+        "solved": 48,
+        "success_rate": 0.96,
+        "success_wilson95": [
+          0.8654,
+          0.98896
+        ],
+        "first_turn_success": 48,
+        "first_turn_success_rate": 0.96,
+        "positive_cases": 50,
+        "hit1_count": 48,
+        "hit3_count": 48,
+        "hit1": 0.96,
+        "hit3": 0.96,
+        "mrr3": 0.96,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 16,
+        "filter_checked_cards": 18,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 1,
+        "asked_cases": 1,
+        "clarification_rate": 0.02,
+        "questions_per_case": 0.02,
+        "total_turns": 51,
+        "turns_per_case": 1.02,
+        "turns_per_solved_case": 1,
+        "turn_ms_p50": 574.331,
+        "turn_ms_p95": 768.2225,
+        "session_ms_p50": 579.053,
+        "session_ms_p95": 794.83445,
+        "model_calls": 51,
+        "input_tokens": 10043,
+        "output_tokens": 51,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 1,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": 0,
+          "examples": [
+            {
+              "id": "E16",
+              "question": "Какой жанр вам ближе?",
+              "planner_requested": null,
+              "reply": "Больше деталей не помню.",
+              "before_rank": 0,
+              "after_rank": 0
+            }
+          ]
+        }
+      },
+      "bm25_matched": {
+        "tasks": 50,
+        "solved": 48,
+        "success_rate": 0.96,
+        "success_wilson95": [
+          0.8654,
+          0.98896
+        ],
+        "first_turn_success": 48,
+        "first_turn_success_rate": 0.96,
+        "positive_cases": 50,
+        "hit1_count": 47,
+        "hit3_count": 48,
+        "hit1": 0.94,
+        "hit3": 0.96,
+        "mrr3": 0.95,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 15,
+        "filter_checked_cards": 21,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 51,
+        "turns_per_case": 1.02,
+        "turns_per_solved_case": 1,
+        "turn_ms_p50": 7.958,
+        "turn_ms_p95": 10.461,
+        "session_ms_p50": 7.96,
+        "session_ms_p95": 11.10295,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      },
+      "course": {
+        "tasks": 50,
+        "solved": 49,
+        "success_rate": 0.98,
+        "success_wilson95": [
+          0.89505,
+          0.99646
+        ],
+        "first_turn_success": 49,
+        "first_turn_success_rate": 0.98,
+        "positive_cases": 50,
+        "hit1_count": 46,
+        "hit3_count": 49,
+        "hit1": 0.92,
+        "hit3": 0.98,
+        "mrr3": 0.95,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 16,
+        "filter_checked_cards": 20,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 50,
+        "turns_per_case": 1,
+        "turns_per_solved_case": 1,
+        "turn_ms_p50": 0.0155,
+        "turn_ms_p95": 0.0602,
+        "session_ms_p50": 0.0155,
+        "session_ms_p95": 0.0602,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      },
+      "alice": {
+        "tasks": 50,
+        "solved": 48,
+        "success_rate": 0.96,
+        "success_wilson95": [
+          0.8654,
+          0.98896
+        ],
+        "first_turn_success": 48,
+        "first_turn_success_rate": 0.96,
+        "positive_cases": 50,
+        "hit1_count": 48,
+        "hit3_count": 48,
+        "hit1": 0.96,
+        "hit3": 0.96,
+        "mrr3": 0.96,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 16,
+        "filter_checked_cards": 18,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 1,
+        "asked_cases": 1,
+        "clarification_rate": 0.02,
+        "questions_per_case": 0.02,
+        "total_turns": 51,
+        "turns_per_case": 1.02,
+        "turns_per_solved_case": 1,
+        "turn_ms_p50": 2148.37,
+        "turn_ms_p95": 3228.317,
+        "session_ms_p50": 2151.1635,
+        "session_ms_p95": 3337.5665,
+        "model_calls": 51,
+        "input_tokens": 14688,
+        "output_tokens": 1820,
+        "model_cost_rub": 1.8328,
+        "model_cost_per_solved_rub": 0.03818,
+        "clarification": {
+          "turns_with_planner_suggestion": 8,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 1,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": 0,
+          "examples": [
+            {
+              "id": "E16",
+              "question": "Какой жанр вам ближе?",
+              "planner_requested": null,
+              "reply": "Больше деталей не помню.",
+              "before_rank": 0,
+              "after_rank": 0
+            }
+          ]
+        }
+      },
+      "bm25_matched_alice": {
+        "tasks": 50,
+        "solved": 48,
+        "success_rate": 0.96,
+        "success_wilson95": [
+          0.8654,
+          0.98896
+        ],
+        "first_turn_success": 48,
+        "first_turn_success_rate": 0.96,
+        "positive_cases": 50,
+        "hit1_count": 47,
+        "hit3_count": 48,
+        "hit1": 0.94,
+        "hit3": 0.96,
+        "mrr3": 0.95,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 15,
+        "filter_checked_cards": 21,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 51,
+        "turns_per_case": 1.02,
+        "turns_per_solved_case": 1,
+        "turn_ms_p50": 9.284,
+        "turn_ms_p95": 15.3025,
+        "session_ms_p50": 9.3495,
+        "session_ms_p95": 16.3464,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      }
+    },
+    "hard": {
+      "bm25": {
+        "tasks": 50,
+        "solved": 41,
+        "success_rate": 0.82,
+        "success_wilson95": [
+          0.69204,
+          0.9023
+        ],
+        "first_turn_success": 39,
+        "first_turn_success_rate": 0.78,
+        "positive_cases": 50,
+        "hit1_count": 36,
+        "hit3_count": 41,
+        "hit1": 0.72,
+        "hit3": 0.82,
+        "mrr3": 0.76,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 17,
+        "filter_checked_cards": 31,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 60,
+        "turns_per_case": 1.2,
+        "turns_per_solved_case": 1.2439,
+        "turn_ms_p50": 7.794,
+        "turn_ms_p95": 10.5886,
+        "session_ms_p50": 8.2345,
+        "session_ms_p95": 16.7279,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      },
+      "rules": {
+        "tasks": 50,
+        "solved": 30,
+        "success_rate": 0.6,
+        "success_wilson95": [
+          0.46181,
+          0.72392
+        ],
+        "first_turn_success": 26,
+        "first_turn_success_rate": 0.52,
+        "positive_cases": 50,
+        "hit1_count": 30,
+        "hit3_count": 30,
+        "hit1": 0.6,
+        "hit3": 0.6,
+        "mrr3": 0.6,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 15,
+        "filter_checked_cards": 25,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 4,
+        "asked_cases": 4,
+        "clarification_rate": 0.08,
+        "questions_per_case": 0.08,
+        "total_turns": 64,
+        "turns_per_case": 1.28,
+        "turns_per_solved_case": 1.43333,
+        "turn_ms_p50": 7.789,
+        "turn_ms_p95": 10.39605,
+        "session_ms_p50": 8.5545,
+        "session_ms_p95": 17.6123,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 4,
+          "before_hit3": 4,
+          "after_hit3": 4,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": 0,
+          "examples": [
+            {
+              "id": "H17",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 3,
+              "after_rank": 1
+            },
+            {
+              "id": "H21",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 1
+            },
+            {
+              "id": "H36",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 1,
+              "after_rank": 1
+            },
+            {
+              "id": "H37",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 2
+            }
+          ]
+        }
+      },
+      "qwen": {
+        "tasks": 50,
+        "solved": 29,
+        "success_rate": 0.58,
+        "success_wilson95": [
+          0.44233,
+          0.70625
+        ],
+        "first_turn_success": 25,
+        "first_turn_success_rate": 0.5,
+        "positive_cases": 50,
+        "hit1_count": 29,
+        "hit3_count": 29,
+        "hit1": 0.58,
+        "hit3": 0.58,
+        "mrr3": 0.58,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 15,
+        "filter_checked_cards": 25,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 4,
+        "asked_cases": 4,
+        "clarification_rate": 0.08,
+        "questions_per_case": 0.08,
+        "total_turns": 64,
+        "turns_per_case": 1.28,
+        "turns_per_solved_case": 1.44828,
+        "turn_ms_p50": 594.2545,
+        "turn_ms_p95": 774.98905,
+        "session_ms_p50": 644.2345,
+        "session_ms_p95": 1442.9467,
+        "model_calls": 64,
+        "input_tokens": 12821,
+        "output_tokens": 64,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 8,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 4,
+          "before_hit3": 4,
+          "after_hit3": 4,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": 0,
+          "examples": [
+            {
+              "id": "H17",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 3,
+              "after_rank": 1
+            },
+            {
+              "id": "H21",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 1
+            },
+            {
+              "id": "H36",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 1,
+              "after_rank": 1
+            },
+            {
+              "id": "H37",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 2
+            }
+          ]
+        }
+      },
+      "bm25_matched": {
+        "tasks": 50,
+        "solved": 41,
+        "success_rate": 0.82,
+        "success_wilson95": [
+          0.69204,
+          0.9023
+        ],
+        "first_turn_success": 39,
+        "first_turn_success_rate": 0.78,
+        "positive_cases": 50,
+        "hit1_count": 38,
+        "hit3_count": 41,
+        "hit1": 0.76,
+        "hit3": 0.82,
+        "mrr3": 0.78333,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 17,
+        "filter_checked_cards": 31,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 64,
+        "turns_per_case": 1.28,
+        "turns_per_solved_case": 1.34146,
+        "turn_ms_p50": 7.5545,
+        "turn_ms_p95": 9.7502,
+        "session_ms_p50": 8.3555,
+        "session_ms_p95": 17.52475,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      },
+      "course": {
+        "tasks": 50,
+        "solved": 32,
+        "success_rate": 0.64,
+        "success_wilson95": [
+          0.50141,
+          0.75861
+        ],
+        "first_turn_success": 30,
+        "first_turn_success_rate": 0.6,
+        "positive_cases": 50,
+        "hit1_count": 26,
+        "hit3_count": 32,
+        "hit1": 0.52,
+        "hit3": 0.64,
+        "mrr3": 0.57333,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 14,
+        "filter_checked_cards": 25,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 60,
+        "turns_per_case": 1.2,
+        "turns_per_solved_case": 1.1875,
+        "turn_ms_p50": 0.0215,
+        "turn_ms_p95": 0.15625,
+        "session_ms_p50": 0.023,
+        "session_ms_p95": 0.1674,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      },
+      "alice": {
+        "tasks": 50,
+        "solved": 30,
+        "success_rate": 0.6,
+        "success_wilson95": [
+          0.46181,
+          0.72392
+        ],
+        "first_turn_success": 25,
+        "first_turn_success_rate": 0.5,
+        "positive_cases": 50,
+        "hit1_count": 30,
+        "hit3_count": 30,
+        "hit1": 0.6,
+        "hit3": 0.6,
+        "mrr3": 0.6,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 15,
+        "filter_checked_cards": 25,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 5,
+        "asked_cases": 5,
+        "clarification_rate": 0.1,
+        "questions_per_case": 0.1,
+        "total_turns": 65,
+        "turns_per_case": 1.3,
+        "turns_per_solved_case": 1.46667,
+        "turn_ms_p50": 2109.217,
+        "turn_ms_p95": 3428.8688,
+        "session_ms_p50": 2617.3175,
+        "session_ms_p95": 4936.4912,
+        "model_calls": 65,
+        "input_tokens": 18807,
+        "output_tokens": 2285,
+        "model_cost_rub": 2.3377,
+        "model_cost_per_solved_rub": 0.07792,
+        "clarification": {
+          "turns_with_planner_suggestion": 21,
+          "questions_matching_planner_field": 1,
+          "paired_replies": 5,
+          "before_hit3": 5,
+          "after_hit3": 5,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": 0,
+          "examples": [
+            {
+              "id": "H06",
+              "question": "Какой жанр вам ближе?",
+              "planner_requested": "genre",
+              "reply": "Больше деталей не помню.",
+              "before_rank": 1,
+              "after_rank": 1
+            },
+            {
+              "id": "H17",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 3,
+              "after_rank": 1
+            },
+            {
+              "id": "H21",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 1
+            },
+            {
+              "id": "H36",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 1,
+              "after_rank": 1
+            },
+            {
+              "id": "H37",
+              "question": "Вы ищете фильм или сериал?",
+              "planner_requested": null,
+              "reply": "Это был фильм.",
+              "before_rank": 2,
+              "after_rank": 2
+            }
+          ]
+        }
+      },
+      "bm25_matched_alice": {
+        "tasks": 50,
+        "solved": 41,
+        "success_rate": 0.82,
+        "success_wilson95": [
+          0.69204,
+          0.9023
+        ],
+        "first_turn_success": 39,
+        "first_turn_success_rate": 0.78,
+        "positive_cases": 50,
+        "hit1_count": 38,
+        "hit3_count": 41,
+        "hit1": 0.76,
+        "hit3": 0.82,
+        "mrr3": 0.78333,
+        "negative_cases": 0,
+        "correct_empty": 0,
+        "error_cases": 0,
+        "error_rate": 0,
+        "filter_checked_cases": 17,
+        "filter_checked_cards": 31,
+        "filter_violations": 0,
+        "filter_card_accuracy": 1,
+        "filter_all_cards_ok_rate": 1,
+        "questions": 0,
+        "asked_cases": 0,
+        "clarification_rate": 0,
+        "questions_per_case": 0,
+        "total_turns": 65,
+        "turns_per_case": 1.3,
+        "turns_per_solved_case": 1.36585,
+        "turn_ms_p50": 8.909,
+        "turn_ms_p95": 15.3592,
+        "session_ms_p50": 10.026,
+        "session_ms_p95": 26.04705,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model_cost_rub": 0,
+        "model_cost_per_solved_rub": 0,
+        "clarification": {
+          "turns_with_planner_suggestion": 0,
+          "questions_matching_planner_field": 0,
+          "paired_replies": 0,
+          "before_hit3": 0,
+          "after_hit3": 0,
+          "gains": 0,
+          "losses": 0,
+          "change_pp": null,
+          "examples": []
+        }
+      }
+    }
+  },
+  "paired": {
+    "all": {
+      "bm25_vs_rules": {
+        "n": 100,
+        "gained": [],
+        "lost": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "both_solved": 78,
+        "neither_solved": 11,
+        "difference_pp": -11,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "bm25_vs_qwen": {
+        "n": 100,
+        "gained": [],
+        "lost": [
+          "H14",
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "both_solved": 77,
+        "neither_solved": 11,
+        "difference_pp": -12,
+        "mcnemar_exact_two_sided_p": 0.00048828125
+      },
+      "rules_vs_qwen": {
+        "n": 100,
+        "gained": [],
+        "lost": [
+          "H14"
+        ],
+        "both_solved": 77,
+        "neither_solved": 22,
+        "difference_pp": -1,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_vs_bm25_matched": {
+        "n": 100,
+        "gained": [],
+        "lost": [],
+        "both_solved": 89,
+        "neither_solved": 11,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "rules_vs_bm25_matched": {
+        "n": 100,
+        "gained": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 78,
+        "neither_solved": 11,
+        "difference_pp": 11,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "qwen_vs_bm25_matched": {
+        "n": 100,
+        "gained": [
+          "H14",
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 77,
+        "neither_solved": 11,
+        "difference_pp": 12,
+        "mcnemar_exact_two_sided_p": 0.00048828125
+      },
+      "bm25_vs_course": {
+        "n": 100,
+        "gained": [
+          "E28"
+        ],
+        "lost": [
+          "H06",
+          "H17",
+          "H19",
+          "H21",
+          "H31",
+          "H32",
+          "H33",
+          "H40",
+          "H45"
+        ],
+        "both_solved": 80,
+        "neither_solved": 10,
+        "difference_pp": -8,
+        "mcnemar_exact_two_sided_p": 0.021484375
+      },
+      "rules_vs_course": {
+        "n": 100,
+        "gained": [
+          "E28",
+          "H18",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H43"
+        ],
+        "lost": [
+          "H06",
+          "H17",
+          "H21",
+          "H31",
+          "H32",
+          "H40",
+          "H45"
+        ],
+        "both_solved": 71,
+        "neither_solved": 12,
+        "difference_pp": 3,
+        "mcnemar_exact_two_sided_p": 0.629058837890625
+      },
+      "qwen_vs_course": {
+        "n": 100,
+        "gained": [
+          "E28",
+          "H14",
+          "H18",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H43"
+        ],
+        "lost": [
+          "H06",
+          "H17",
+          "H21",
+          "H31",
+          "H32",
+          "H40",
+          "H45"
+        ],
+        "both_solved": 70,
+        "neither_solved": 12,
+        "difference_pp": 4,
+        "mcnemar_exact_two_sided_p": 0.480682373046875
+      },
+      "bm25_matched_vs_course": {
+        "n": 100,
+        "gained": [
+          "E28"
+        ],
+        "lost": [
+          "H06",
+          "H17",
+          "H19",
+          "H21",
+          "H31",
+          "H32",
+          "H33",
+          "H40",
+          "H45"
+        ],
+        "both_solved": 80,
+        "neither_solved": 10,
+        "difference_pp": -8,
+        "mcnemar_exact_two_sided_p": 0.021484375
+      },
+      "bm25_vs_alice": {
+        "n": 100,
+        "gained": [],
+        "lost": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "both_solved": 78,
+        "neither_solved": 11,
+        "difference_pp": -11,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "rules_vs_alice": {
+        "n": 100,
+        "gained": [],
+        "lost": [],
+        "both_solved": 78,
+        "neither_solved": 22,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "qwen_vs_alice": {
+        "n": 100,
+        "gained": [
+          "H14"
+        ],
+        "lost": [],
+        "both_solved": 77,
+        "neither_solved": 22,
+        "difference_pp": 1,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_matched_vs_alice": {
+        "n": 100,
+        "gained": [],
+        "lost": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "both_solved": 78,
+        "neither_solved": 11,
+        "difference_pp": -11,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "course_vs_alice": {
+        "n": 100,
+        "gained": [
+          "H06",
+          "H17",
+          "H21",
+          "H31",
+          "H32",
+          "H40",
+          "H45"
+        ],
+        "lost": [
+          "E28",
+          "H18",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H43"
+        ],
+        "both_solved": 71,
+        "neither_solved": 12,
+        "difference_pp": -3,
+        "mcnemar_exact_two_sided_p": 0.629058837890625
+      },
+      "bm25_vs_bm25_matched_alice": {
+        "n": 100,
+        "gained": [],
+        "lost": [],
+        "both_solved": 89,
+        "neither_solved": 11,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "rules_vs_bm25_matched_alice": {
+        "n": 100,
+        "gained": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 78,
+        "neither_solved": 11,
+        "difference_pp": 11,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "qwen_vs_bm25_matched_alice": {
+        "n": 100,
+        "gained": [
+          "H14",
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 77,
+        "neither_solved": 11,
+        "difference_pp": 12,
+        "mcnemar_exact_two_sided_p": 0.00048828125
+      },
+      "bm25_matched_vs_bm25_matched_alice": {
+        "n": 100,
+        "gained": [],
+        "lost": [],
+        "both_solved": 89,
+        "neither_solved": 11,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "course_vs_bm25_matched_alice": {
+        "n": 100,
+        "gained": [
+          "H06",
+          "H17",
+          "H19",
+          "H21",
+          "H31",
+          "H32",
+          "H33",
+          "H40",
+          "H45"
+        ],
+        "lost": [
+          "E28"
+        ],
+        "both_solved": 80,
+        "neither_solved": 10,
+        "difference_pp": 8,
+        "mcnemar_exact_two_sided_p": 0.021484375
+      },
+      "alice_vs_bm25_matched_alice": {
+        "n": 100,
+        "gained": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 78,
+        "neither_solved": 11,
+        "difference_pp": 11,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      }
+    },
+    "easy": {
+      "bm25_vs_rules": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_vs_qwen": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "rules_vs_qwen": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_vs_bm25_matched": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "rules_vs_bm25_matched": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "qwen_vs_bm25_matched": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_vs_course": {
+        "n": 50,
+        "gained": [
+          "E28"
+        ],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 1,
+        "difference_pp": 2,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "rules_vs_course": {
+        "n": 50,
+        "gained": [
+          "E28"
+        ],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 1,
+        "difference_pp": 2,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "qwen_vs_course": {
+        "n": 50,
+        "gained": [
+          "E28"
+        ],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 1,
+        "difference_pp": 2,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_matched_vs_course": {
+        "n": 50,
+        "gained": [
+          "E28"
+        ],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 1,
+        "difference_pp": 2,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_vs_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "rules_vs_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "qwen_vs_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_matched_vs_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "course_vs_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [
+          "E28"
+        ],
+        "both_solved": 48,
+        "neither_solved": 1,
+        "difference_pp": -2,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "rules_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "qwen_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_matched_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "course_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [
+          "E28"
+        ],
+        "both_solved": 48,
+        "neither_solved": 1,
+        "difference_pp": -2,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "alice_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 48,
+        "neither_solved": 2,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      }
+    },
+    "hard": {
+      "bm25_vs_rules": {
+        "n": 50,
+        "gained": [],
+        "lost": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "both_solved": 30,
+        "neither_solved": 9,
+        "difference_pp": -22,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "bm25_vs_qwen": {
+        "n": 50,
+        "gained": [],
+        "lost": [
+          "H14",
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "both_solved": 29,
+        "neither_solved": 9,
+        "difference_pp": -24,
+        "mcnemar_exact_two_sided_p": 0.00048828125
+      },
+      "rules_vs_qwen": {
+        "n": 50,
+        "gained": [],
+        "lost": [
+          "H14"
+        ],
+        "both_solved": 29,
+        "neither_solved": 20,
+        "difference_pp": -2,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_vs_bm25_matched": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 41,
+        "neither_solved": 9,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "rules_vs_bm25_matched": {
+        "n": 50,
+        "gained": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 30,
+        "neither_solved": 9,
+        "difference_pp": 22,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "qwen_vs_bm25_matched": {
+        "n": 50,
+        "gained": [
+          "H14",
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 29,
+        "neither_solved": 9,
+        "difference_pp": 24,
+        "mcnemar_exact_two_sided_p": 0.00048828125
+      },
+      "bm25_vs_course": {
+        "n": 50,
+        "gained": [],
+        "lost": [
+          "H06",
+          "H17",
+          "H19",
+          "H21",
+          "H31",
+          "H32",
+          "H33",
+          "H40",
+          "H45"
+        ],
+        "both_solved": 32,
+        "neither_solved": 9,
+        "difference_pp": -18,
+        "mcnemar_exact_two_sided_p": 0.00390625
+      },
+      "rules_vs_course": {
+        "n": 50,
+        "gained": [
+          "H18",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H43"
+        ],
+        "lost": [
+          "H06",
+          "H17",
+          "H21",
+          "H31",
+          "H32",
+          "H40",
+          "H45"
+        ],
+        "both_solved": 23,
+        "neither_solved": 11,
+        "difference_pp": 4,
+        "mcnemar_exact_two_sided_p": 0.803619384765625
+      },
+      "qwen_vs_course": {
+        "n": 50,
+        "gained": [
+          "H14",
+          "H18",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H43"
+        ],
+        "lost": [
+          "H06",
+          "H17",
+          "H21",
+          "H31",
+          "H32",
+          "H40",
+          "H45"
+        ],
+        "both_solved": 22,
+        "neither_solved": 11,
+        "difference_pp": 6,
+        "mcnemar_exact_two_sided_p": 0.629058837890625
+      },
+      "bm25_matched_vs_course": {
+        "n": 50,
+        "gained": [],
+        "lost": [
+          "H06",
+          "H17",
+          "H19",
+          "H21",
+          "H31",
+          "H32",
+          "H33",
+          "H40",
+          "H45"
+        ],
+        "both_solved": 32,
+        "neither_solved": 9,
+        "difference_pp": -18,
+        "mcnemar_exact_two_sided_p": 0.00390625
+      },
+      "bm25_vs_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "both_solved": 30,
+        "neither_solved": 9,
+        "difference_pp": -22,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "rules_vs_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 30,
+        "neither_solved": 20,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "qwen_vs_alice": {
+        "n": 50,
+        "gained": [
+          "H14"
+        ],
+        "lost": [],
+        "both_solved": 29,
+        "neither_solved": 20,
+        "difference_pp": 2,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "bm25_matched_vs_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "both_solved": 30,
+        "neither_solved": 9,
+        "difference_pp": -22,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "course_vs_alice": {
+        "n": 50,
+        "gained": [
+          "H06",
+          "H17",
+          "H21",
+          "H31",
+          "H32",
+          "H40",
+          "H45"
+        ],
+        "lost": [
+          "H18",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H43"
+        ],
+        "both_solved": 23,
+        "neither_solved": 11,
+        "difference_pp": -4,
+        "mcnemar_exact_two_sided_p": 0.803619384765625
+      },
+      "bm25_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 41,
+        "neither_solved": 9,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "rules_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 30,
+        "neither_solved": 9,
+        "difference_pp": 22,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      },
+      "qwen_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [
+          "H14",
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 29,
+        "neither_solved": 9,
+        "difference_pp": 24,
+        "mcnemar_exact_two_sided_p": 0.00048828125
+      },
+      "bm25_matched_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [],
+        "lost": [],
+        "both_solved": 41,
+        "neither_solved": 9,
+        "difference_pp": 0,
+        "mcnemar_exact_two_sided_p": 1
+      },
+      "course_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [
+          "H06",
+          "H17",
+          "H19",
+          "H21",
+          "H31",
+          "H32",
+          "H33",
+          "H40",
+          "H45"
+        ],
+        "lost": [],
+        "both_solved": 32,
+        "neither_solved": 9,
+        "difference_pp": 18,
+        "mcnemar_exact_two_sided_p": 0.00390625
+      },
+      "alice_vs_bm25_matched_alice": {
+        "n": 50,
+        "gained": [
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H25",
+          "H27",
+          "H28",
+          "H29",
+          "H33",
+          "H43"
+        ],
+        "lost": [],
+        "both_solved": 30,
+        "neither_solved": 9,
+        "difference_pp": 22,
+        "mcnemar_exact_two_sided_p": 0.0009765625
+      }
+    }
+  },
+  "by_family": {
+    "title": {
+      "bm25": {
+        "cases": 15,
+        "solved": 15
+      },
+      "rules": {
+        "cases": 15,
+        "solved": 15
+      },
+      "qwen": {
+        "cases": 15,
+        "solved": 15
+      },
+      "bm25_matched": {
+        "cases": 15,
+        "solved": 15
+      },
+      "course": {
+        "cases": 15,
+        "solved": 15
+      },
+      "alice": {
+        "cases": 15,
+        "solved": 15
+      },
+      "bm25_matched_alice": {
+        "cases": 15,
+        "solved": 15
+      }
+    },
+    "title_with_filters": {
+      "bm25": {
+        "cases": 15,
+        "solved": 13
+      },
+      "rules": {
+        "cases": 15,
+        "solved": 13
+      },
+      "qwen": {
+        "cases": 15,
+        "solved": 13
+      },
+      "bm25_matched": {
+        "cases": 15,
+        "solved": 13
+      },
+      "course": {
+        "cases": 15,
+        "solved": 14
+      },
+      "alice": {
+        "cases": 15,
+        "solved": 13
+      },
+      "bm25_matched_alice": {
+        "cases": 15,
+        "solved": 13
+      }
+    },
+    "plot": {
+      "bm25": {
+        "cases": 20,
+        "solved": 20
+      },
+      "rules": {
+        "cases": 20,
+        "solved": 20
+      },
+      "qwen": {
+        "cases": 20,
+        "solved": 20
+      },
+      "bm25_matched": {
+        "cases": 20,
+        "solved": 20
+      },
+      "course": {
+        "cases": 20,
+        "solved": 20
+      },
+      "alice": {
+        "cases": 20,
+        "solved": 20
+      },
+      "bm25_matched_alice": {
+        "cases": 20,
+        "solved": 20
+      }
+    },
+    "partial_clue": {
+      "bm25": {
+        "cases": 15,
+        "solved": 9
+      },
+      "rules": {
+        "cases": 15,
+        "solved": 9
+      },
+      "qwen": {
+        "cases": 15,
+        "solved": 8
+      },
+      "bm25_matched": {
+        "cases": 15,
+        "solved": 9
+      },
+      "course": {
+        "cases": 15,
+        "solved": 8
+      },
+      "alice": {
+        "cases": 15,
+        "solved": 9
+      },
+      "bm25_matched_alice": {
+        "cases": 15,
+        "solved": 9
+      }
+    },
+    "ambiguous": {
+      "bm25": {
+        "cases": 15,
+        "solved": 13
+      },
+      "rules": {
+        "cases": 15,
+        "solved": 4
+      },
+      "qwen": {
+        "cases": 15,
+        "solved": 4
+      },
+      "bm25_matched": {
+        "cases": 15,
+        "solved": 13
+      },
+      "course": {
+        "cases": 15,
+        "solved": 10
+      },
+      "alice": {
+        "cases": 15,
+        "solved": 4
+      },
+      "bm25_matched_alice": {
+        "cases": 15,
+        "solved": 13
+      }
+    },
+    "fixed_dialogue": {
+      "bm25": {
+        "cases": 10,
+        "solved": 10
+      },
+      "rules": {
+        "cases": 10,
+        "solved": 9
+      },
+      "qwen": {
+        "cases": 10,
+        "solved": 9
+      },
+      "bm25_matched": {
+        "cases": 10,
+        "solved": 10
+      },
+      "course": {
+        "cases": 10,
+        "solved": 6
+      },
+      "alice": {
+        "cases": 10,
+        "solved": 9
+      },
+      "bm25_matched_alice": {
+        "cases": 10,
+        "solved": 10
+      }
+    },
+    "compound_filters": {
+      "bm25": {
+        "cases": 10,
+        "solved": 9
+      },
+      "rules": {
+        "cases": 10,
+        "solved": 8
+      },
+      "qwen": {
+        "cases": 10,
+        "solved": 8
+      },
+      "bm25_matched": {
+        "cases": 10,
+        "solved": 9
+      },
+      "course": {
+        "cases": 10,
+        "solved": 8
+      },
+      "alice": {
+        "cases": 10,
+        "solved": 8
+      },
+      "bm25_matched_alice": {
+        "cases": 10,
+        "solved": 9
+      }
+    }
+  }
+}

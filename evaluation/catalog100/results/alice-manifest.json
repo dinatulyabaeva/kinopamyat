@@ -1,0 +1,59 @@
+{
+  "started_utc": "2026-12-09T07:24:09.243Z",
+  "fixture": {
+    "data/catalog.json": "79ea9600062f9681ca2e6d8f7bf17c19e4ebc9473cdfc75bfbcdfca0a7bb16a3",
+    "data/wikidata-catalog.json": "829b66cdac08877a2bc854b4ebe8598f9029257dfe2f1d77fce99f2cab4052a7",
+    "data/watch-catalog.json": "c58868f0af282391541ede56faeb0b1efb0cfdf9c0b349c0534fa34d7e8054f4",
+    "data/watch-offers.json": "272df0f0353b23af9f4156abd27b952e5442e859490bf3a3f1a9429293990f64",
+    "evaluation/catalog100/cases.json": "573d4fdedbc9e5f0c501028c894bbe137b41f289c4e35da8aa756d6d083ae072"
+  },
+  "code": {
+    "site/router.mjs": "e5fe1ab4405a7483357a05dbb6bbaae08ac1ea599deafa6cc3c2bf113120eb03",
+    "evaluation/catalog100/run.mjs": "0f9781366d9ed1f073fbf4550aedc6a2c5c8efc8e7d3853b6d7371dc4f4a8070",
+    "evaluation/catalog100/metrics.mjs": "6d6fe946f0585b4c1209f28626df771244f8fd4bd57fee2294dd1c129db08d1c",
+    "evaluation/score.mjs": "38ba7661cd5c330f4ca393ac60bc12846200f4af7d520c277fb30c9e31239c97",
+    "model/browser-worker.mjs": "a379c1a2dfe38f1c7046b04cee16ea810fdc0c3ab33645c61a9352f52ed6e9d7",
+    "model/common.mjs": "fd3ac7d1aec7a353b48cb8d026317001e9f93d0ac3877247d96ba7564e8a8f8a",
+    "model/node.mjs": "46be6cdcb005798dea2922506a1c3a15bc4ec19c78b252ac8a0726b183bb3405",
+    "model/openrouter.mjs": "dc98d3c95a8708e31fbd95b81da7499137bb373f0982f2edb908d5d5ff90264a",
+    "model/planner.mjs": "7e7727938d8da635c7e7e6cbdeba1fad322666e8f7de76adc41afc3ad9422e59",
+    "model/server.mjs": "6ef0e08d651b6c3238f04fb9a38b4f0523744c48d60b9b94bb74720ec7dbddeb",
+    "model/yandex-node.mjs": "be2f41eca40e57e02ef1ea8a1d35e42061207d465dcf9d91105f0711dca522d4",
+    "model/yandex-transport.mjs": "7b1ddac2495f4a6d1022bbff59fd5830d5cfe843e82705dbdcb0c115a26cb05b",
+    "model/yandex.mjs": "16d10153ae1999109bfe8e1bb4858fbd56bb35b68a24ba7198d00e79874e41e5",
+    "backend/agent.mjs": "165cc16b07091eb17406e0627800a1f34cc1e6e6f71698e6863565c2f96e9608",
+    "backend/catalog.mjs": "615ab5765e9017526bac1a04ab04443d65d5dada6d7f7788d1c537797edcd5e9",
+    "backend/mcp.mjs": "f70a3e97ebab42bac96c277fe88d27812c866ab0a5232808badfae365a2f3f8c",
+    "backend/server.mjs": "c5814d00bec8715e154cf9e42e6eb181d334f28a045f32997f7a1445ca7ace32",
+    "backend/watch.mjs": "b2499c02f2922ae3058444789956c404ee7d6dce4816d5a3c49d2294e4331e86"
+  },
+  "health": {
+    "status": "ok",
+    "catalog": "unified-public-v1",
+    "cards": 1078,
+    "syntheticCards": 48,
+    "wikidataCards": 1000,
+    "watchCards": 30
+  },
+  "modes": [
+    "alice"
+  ],
+  "transport": "HTTP on loopback; production makeRouter, runTurn and MCP",
+  "prices": {
+    "input_per_million": 100,
+    "output_per_million": 200
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "qwen": null,
+  "alice": {
+    "id": "aliceai-llm-flash",
+    "attempt_budget": null,
+    "adapter_sha256": "055c1137455b2121d14eeafe50fb7dbea87cae0160132fbc7845806355ed7de2"
+  },
+  "finished_utc": "2026-12-09T07:28:33.187Z"
+}

@@ -16,8 +16,8 @@ function escapeText(text) {
 function signedInInstructions(id) {
   return `<h2>Ваш идентификатор на этом сайте</h2>
 <pre><code>${escapeText(id)}</code></pre>
-<p>Если вас пригласили проверить проект, передайте этот идентификатор владелице «Кинопамяти».</p>
-<h2>Если вы владелица сайта</h2>
+<p>Для подключения Алисы передайте этот идентификатор владельцу сайта.</p>
+<h2>Настройки владельца</h2>
 <ol>
 <li>В ChatGPT откройте <strong>Sites → Кинопамять → … → Settings</strong> и найдите переменные окружения.</li>
 <li>Сохраните идентификатор выше в <code>YANDEX_OWNER_USER_ID</code>. Добавьте <code>LLM_API_KEY</code> как <strong>Secret</strong> и вставьте секретную часть своего API-ключа Yandex AI Studio.</li>

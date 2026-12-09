@@ -1,0 +1,1962 @@
+[
+  {
+    "id": "E01",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Ищу «Трон»."
+    ],
+    "relevant_ids": [
+      "wd_Q626483"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Трон (1982)."
+  },
+  {
+    "id": "E02",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Найди «Я мечтаю о Джинни»."
+    ],
+    "relevant_ids": [
+      "wd_Q127337"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Я мечтаю о Джинни (1965)."
+  },
+  {
+    "id": "E03",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Помню название — «Шестое чувство»."
+    ],
+    "relevant_ids": [
+      "wd_Q183063"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Шестое чувство (1999)."
+  },
+  {
+    "id": "E04",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Ловушка для родителей"
+    ],
+    "relevant_ids": [
+      "wd_Q1217234"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Ловушка для родителей (1961)."
+  },
+  {
+    "id": "E05",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Есть в каталоге «Домой и в путь»?"
+    ],
+    "relevant_ids": [
+      "wd_Q1324189"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Домой и в путь (1988)."
+  },
+  {
+    "id": "E06",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Покажи карточку «Фантастическая четвёрка»."
+    ],
+    "relevant_ids": [
+      "wd_Q224130"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Фантастическая четвёрка (2005)."
+  },
+  {
+    "id": "E07",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Мне нужен «Квартира»."
+    ],
+    "relevant_ids": [
+      "wd_Q270510"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Квартира (1960)."
+  },
+  {
+    "id": "E08",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Помоги найти «Барнаби Джонс»."
+    ],
+    "relevant_ids": [
+      "wd_Q808420"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Барнаби Джонс (1973)."
+  },
+  {
+    "id": "E09",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "«Королева Катве» — так и называлось."
+    ],
+    "relevant_ids": [
+      "wd_Q20921603"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Королева Катве (2016)."
+  },
+  {
+    "id": "E10",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Фарго"
+    ],
+    "relevant_ids": [
+      "wd_Q222720"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Фарго (1996)."
+  },
+  {
+    "id": "E11",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Ищу по названию: «Закон Лос-Анджелеса»."
+    ],
+    "relevant_ids": [
+      "wd_Q1247212"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Закон Лос-Анджелеса (1986)."
+  },
+  {
+    "id": "E12",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Хочу найти «Скрытое»."
+    ],
+    "relevant_ids": [
+      "wd_Q383173"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Скрытое (2005)."
+  },
+  {
+    "id": "E13",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Называется «Миссия»."
+    ],
+    "relevant_ids": [
+      "wd_Q302490"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Миссия (1986)."
+  },
+  {
+    "id": "E14",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "«Новый Человек-паук»"
+    ],
+    "relevant_ids": [
+      "wd_Q229808"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Новый Человек-паук (2012)."
+  },
+  {
+    "id": "E15",
+    "difficulty": "easy",
+    "family": "title",
+    "turns": [
+      "Найди по названию «Закон и порядок»."
+    ],
+    "relevant_ids": [
+      "wd_Q321423"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Закон и порядок (1990)."
+  },
+  {
+    "id": "E16",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Ищу сериал «Герои» 2006 года."
+    ],
+    "relevant_ids": [
+      "wd_Q83401"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 2006,
+      "yearMax": 2006
+    },
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Герои (2006)."
+  },
+  {
+    "id": "E17",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Нужен фильм «Тайна в его глазах», год выхода — 2009."
+    ],
+    "relevant_ids": [
+      "wd_Q748851"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 2009,
+      "yearMax": 2009
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Тайна в его глазах (2009)."
+  },
+  {
+    "id": "E18",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Сумерки, 2008 год. Это фильм."
+    ],
+    "relevant_ids": [
+      "wd_Q160071"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 2008,
+      "yearMax": 2008
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Сумерки (2008)."
+  },
+  {
+    "id": "E19",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Сериал «Жители Ист-Энда» за 1985 год."
+    ],
+    "relevant_ids": [
+      "wd_Q607514"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 1985,
+      "yearMax": 1985
+    },
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Жители Ист-Энда (1985)."
+  },
+  {
+    "id": "E20",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "У вас есть сериал «Мыслить как преступник» 2005 года?"
+    ],
+    "relevant_ids": [
+      "wd_Q202141"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 2005,
+      "yearMax": 2005
+    },
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Мыслить как преступник (2005)."
+  },
+  {
+    "id": "E21",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Ищу сериал «Кто здесь босс?» 1984 года."
+    ],
+    "relevant_ids": [
+      "wd_Q1623411"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 1984,
+      "yearMax": 1984
+    },
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Кто здесь босс? (1984)."
+  },
+  {
+    "id": "E22",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Нужен фильм «Губка Боб Квадратные Штаны», год выхода — 2004."
+    ],
+    "relevant_ids": [
+      "wd_Q579928"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 2004,
+      "yearMax": 2004
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Губка Боб Квадратные Штаны (2004)."
+  },
+  {
+    "id": "E23",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Охота за «Красным октябрём», 1990 год. Это фильм."
+    ],
+    "relevant_ids": [
+      "wd_Q507994"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 1990,
+      "yearMax": 1990
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Охота за «Красным октябрём» (1990)."
+  },
+  {
+    "id": "E24",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Фильм «Фантастика» за 1980 год."
+    ],
+    "relevant_ids": [
+      "wd_Q3066593"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 1980,
+      "yearMax": 1980
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Фантастика (1980)."
+  },
+  {
+    "id": "E25",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "У вас есть фильм «Золотой компас» 2007 года?"
+    ],
+    "relevant_ids": [
+      "wd_Q637021"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 2007,
+      "yearMax": 2007
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Золотой компас (2007)."
+  },
+  {
+    "id": "E26",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Ищу фильм «Терминатор: Генезис» 2015 года."
+    ],
+    "relevant_ids": [
+      "wd_Q15140437"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 2015,
+      "yearMax": 2015
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Терминатор: Генезис (2015)."
+  },
+  {
+    "id": "E27",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Нужен сериал «Без ума от тебя», год выхода — 1992."
+    ],
+    "relevant_ids": [
+      "wd_Q752365"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 1992,
+      "yearMax": 1992
+    },
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Без ума от тебя (1992)."
+  },
+  {
+    "id": "E28",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Один дома, 1990 год. Это фильм."
+    ],
+    "relevant_ids": [
+      "wd_Q105031"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 1990,
+      "yearMax": 1990
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Один дома (1990)."
+  },
+  {
+    "id": "E29",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "Фильм «Всё о Еве» за 1950 год."
+    ],
+    "relevant_ids": [
+      "wd_Q200299"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 1950,
+      "yearMax": 1950
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Всё о Еве (1950)."
+  },
+  {
+    "id": "E30",
+    "difficulty": "easy",
+    "family": "title_with_filters",
+    "turns": [
+      "У вас есть фильм «Как был завоёван Запад» 1962 года?"
+    ],
+    "relevant_ids": [
+      "wd_Q162518"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 1962,
+      "yearMax": 1962
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Как был завоёван Запад (1962)."
+  },
+  {
+    "id": "E31",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Турист отправился в круиз, а вернулся с чужими бриллиантами под гипсом. Что это за комедия?"
+    ],
+    "relevant_ids": [
+      "w01"
+    ],
+    "mandatory": {
+      "genres": [
+        "комедия"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Бриллиантовая рука (1968)."
+  },
+  {
+    "id": "E32",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Шурик открыл проход из квартиры к Ивану Грозному. Управдом Бунша попал во дворец. Как называется?"
+    ],
+    "relevant_ids": [
+      "w02"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Иван Васильевич меняет профессию (1973)."
+  },
+  {
+    "id": "E33",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Деточкин угоняет автомобили, чтобы отдать выручку детским домам. Ищу это кино."
+    ],
+    "relevant_ids": [
+      "w03"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Берегись автомобиля (1966)."
+  },
+  {
+    "id": "E34",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Девушка Синтел выхаживает маленького дракона, потом отправляется искать своего дракончика."
+    ],
+    "relevant_ids": [
+      "w04"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Sintel (2010)."
+  },
+  {
+    "id": "E35",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Ян Артюс-Бертран снял с воздуха землю: в кадре и пейзажи, и то, как человек их меняет. Как называется картина?"
+    ],
+    "relevant_ids": [
+      "w05"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Дом (2009)."
+  },
+  {
+    "id": "E36",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Ищу историю нескольких поколений Савельевых: семья переживает революцию и три войны."
+    ],
+    "relevant_ids": [
+      "w06"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Вечный зов (1973)."
+  },
+  {
+    "id": "E37",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Новосельцев ради повышения по совету приятеля ухаживает за начальницей, а потом влюбляется по-настоящему."
+    ],
+    "relevant_ids": [
+      "w08"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Служебный роман (1977)."
+  },
+  {
+    "id": "E38",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Три московские подруги начинали в общежитии в пятидесятые. Их жизнь меняется, но они продолжают дружить."
+    ],
+    "relevant_ids": [
+      "w10"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Москва слезам не верит (1979)."
+  },
+  {
+    "id": "E39",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Тося устраивается поварихой в посёлке лесорубов, а Илья заключает спор, что она в него влюбится."
+    ],
+    "relevant_ids": [
+      "w11"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Девчата (1961)."
+  },
+  {
+    "id": "E40",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Трошкин заведует детсадом. Он удивительно похож на похитителя шлема, и милиция поручает ему сыграть преступника."
+    ],
+    "relevant_ids": [
+      "w12"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Джентльмены удачи (1971)."
+  },
+  {
+    "id": "E41",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Крис Кельвин прилетает на станцию, где встречает свою умершую жену. Помогите вспомнить название."
+    ],
+    "relevant_ids": [
+      "w13"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Солярис (1972)."
+  },
+  {
+    "id": "E42",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Писатель и Профессор идут через Зону с проводником. Ищут место, исполняющее желания."
+    ],
+    "relevant_ids": [
+      "w15"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Сталкер (1979)."
+  },
+  {
+    "id": "E43",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Аня Морозова создаёт подпольную группу в оккупированной Сеще, чтобы узнать о немецком военном объекте."
+    ],
+    "relevant_ids": [
+      "w16"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Вызываем огонь на себя (1963)."
+  },
+  {
+    "id": "E44",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Наш разведчик Александр Белов служит в Германии. Там его знают как Иоганна Вайса."
+    ],
+    "relevant_ids": [
+      "w17"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Щит и меч (1967)."
+  },
+  {
+    "id": "E45",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Старик пробирается на фабрику батарей из-за нехватки энергии. На выходе его останавливает робот-охранник."
+    ],
+    "relevant_ids": [
+      "w21"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Charge (2022)."
+  },
+  {
+    "id": "E46",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "В лесном походе подросткам попадаются существа, похожие на грибы, и встреча становится опасной."
+    ],
+    "relevant_ids": [
+      "w22"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Sprite Fright (2021)."
+  },
+  {
+    "id": "E47",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Огромный добродушный кролик против троих грызунов-задир. Что за короткая история?"
+    ],
+    "relevant_ids": [
+      "w25"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Big Buck Bunny (2008)."
+  },
+  {
+    "id": "E48",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Лама Коро и пингвин Оти в зимней Патагонии делят одну ягоду. Как называется?"
+    ],
+    "relevant_ids": [
+      "w30"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Caminandes: Llamigos (2016)."
+  },
+  {
+    "id": "E49",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Документальная лента об Эдварде Сноудене и о том, как он раскрыл массовую слежку."
+    ],
+    "relevant_ids": [
+      "wd_Q18218448"
+    ],
+    "mandatory": {
+      "genres": [
+        "документальный"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Гражданин четыре (2014)."
+  },
+  {
+    "id": "E50",
+    "difficulty": "easy",
+    "family": "plot",
+    "turns": [
+      "Ищу картину Финчера о том, как создавали Facebook. Название забыл."
+    ],
+    "relevant_ids": [
+      "wd_Q185888"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Социальная сеть (2010)."
+  },
+  {
+    "id": "H01",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Это набор коротких японских мультфильмов. Разные истории происходят в одной научно-фантастической вселенной."
+    ],
+    "relevant_ids": [
+      "wd_Q335340"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Сборник аниме-OVA с общим миром."
+  },
+  {
+    "id": "H02",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "В старой американской комедии играли Эва Габор и, кажется, Эдди. Как она называлась?"
+    ],
+    "relevant_ids": [
+      "wd_Q3230693"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Эва Габор и Эдди Альберт в составе сериала."
+  },
+  {
+    "id": "H03",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Забыла название реалити, шло по History. Вроде начали ещё в конце нулевых, там что-то закладывали."
+    ],
+    "relevant_ids": [
+      "wd_Q794145"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Реалити-шоу History о ломбарде, 2009."
+  },
+  {
+    "id": "H04",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Боевик пришлось заканчивать уже после гибели его звезды. Помню мастера боевых искусств с фамилией Ли."
+    ],
+    "relevant_ids": [
+      "wd_Q854576"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Последний фильм Брюса Ли был доснят после его смерти."
+  },
+  {
+    "id": "H05",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Космос и явная насмешка над старыми фильмами Лукаса. Мне нужна именно та пародия."
+    ],
+    "relevant_ids": [
+      "wd_Q498442"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Пародия на классическую трилогию «Звёздные войны»."
+  },
+  {
+    "id": "H06",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Очень старое немое кино о будущем. Режиссёр немецкий, фамилия вроде Ланг."
+    ],
+    "relevant_ids": [
+      "wd_Q151599"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Немая фантастическая антиутопия Фрица Ланга."
+  },
+  {
+    "id": "H07",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Американская юридическая драма. Помню логотип USA Network и фамилию автора, что-то вроде Корш."
+    ],
+    "relevant_ids": [
+      "wd_Q370185"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Сериал Аарона Корша на канале USA Network."
+  },
+  {
+    "id": "H08",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "По субботам на американском ТВ вечером играли музыку и юмористические сценки. Кажется, это NBC."
+    ],
+    "relevant_ids": [
+      "wd_Q13979"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Вечерняя музыкально-юмористическая передача NBC."
+  },
+  {
+    "id": "H09",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Шпионская комедия, как будто из старой бондианы, хотя снята гораздо позднее. Там герой с английским именем Остин."
+    ],
+    "relevant_ids": [
+      "wd_Q487978"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Комедийная пародия на шпионские триллеры о Джеймсе Бонде."
+  },
+  {
+    "id": "H10",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Помню старое немое кино про вампира. Фамилия режиссёра звучала как Мурнау."
+    ],
+    "relevant_ids": [
+      "wd_Q151895"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Немая картина Мурнау о вампире."
+  },
+  {
+    "id": "H11",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Японский боевик по роману. Имя писателя звучало как Таками, а фамилия постановщика на Ф."
+    ],
+    "relevant_ids": [
+      "wd_Q864592"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Экранизация Косюна Таками режиссёра Киндзи Фукасаку."
+  },
+  {
+    "id": "H12",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Последняя картина российского режиссёра Германа. В основе была какая-то вещь братьев-фантастов."
+    ],
+    "relevant_ids": [
+      "wd_Q4204793"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Последний фильм Алексея Германа по Стругацким."
+  },
+  {
+    "id": "H13",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Маленький зверёк лишился жилья после какого-то бедствия. Помню лёд, космос и светящихся обитателей."
+    ],
+    "relevant_ids": [
+      "w20"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Космическая катастрофа разрушает ледяной дом зверька."
+  },
+  {
+    "id": "H14",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "Роботы и люди в одном европейском городе. Для спасения нужно заново разыграть эпизод, который давно случился."
+    ],
+    "relevant_ids": [
+      "w27"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "В Амстердаме воссоздают сцену из прошлого, чтобы спасти мир от роботов."
+  },
+  {
+    "id": "H15",
+    "difficulty": "hard",
+    "family": "partial_clue",
+    "turns": [
+      "На пустынном острове животному предложили попробовать другую судьбу. Кто-то пришёл продавать, помню барана."
+    ],
+    "relevant_ids": [
+      "w28"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Странствующий продавец предлагает барану Франку другую жизнь."
+  },
+  {
+    "id": "H16",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "У названия было первое слово про агентов, а дальше какие-то буквы через точки."
+    ],
+    "relevant_ids": [
+      "wd_Q537911"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал.",
+      "genre": "По жанру — фантастика."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Агенты «Щ.И.Т.».",
+    "plausible_first_ids": [
+      "wd_Q537911",
+      "wd_Q14488725"
+    ]
+  },
+  {
+    "id": "H17",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "В названии точно был Лос-Анджелес, перед городом ещё какое-то слово."
+    ],
+    "relevant_ids": [
+      "wd_Q339876"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм.",
+      "genre": "По жанру — криминал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Секреты Лос-Анджелеса.",
+    "plausible_first_ids": [
+      "wd_Q339876",
+      "wd_Q1247212"
+    ]
+  },
+  {
+    "id": "H18",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "Помню слово про блюз на обложке. Остальное стёрлось."
+    ],
+    "relevant_ids": [
+      "wd_Q1247241"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал.",
+      "genre": "По жанру — полицейская драма."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Блюз Хилл-стрит.",
+    "plausible_first_ids": [
+      "wd_Q1247241",
+      "wd_Q1754478"
+    ]
+  },
+  {
+    "id": "H19",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "Название звучало как древний город, кажется, что-то про Вавилон."
+    ],
+    "relevant_ids": [
+      "wd_Q210146"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал.",
+      "genre": "По жанру — фантастика."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Вавилон-5.",
+    "plausible_first_ids": [
+      "wd_Q210146",
+      "wd_Q191074"
+    ]
+  },
+  {
+    "id": "H20",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "Про звёздные врата, которые я видел в девяностые. Как называлась эта версия?"
+    ],
+    "relevant_ids": [
+      "wd_Q187462"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал.",
+      "genre": "По жанру — фантастика."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Звёздные врата: SG-1.",
+    "plausible_first_ids": [
+      "wd_Q187462",
+      "wd_Q105801"
+    ]
+  },
+  {
+    "id": "H21",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "В названии обращались к друзьям, короткое такое название."
+    ],
+    "relevant_ids": [
+      "wd_Q842306"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм.",
+      "genre": "По жанру — мюзикл."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Привет, друзья!.",
+    "plausible_first_ids": [
+      "wd_Q842306",
+      "wd_Q79784"
+    ]
+  },
+  {
+    "id": "H22",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "Нью-Йорк и криминальная история. Город был прямо в названии."
+    ],
+    "relevant_ids": [
+      "wd_Q154581"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм.",
+      "genre": "По жанру — криминал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Банды Нью-Йорка.",
+    "plausible_first_ids": [
+      "wd_Q154581",
+      "wd_Q609274"
+    ]
+  },
+  {
+    "id": "H23",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "В заголовке было женское имя Люси. Других слов сначала не вспомню."
+    ],
+    "relevant_ids": [
+      "wd_Q181943"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал.",
+      "genre": "По жанру — комедия."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Я люблю Люси.",
+    "plausible_first_ids": [
+      "wd_Q181943",
+      "wd_Q15624215"
+    ]
+  },
+  {
+    "id": "H24",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "Те самые секретные материалы, из девяностых. Какую часть я тогда видел?"
+    ],
+    "relevant_ids": [
+      "wd_Q1129381"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм.",
+      "genre": "По жанру — фантастика."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Секретные материалы: Борьба за будущее.",
+    "plausible_first_ids": [
+      "wd_Q1129381",
+      "wd_Q2744"
+    ]
+  },
+  {
+    "id": "H25",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "Про Твин Пикс, снимали в начале девяностых. Ищу ту самую историю."
+    ],
+    "relevant_ids": [
+      "wd_Q1140578"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм.",
+      "genre": "По жанру — драма."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Твин Пикс: Сквозь огонь.",
+    "plausible_first_ids": [
+      "wd_Q1140578",
+      "wd_Q2085"
+    ]
+  },
+  {
+    "id": "H26",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "Что-то про побег из тюрьмы. В названии точно было слово про побег."
+    ],
+    "relevant_ids": [
+      "wd_Q80044"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал.",
+      "genre": "По жанру — криминал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Побег.",
+    "plausible_first_ids": [
+      "wd_Q80044",
+      "wd_Q496316",
+      "wd_Q172241"
+    ]
+  },
+  {
+    "id": "H27",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "Вспоминаю название со словом «список». Какой именно список — вылетело из головы."
+    ],
+    "relevant_ids": [
+      "wd_Q13148212"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал.",
+      "genre": "По жанру — криминал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Чёрный список.",
+    "plausible_first_ids": [
+      "wd_Q13148212",
+      "wd_Q483941"
+    ]
+  },
+  {
+    "id": "H28",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "История из Чикаго, название тоже с этим городом."
+    ],
+    "relevant_ids": [
+      "wd_Q189889"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм.",
+      "genre": "По жанру — мюзикл."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Чикаго.",
+    "plausible_first_ids": [
+      "wd_Q189889",
+      "wd_Q1187416",
+      "wd_Q13218686"
+    ]
+  },
+  {
+    "id": "H29",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "Смешное про семейку, в названии семья называлась именно так, «семейка»."
+    ],
+    "relevant_ids": [
+      "wd_Q1210947"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм.",
+      "genre": "По жанру — ужасы."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Семейка Аддамс.",
+    "plausible_first_ids": [
+      "wd_Q1210947",
+      "wd_Q16756"
+    ]
+  },
+  {
+    "id": "H30",
+    "difficulty": "hard",
+    "family": "ambiguous",
+    "turns": [
+      "В названии целая фраза о маме, как будто это кто-то говорит от своего лица."
+    ],
+    "relevant_ids": [
+      "wd_Q147235"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был сериал.",
+      "genre": "По жанру — ситком."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "До ответа на вопрос в каталоге подходят несколько названий. Искомое произведение — Как я встретил вашу маму.",
+    "plausible_first_ids": [
+      "wd_Q147235",
+      "wd_Q2354576"
+    ]
+  },
+  {
+    "id": "H31",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Помню экранизацию «Дюны».",
+      "Мне нужна версия 2021 года."
+    ],
+    "relevant_ids": [
+      "wd_Q60834962"
+    ],
+    "mandatory": {
+      "yearMin": 2021,
+      "yearMax": 2021
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Год отличает фильмы 1984 и 2021."
+  },
+  {
+    "id": "H32",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Как звали фильм про Бэтмена? Несколько экранизаций попадаются.",
+      "Тот, что снял Мэтт Ривз в 2022 году."
+    ],
+    "relevant_ids": [
+      "wd_Q61117344"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 2022,
+      "yearMax": 2022
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Год и режиссёр отличают версии с одинаковым названием."
+  },
+  {
+    "id": "H33",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Ищу сериал про Доктора Кто.",
+      "Не первый запуск, а тот, который начался в 2005 году."
+    ],
+    "relevant_ids": [
+      "wd_Q39243484"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 2005,
+      "yearMax": 2005
+    },
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Из двух карточек «Доктор Кто» нужна версия 2005 года."
+  },
+  {
+    "id": "H34",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Хочу найти «Охотников за привидениями».",
+      "Вспомнила: версия 2016 года."
+    ],
+    "relevant_ids": [
+      "wd_Q20120108"
+    ],
+    "mandatory": {
+      "yearMin": 2016,
+      "yearMax": 2016
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Год отделяет ремейк от картины 1984 года."
+  },
+  {
+    "id": "H35",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Ищу одну часть «Пиратов Карибского моря».",
+      "Где в подзаголовке какие-то странные берега. Кажется, вышла в 2011 году."
+    ],
+    "relevant_ids": [
+      "wd_Q183555"
+    ],
+    "mandatory": {
+      "yearMin": 2011,
+      "yearMax": 2011
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Уточнены часть серии и год."
+  },
+  {
+    "id": "H36",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Это была одна из экранизаций про сумерки.",
+      "Первая половина «Рассвета», фильм 2011 года."
+    ],
+    "relevant_ids": [
+      "wd_Q60506"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 2011,
+      "yearMax": 2011
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Уточнены название части и год."
+  },
+  {
+    "id": "H37",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Подскажи, какую из историй про хоббита я вспоминаю.",
+      "Начало трилогии Джексона, в названии было путешествие."
+    ],
+    "relevant_ids": [
+      "wd_Q80379"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Реплика уточняет первую часть трилогии."
+  },
+  {
+    "id": "H38",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Ищу американский сериал про морскую полицию.",
+      "Тот, где расследования идут в Лос-Анджелесе."
+    ],
+    "relevant_ids": [
+      "wd_Q6084"
+    ],
+    "mandatory": {
+      "kind": "series"
+    },
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Местом действия различаются сериалы одной франшизы."
+  },
+  {
+    "id": "H39",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Что это был за сериал из вселенной Star Trek?",
+      "В названии было «Вояджер», я смотрела первый сезон 1995 года."
+    ],
+    "relevant_ids": [
+      "wd_Q156329"
+    ],
+    "mandatory": {
+      "kind": "series",
+      "yearMin": 1995,
+      "yearMax": 1995
+    },
+    "clarifications": {
+      "kind": "Это был сериал."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Уточнены название ответвления и год начала."
+  },
+  {
+    "id": "H40",
+    "difficulty": "hard",
+    "family": "fixed_dialogue",
+    "turns": [
+      "Названия у пиратов перепутались. Помню, что речь шла о Карибском море.",
+      "Это вторая картина, с сундуком в названии."
+    ],
+    "relevant_ids": [
+      "wd_Q161087"
+    ],
+    "mandatory": {},
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Второй фильм киносерии про сундук."
+  },
+  {
+    "id": "H41",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Ищу старую кинокомедию про Бэтмена до 1970 года. Мрачный триллер точно не подойдёт."
+    ],
+    "relevant_ids": [
+      "wd_Q810857"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMax": 1969,
+      "genres": [
+        "комедия"
+      ],
+      "excludeGenres": [
+        "триллер"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Бэтмен (1966)."
+  },
+  {
+    "id": "H42",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Нужна часть про Гарри Поттера после 2007 года, но до 2010. Это фэнтези, в заголовке вроде упоминался принц."
+    ],
+    "relevant_ids": [
+      "wd_Q161687"
+    ],
+    "mandatory": {
+      "yearMin": 2008,
+      "yearMax": 2009,
+      "genres": [
+        "фэнтези"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Гарри Поттер и Принц-полукровка (2009)."
+  },
+  {
+    "id": "H43",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Фантастика про возвращение в будущее, но с вестерном, вышла до 1995 года. Вспоминаю третью часть."
+    ],
+    "relevant_ids": [
+      "wd_Q230552"
+    ],
+    "mandatory": {
+      "yearMax": 1994,
+      "genres": [
+        "фантастика",
+        "вестерн"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Назад в будущее 3 (1990)."
+  },
+  {
+    "id": "H44",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Хочу найти фильм про железного супергероя из Marvel. Боевик до 2010 года, не комедия."
+    ],
+    "relevant_ids": [
+      "wd_Q192724"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMax": 2009,
+      "genres": [
+        "боевик"
+      ],
+      "excludeGenres": [
+        "комедия"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Железный человек (2008)."
+  },
+  {
+    "id": "H45",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Иствуд, обязательно вестерн после 1990 года, но до 2000. Не комедия. Название что-то про прощение."
+    ],
+    "relevant_ids": [
+      "wd_Q104137"
+    ],
+    "mandatory": {
+      "yearMin": 1991,
+      "yearMax": 1999,
+      "genres": [
+        "вестерн"
+      ],
+      "excludeGenres": [
+        "комедия"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Непрощённый (1992)."
+  },
+  {
+    "id": "H46",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Детектив по Агате Кристи, в названии поезд. Нужен фильм после 2010 года, без фантастики."
+    ],
+    "relevant_ids": [
+      "wd_Q27689100"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMin": 2011,
+      "genres": [
+        "детектив"
+      ],
+      "excludeGenres": [
+        "фантастика"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Убийство в Восточном экспрессе (2017)."
+  },
+  {
+    "id": "H47",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Фильм дель Торо про Хеллбоя и армию, боевик до 2010 года, обязательно фэнтези."
+    ],
+    "relevant_ids": [
+      "wd_Q651196"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMax": 2009,
+      "genres": [
+        "боевик",
+        "фэнтези"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Хеллбой 2: Золотая армия (2008)."
+  },
+  {
+    "id": "H48",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Ищу продолжение про стражей галактики, именно фантастику с комедией, вышедшую после 2015 года."
+    ],
+    "relevant_ids": [
+      "wd_Q20001199"
+    ],
+    "mandatory": {
+      "yearMin": 2016,
+      "genres": [
+        "фантастика",
+        "комедия"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Стражи Галактики. Часть 2 (2017)."
+  },
+  {
+    "id": "H49",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Что у Хичкока было про головокружение? Именно триллер до 1960 года, без комедии."
+    ],
+    "relevant_ids": [
+      "wd_Q202548"
+    ],
+    "mandatory": {
+      "yearMax": 1959,
+      "genres": [
+        "триллер"
+      ],
+      "excludeGenres": [
+        "комедия"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Головокружение (1958)."
+  },
+  {
+    "id": "H50",
+    "difficulty": "hard",
+    "family": "compound_filters",
+    "turns": [
+      "Экранизация Пастернака у Дэвида Лина. Нужна драма до 1970 года, не сериал и не комедия."
+    ],
+    "relevant_ids": [
+      "wd_Q323827"
+    ],
+    "mandatory": {
+      "kind": "film",
+      "yearMax": 1969,
+      "genres": [
+        "драма"
+      ],
+      "excludeGenres": [
+        "комедия"
+      ]
+    },
+    "clarifications": {
+      "kind": "Это был фильм."
+    },
+    "clarification_reply": "Больше деталей не помню.",
+    "note": "Доктор Живаго (1965)."
+  }
+]
